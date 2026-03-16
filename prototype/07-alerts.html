@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PasokPintar — Alerts</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        fontFamily: { sans:['Plus Jakarta Sans','system-ui','sans-serif'], mono:['JetBrains Mono','monospace'] },
+        colors: { pasok:{50:'#F0FDFA',100:'#CCFBF1',200:'#99F6E4',300:'#5EEAD4',400:'#2DD4BF',500:'#14B8A6',600:'#0D9488',700:'#0F766E',800:'#115E59',900:'#134E4A'} }
+      }}
+    }
+  </script>
+  <style>
+    body { font-family:'Plus Jakarta Sans',sans-serif; }
+    @keyframes fadeUp { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
+    .fade-up { animation:fadeUp .5s ease-out both }
+    .fade-up-1{animation-delay:.05s}.fade-up-2{animation-delay:.1s}.fade-up-3{animation-delay:.15s}.fade-up-4{animation-delay:.2s}.fade-up-5{animation-delay:.25s}.fade-up-6{animation-delay:.3s}.fade-up-7{animation-delay:.35s}
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased">
+  <div class="flex min-h-screen">
+
+    <!-- Sidebar -->
+    <aside class="w-64 bg-white border-r border-slate-200 flex flex-col fixed h-full z-20">
+      <div class="h-16 flex items-center px-6 border-b border-slate-100">
+        <div class="w-7 h-7 rounded-lg bg-pasok-800 flex items-center justify-center mr-2"><i data-lucide="package" class="w-4 h-4 text-white"></i></div>
+        <span class="text-lg font-bold">Pasok<span class="text-pasok-600">Pintar</span></span>
+      </div>
+      <nav class="flex-1 px-4 py-6 space-y-1">
+        <a href="02-dashboard.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-50 text-sm"><i data-lucide="layout-dashboard" class="w-5 h-5"></i>Dashboard</a>
+        <a href="04-bahan-baku.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-50 text-sm"><i data-lucide="package" class="w-5 h-5"></i>Bahan Baku</a>
+        <a href="03-price-intelligence.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-50 text-sm"><i data-lucide="line-chart" class="w-5 h-5"></i>Harga</a>
+        <a href="05-demand-forecast.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-50 text-sm"><i data-lucide="bar-chart-3" class="w-5 h-5"></i>Prediksi Permintaan</a>
+        <a href="06-credit-score.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-50 text-sm"><i data-lucide="shield-check" class="w-5 h-5"></i>Skor Kredit</a>
+        <a href="07-alerts.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-pasok-50 text-pasok-700 font-semibold text-sm"><i data-lucide="bell" class="w-5 h-5"></i>Alerts<span class="ml-auto bg-red-500 text-white text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center">3</span></a>
+        <div class="pt-6 mt-6 border-t border-slate-100">
+          <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-50 text-sm"><i data-lucide="user" class="w-5 h-5"></i>Profil</a>
+          <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-50 text-sm"><i data-lucide="help-circle" class="w-5 h-5"></i>Bantuan</a>
+        </div>
+      </nav>
+    </aside>
+
+    <main class="flex-1 ml-64">
+      <!-- Top Bar -->
+      <header class="h-16 bg-white border-b border-slate-200 flex items-center justify-between px-8 sticky top-0 z-10">
+        <div>
+          <h1 class="text-lg font-bold text-slate-900">Supply Risk Alerts</h1>
+          <p class="text-xs text-slate-500">Early warning gangguan supply chain</p>
+        </div>
+        <div class="flex items-center gap-4">
+          <button class="px-4 py-2 text-sm text-slate-500 hover:bg-slate-50 rounded-lg font-medium">Tandai Semua Dibaca</button>
+          <button class="relative p-2 rounded-lg hover:bg-slate-100"><i data-lucide="settings" class="w-5 h-5 text-slate-500"></i></button>
+          <div class="w-8 h-8 rounded-full bg-pasok-100 flex items-center justify-center text-pasok-700 font-bold text-sm">A</div>
+        </div>
+      </header>
+
+      <div class="p-8 space-y-6">
+        <!-- Summary cards -->
+        <div class="grid grid-cols-4 gap-4 fade-up">
+          <div class="bg-white rounded-xl border border-slate-200 p-4 flex items-center gap-3">
+            <div class="w-10 h-10 rounded-lg bg-red-50 flex items-center justify-center"><i data-lucide="alert-octagon" class="w-5 h-5 text-red-500"></i></div>
+            <div>
+              <p class="text-xs text-slate-400">Kritis</p>
+              <p class="font-mono text-xl font-bold text-red-600">2</p>
+            </div>
+          </div>
+          <div class="bg-white rounded-xl border border-slate-200 p-4 flex items-center gap-3">
+            <div class="w-10 h-10 rounded-lg bg-amber-50 flex items-center justify-center"><i data-lucide="alert-triangle" class="w-5 h-5 text-amber-500"></i></div>
+            <div>
+              <p class="text-xs text-slate-400">Peringatan</p>
+              <p class="font-mono text-xl font-bold text-amber-600">3</p>
+            </div>
+          </div>
+          <div class="bg-white rounded-xl border border-slate-200 p-4 flex items-center gap-3">
+            <div class="w-10 h-10 rounded-lg bg-blue-50 flex items-center justify-center"><i data-lucide="info" class="w-5 h-5 text-blue-500"></i></div>
+            <div>
+              <p class="text-xs text-slate-400">Info</p>
+              <p class="font-mono text-xl font-bold text-blue-600">2</p>
+            </div>
+          </div>
+          <div class="bg-white rounded-xl border border-slate-200 p-4 flex items-center gap-3">
+            <div class="w-10 h-10 rounded-lg bg-emerald-50 flex items-center justify-center"><i data-lucide="check-circle" class="w-5 h-5 text-emerald-500"></i></div>
+            <div>
+              <p class="text-xs text-slate-400">Resolved</p>
+              <p class="font-mono text-xl font-bold text-emerald-600">12</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Filter row -->
+        <div class="flex items-center gap-2 fade-up fade-up-1">
+          <span class="text-xs text-slate-400">Filter:</span>
+          <button class="px-3 py-1.5 rounded-full text-xs font-medium bg-pasok-50 text-pasok-700 border border-pasok-200">Semua</button>
+          <button class="px-3 py-1.5 rounded-full text-xs font-medium bg-white text-slate-600 border border-slate-200 hover:bg-slate-50">Kritis</button>
+          <button class="px-3 py-1.5 rounded-full text-xs font-medium bg-white text-slate-600 border border-slate-200 hover:bg-slate-50">Peringatan</button>
+          <button class="px-3 py-1.5 rounded-full text-xs font-medium bg-white text-slate-600 border border-slate-200 hover:bg-slate-50">Info</button>
+          <button class="px-3 py-1.5 rounded-full text-xs font-medium bg-white text-slate-600 border border-slate-200 hover:bg-slate-50">Harga</button>
+          <button class="px-3 py-1.5 rounded-full text-xs font-medium bg-white text-slate-600 border border-slate-200 hover:bg-slate-50">Supply</button>
+          <button class="px-3 py-1.5 rounded-full text-xs font-medium bg-white text-slate-600 border border-slate-200 hover:bg-slate-50">Cuaca</button>
+        </div>
+
+        <!-- Alert cards -->
+        <div class="space-y-3">
+          <!-- Critical 1 -->
+          <div class="bg-white rounded-xl border-l-4 border-red-500 border border-slate-200 p-5 hover:shadow-md transition-shadow fade-up fade-up-1">
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 rounded-lg bg-red-50 flex items-center justify-center shrink-0"><i data-lucide="alert-octagon" class="w-5 h-5 text-red-500"></i></div>
+              <div class="flex-1">
+                <div class="flex items-center gap-2 mb-1">
+                  <span class="text-xs px-2 py-0.5 bg-red-100 text-red-700 rounded-full font-bold">KRITIS</span>
+                  <span class="text-xs text-slate-400">15 Mar 2026 · 08:30</span>
+                  <span class="w-2 h-2 bg-red-500 rounded-full animate-pulse"></span>
+                </div>
+                <h3 class="font-bold text-slate-900 mb-1">Harga Telur Ayam Naik 12% dalam 7 Hari</h3>
+                <p class="text-sm text-slate-600 leading-relaxed">Kenaikan drastis harga telur ayam dari Rp 25.400 ke Rp 28.500/kg di pasar Jabodetabek. Penyebab: wabah flu burung di 3 peternakan besar di Jawa Barat yang mengurangi pasokan 15%.</p>
+                <div class="flex items-center gap-3 mt-3">
+                  <button class="px-3 py-1.5 bg-pasok-600 text-white text-xs font-semibold rounded-lg hover:bg-pasok-700 transition">Cari Supplier Alternatif</button>
+                  <button class="px-3 py-1.5 border border-slate-200 text-slate-600 text-xs font-medium rounded-lg hover:bg-slate-50 transition">Lihat Detail</button>
+                  <span class="text-xs text-slate-400 ml-auto">Sumber: PIHPS BI, BMKG</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Critical 2 -->
+          <div class="bg-white rounded-xl border-l-4 border-red-500 border border-slate-200 p-5 hover:shadow-md transition-shadow fade-up fade-up-2">
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 rounded-lg bg-red-50 flex items-center justify-center shrink-0"><i data-lucide="cloud-lightning" class="w-5 h-5 text-red-500"></i></div>
+              <div class="flex-1">
+                <div class="flex items-center gap-2 mb-1">
+                  <span class="text-xs px-2 py-0.5 bg-red-100 text-red-700 rounded-full font-bold">KRITIS</span>
+                  <span class="text-xs text-slate-400">14 Mar 2026 · 14:15</span>
+                </div>
+                <h3 class="font-bold text-slate-900 mb-1">Banjir Karawang — Gangguan Distribusi Beras</h3>
+                <p class="text-sm text-slate-600 leading-relaxed">Banjir setinggi 1.5m merendam gudang logistik di Karawang, mempengaruhi jalur distribusi beras ke Jabodetabek. Estimasi pemulihan 5-7 hari.</p>
+                <div class="flex items-center gap-3 mt-3">
+                  <button class="px-3 py-1.5 bg-pasok-600 text-white text-xs font-semibold rounded-lg hover:bg-pasok-700 transition">Lihat Rute Alternatif</button>
+                  <button class="px-3 py-1.5 border border-slate-200 text-slate-600 text-xs font-medium rounded-lg hover:bg-slate-50 transition">Lihat Detail</button>
+                  <span class="text-xs text-slate-400 ml-auto">Sumber: BMKG, BNPB</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Warning 1 -->
+          <div class="bg-white rounded-xl border-l-4 border-amber-500 border border-slate-200 p-5 hover:shadow-md transition-shadow fade-up fade-up-3">
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 rounded-lg bg-amber-50 flex items-center justify-center shrink-0"><i data-lucide="alert-triangle" class="w-5 h-5 text-amber-500"></i></div>
+              <div class="flex-1">
+                <div class="flex items-center gap-2 mb-1">
+                  <span class="text-xs px-2 py-0.5 bg-amber-100 text-amber-700 rounded-full font-bold">PERINGATAN</span>
+                  <span class="text-xs text-slate-400">14 Mar 2026 · 10:00</span>
+                </div>
+                <h3 class="font-bold text-slate-900 mb-1">Gula Pasir Diprediksi Naik 5-8% (2 Minggu)</h3>
+                <p class="text-sm text-slate-600 leading-relaxed">Harga gula pasir lokal berpotensi naik karena keterlambatan impor dari Thailand dan peningkatan demand menjelang Ramadan.</p>
+                <div class="flex items-center gap-3 mt-3">
+                  <button class="px-3 py-1.5 bg-pasok-600 text-white text-xs font-semibold rounded-lg hover:bg-pasok-700 transition">Beli Stok Sekarang</button>
+                  <button class="px-3 py-1.5 border border-slate-200 text-slate-600 text-xs font-medium rounded-lg hover:bg-slate-50 transition">Set Price Alert</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Warning 2 -->
+          <div class="bg-white rounded-xl border-l-4 border-amber-500 border border-slate-200 p-5 hover:shadow-md transition-shadow fade-up fade-up-4">
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 rounded-lg bg-amber-50 flex items-center justify-center shrink-0"><i data-lucide="truck" class="w-5 h-5 text-amber-500"></i></div>
+              <div class="flex-1">
+                <div class="flex items-center gap-2 mb-1">
+                  <span class="text-xs px-2 py-0.5 bg-amber-100 text-amber-700 rounded-full font-bold">PERINGATAN</span>
+                  <span class="text-xs text-slate-400">13 Mar 2026 · 16:45</span>
+                </div>
+                <h3 class="font-bold text-slate-900 mb-1">Supplier CV Sumber Makmur — Lead Time Meningkat</h3>
+                <p class="text-sm text-slate-600 leading-relaxed">Lead time pengiriman dari CV Sumber Makmur naik dari rata-rata 3 hari menjadi 5-7 hari karena masalah armada. Pertimbangkan backup supplier.</p>
+                <div class="flex items-center gap-3 mt-3">
+                  <button class="px-3 py-1.5 bg-pasok-600 text-white text-xs font-semibold rounded-lg hover:bg-pasok-700 transition">Cari Backup Supplier</button>
+                  <button class="px-3 py-1.5 border border-slate-200 text-slate-600 text-xs font-medium rounded-lg hover:bg-slate-50 transition">Hubungi Supplier</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Warning 3 -->
+          <div class="bg-white rounded-xl border-l-4 border-amber-500 border border-slate-200 p-5 hover:shadow-md transition-shadow fade-up fade-up-5">
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 rounded-lg bg-amber-50 flex items-center justify-center shrink-0"><i data-lucide="fuel" class="w-5 h-5 text-amber-500"></i></div>
+              <div class="flex-1">
+                <div class="flex items-center gap-2 mb-1">
+                  <span class="text-xs px-2 py-0.5 bg-amber-100 text-amber-700 rounded-full font-bold">PERINGATAN</span>
+                  <span class="text-xs text-slate-400">12 Mar 2026 · 09:00</span>
+                </div>
+                <h3 class="font-bold text-slate-900 mb-1">Kenaikan Harga BBM Solar — Dampak ke Biaya Logistik</h3>
+                <p class="text-sm text-slate-600 leading-relaxed">Pertamina mengumumkan kenaikan harga solar industri 8% efektif 15 Maret. Estimasi dampak: kenaikan biaya transport 3-5% untuk pengiriman bahan baku.</p>
+                <div class="flex items-center gap-3 mt-3">
+                  <button class="px-3 py-1.5 border border-slate-200 text-slate-600 text-xs font-medium rounded-lg hover:bg-slate-50 transition">Lihat Detail</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Info 1 -->
+          <div class="bg-white rounded-xl border-l-4 border-blue-400 border border-slate-200 p-5 hover:shadow-md transition-shadow fade-up fade-up-6">
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 rounded-lg bg-blue-50 flex items-center justify-center shrink-0"><i data-lucide="info" class="w-5 h-5 text-blue-500"></i></div>
+              <div class="flex-1">
+                <div class="flex items-center gap-2 mb-1">
+                  <span class="text-xs px-2 py-0.5 bg-blue-100 text-blue-700 rounded-full font-bold">INFO</span>
+                  <span class="text-xs text-slate-400">12 Mar 2026 · 07:00</span>
+                </div>
+                <h3 class="font-bold text-slate-900 mb-1">Harga Tepung Terigu Stabil — Impor Turki Tiba</h3>
+                <p class="text-sm text-slate-600 leading-relaxed">Kapal impor gandum dari Turki telah tiba di Pelabuhan Tanjung Priok. Harga tepung terigu diperkirakan stabil atau sedikit turun dalam 2 minggu ke depan.</p>
+                <div class="flex items-center gap-3 mt-3">
+                  <button class="px-3 py-1.5 border border-slate-200 text-slate-600 text-xs font-medium rounded-lg hover:bg-slate-50 transition">Lihat Tren Harga</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Info 2 -->
+          <div class="bg-white rounded-xl border-l-4 border-blue-400 border border-slate-200 p-5 hover:shadow-md transition-shadow fade-up fade-up-7">
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 rounded-lg bg-blue-50 flex items-center justify-center shrink-0"><i data-lucide="calendar" class="w-5 h-5 text-blue-500"></i></div>
+              <div class="flex-1">
+                <div class="flex items-center gap-2 mb-1">
+                  <span class="text-xs px-2 py-0.5 bg-blue-100 text-blue-700 rounded-full font-bold">INFO</span>
+                  <span class="text-xs text-slate-400">11 Mar 2026 · 08:00</span>
+                </div>
+                <h3 class="font-bold text-slate-900 mb-1">Pengingat: Ramadan Mulai 28 Februari</h3>
+                <p class="text-sm text-slate-600 leading-relaxed">Demand produk kue kering & olahan diperkirakan meningkat 85% selama Ramadan. Pastikan stok bahan baku mencukupi untuk 4-6 minggu ke depan.</p>
+                <div class="flex items-center gap-3 mt-3">
+                  <button class="px-3 py-1.5 bg-pasok-600 text-white text-xs font-semibold rounded-lg hover:bg-pasok-700 transition">Lihat Demand Forecast</button>
+                  <button class="px-3 py-1.5 border border-slate-200 text-slate-600 text-xs font-medium rounded-lg hover:bg-slate-50 transition">Kalkulator Stok</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script>lucide.createIcons();</script>
+  <script src="https://mcp.figma.com/mcp/html-to-design/capture.js"></script>
+</body>
+</html>

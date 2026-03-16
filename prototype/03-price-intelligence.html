@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PasokPintar — Harga Intelligence</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        fontFamily: { sans:['Plus Jakarta Sans','system-ui','sans-serif'], mono:['JetBrains Mono','monospace'] },
+        colors: { pasok:{50:'#F0FDFA',100:'#CCFBF1',200:'#99F6E4',300:'#5EEAD4',400:'#2DD4BF',500:'#14B8A6',600:'#0D9488',700:'#0F766E',800:'#115E59',900:'#134E4A'} }
+      }}
+    }
+  </script>
+  <style>
+    body { font-family:'Plus Jakarta Sans',sans-serif; }
+    @keyframes fadeUp { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
+    .fade-up { animation:fadeUp .5s ease-out both }
+    .fade-up-1{animation-delay:.1s}.fade-up-2{animation-delay:.2s}.fade-up-3{animation-delay:.3s}.fade-up-4{animation-delay:.4s}
+    @keyframes drawLine { from{stroke-dashoffset:1000} to{stroke-dashoffset:0} }
+    .draw-line { stroke-dasharray:1000; animation:drawLine 2s ease-out both }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased">
+  <div class="flex min-h-screen">
+
+    <!-- Sidebar -->
+    <aside class="w-64 bg-white border-r border-slate-200 flex flex-col fixed h-full z-20">
+      <div class="h-16 flex items-center px-6 border-b border-slate-100">
+        <div class="w-7 h-7 rounded-lg bg-pasok-800 flex items-center justify-center mr-2"><i data-lucide="package" class="w-4 h-4 text-white"></i></div>
+        <span class="text-lg font-bold">Pasok<span class="text-pasok-600">Pintar</span></span>
+      </div>
+      <nav class="flex-1 px-4 py-6 space-y-1">
+        <a href="02-dashboard.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-50 text-sm"><i data-lucide="layout-dashboard" class="w-5 h-5"></i>Dashboard</a>
+        <a href="04-bahan-baku.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-50 text-sm"><i data-lucide="package" class="w-5 h-5"></i>Bahan Baku</a>
+        <a href="03-price-intelligence.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-pasok-50 text-pasok-700 font-semibold text-sm"><i data-lucide="line-chart" class="w-5 h-5"></i>Harga</a>
+        <a href="05-demand-forecast.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-50 text-sm"><i data-lucide="bar-chart-3" class="w-5 h-5"></i>Prediksi Permintaan</a>
+        <a href="06-credit-score.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-50 text-sm"><i data-lucide="shield-check" class="w-5 h-5"></i>Skor Kredit</a>
+        <a href="07-alerts.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-50 text-sm"><i data-lucide="bell" class="w-5 h-5"></i>Alerts<span class="ml-auto bg-red-500 text-white text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center">3</span></a>
+        <div class="pt-6 mt-6 border-t border-slate-100">
+          <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-50 text-sm"><i data-lucide="user" class="w-5 h-5"></i>Profil</a>
+          <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-50 text-sm"><i data-lucide="help-circle" class="w-5 h-5"></i>Bantuan</a>
+        </div>
+      </nav>
+    </aside>
+
+    <main class="flex-1 ml-64">
+      <!-- Top Bar -->
+      <header class="h-16 bg-white border-b border-slate-200 flex items-center justify-between px-8 sticky top-0 z-10">
+        <div>
+          <h1 class="text-lg font-bold text-slate-900">Harga Intelligence</h1>
+          <p class="text-xs text-slate-500">Monitoring harga real-time & prediksi</p>
+        </div>
+        <div class="flex items-center gap-4">
+          <button class="relative p-2 rounded-lg hover:bg-slate-100"><i data-lucide="bell" class="w-5 h-5 text-slate-500"></i><span class="absolute top-1.5 right-1.5 w-2 h-2 bg-red-500 rounded-full"></span></button>
+          <div class="w-8 h-8 rounded-full bg-pasok-100 flex items-center justify-center text-pasok-700 font-bold text-sm">A</div>
+        </div>
+      </header>
+
+      <div class="p-8 space-y-6">
+        <!-- Hero summary cards -->
+        <div class="grid grid-cols-4 gap-4 fade-up">
+          <!-- Average price -->
+          <div class="bg-white rounded-xl border border-slate-200 p-5 hover:shadow-md transition-shadow">
+            <div class="flex items-center gap-3 mb-3">
+              <div class="w-10 h-10 rounded-lg bg-pasok-50 flex items-center justify-center"><i data-lucide="tag" class="w-5 h-5 text-pasok-600"></i></div>
+              <span class="text-sm text-slate-500">Rata-rata Harga</span>
+            </div>
+            <p class="font-mono text-2xl font-bold text-slate-900">Rp 12.450</p>
+            <div class="flex items-center gap-1 mt-1"><i data-lucide="trending-down" class="w-4 h-4 text-emerald-500"></i><span class="text-xs font-medium text-emerald-600">-2.3% dari minggu lalu</span></div>
+          </div>
+          <!-- Tracked items -->
+          <div class="bg-white rounded-xl border border-slate-200 p-5 hover:shadow-md transition-shadow">
+            <div class="flex items-center gap-3 mb-3">
+              <div class="w-10 h-10 rounded-lg bg-amber-50 flex items-center justify-center"><i data-lucide="eye" class="w-5 h-5 text-amber-600"></i></div>
+              <span class="text-sm text-slate-500">Item Dipantau</span>
+            </div>
+            <p class="font-mono text-2xl font-bold text-slate-900">24</p>
+            <p class="text-xs text-slate-400 mt-1">dari 5 kategori</p>
+          </div>
+          <!-- Price alerts -->
+          <div class="bg-white rounded-xl border border-slate-200 p-5 hover:shadow-md transition-shadow">
+            <div class="flex items-center gap-3 mb-3">
+              <div class="w-10 h-10 rounded-lg bg-red-50 flex items-center justify-center"><i data-lucide="alert-triangle" class="w-5 h-5 text-red-500"></i></div>
+              <span class="text-sm text-slate-500">Alert Harga</span>
+            </div>
+            <p class="font-mono text-2xl font-bold text-red-600">5</p>
+            <p class="text-xs text-slate-400 mt-1">kenaikan di atas 10%</p>
+          </div>
+          <!-- Prediction accuracy -->
+          <div class="bg-white rounded-xl border border-slate-200 p-5 hover:shadow-md transition-shadow">
+            <div class="flex items-center gap-3 mb-3">
+              <div class="w-10 h-10 rounded-lg bg-pasok-50 flex items-center justify-center"><i data-lucide="target" class="w-5 h-5 text-pasok-600"></i></div>
+              <span class="text-sm text-slate-500">Akurasi Prediksi</span>
+            </div>
+            <p class="font-mono text-2xl font-bold text-pasok-700">89.2%</p>
+            <p class="text-xs text-slate-400 mt-1">30 hari terakhir</p>
+          </div>
+        </div>
+
+        <!-- Main chart area -->
+        <div class="bg-white rounded-xl border border-slate-200 fade-up fade-up-1">
+          <!-- Chart header -->
+          <div class="flex items-center justify-between p-6 border-b border-slate-100">
+            <div>
+              <h2 class="text-base font-bold text-slate-900">Tren Harga — Tepung Terigu</h2>
+              <p class="text-sm text-slate-500 mt-0.5">Historis 90 hari + prediksi 30 hari</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button class="px-3 py-1.5 rounded-lg text-xs font-medium bg-pasok-50 text-pasok-700">7H</button>
+              <button class="px-3 py-1.5 rounded-lg text-xs font-medium text-slate-500 hover:bg-slate-50">30H</button>
+              <button class="px-3 py-1.5 rounded-lg text-xs font-medium text-slate-500 hover:bg-slate-50">90H</button>
+              <button class="px-3 py-1.5 rounded-lg text-xs font-medium text-slate-500 hover:bg-slate-50">1T</button>
+            </div>
+          </div>
+          <!-- SVG Chart -->
+          <div class="p-6">
+            <svg viewBox="0 0 800 320" class="w-full" xmlns="http://www.w3.org/2000/svg">
+              <!-- Grid lines -->
+              <line x1="60" y1="40" x2="740" y2="40" stroke="#e2e8f0" stroke-width="0.5" stroke-dasharray="4"/>
+              <line x1="60" y1="100" x2="740" y2="100" stroke="#e2e8f0" stroke-width="0.5" stroke-dasharray="4"/>
+              <line x1="60" y1="160" x2="740" y2="160" stroke="#e2e8f0" stroke-width="0.5" stroke-dasharray="4"/>
+              <line x1="60" y1="220" x2="740" y2="220" stroke="#e2e8f0" stroke-width="0.5" stroke-dasharray="4"/>
+              <line x1="60" y1="280" x2="740" y2="280" stroke="#e2e8f0" stroke-width="0.5"/>
+
+              <!-- Y axis labels -->
+              <text x="50" y="44" text-anchor="end" class="fill-slate-400" font-size="11" font-family="JetBrains Mono">15.000</text>
+              <text x="50" y="104" text-anchor="end" class="fill-slate-400" font-size="11" font-family="JetBrains Mono">14.000</text>
+              <text x="50" y="164" text-anchor="end" class="fill-slate-400" font-size="11" font-family="JetBrains Mono">13.000</text>
+              <text x="50" y="224" text-anchor="end" class="fill-slate-400" font-size="11" font-family="JetBrains Mono">12.000</text>
+              <text x="50" y="284" text-anchor="end" class="fill-slate-400" font-size="11" font-family="JetBrains Mono">11.000</text>
+
+              <!-- X axis labels -->
+              <text x="100" y="300" text-anchor="middle" class="fill-slate-400" font-size="11">Des</text>
+              <text x="260" y="300" text-anchor="middle" class="fill-slate-400" font-size="11">Jan</text>
+              <text x="420" y="300" text-anchor="middle" class="fill-slate-400" font-size="11">Feb</text>
+              <text x="560" y="300" text-anchor="middle" class="fill-slate-400" font-size="11">Mar</text>
+              <text x="700" y="300" text-anchor="middle" class="fill-slate-400" font-size="11">Apr</text>
+
+              <!-- Prediction zone background -->
+              <rect x="560" y="30" width="180" height="260" fill="#F0FDFA" rx="4"/>
+              <line x1="560" y1="30" x2="560" y2="290" stroke="#0D9488" stroke-width="1" stroke-dasharray="6,3"/>
+              <text x="640" y="24" text-anchor="middle" fill="#0D9488" font-size="10" font-weight="600">PREDIKSI</text>
+
+              <!-- Confidence band -->
+              <path d="M560,140 Q600,110 640,125 Q680,140 720,130 L720,200 Q680,210 640,195 Q600,180 560,190 Z" fill="#0D9488" opacity="0.08"/>
+
+              <!-- Historical line -->
+              <polyline points="80,240 120,235 160,220 200,230 240,200 280,180 320,190 360,170 400,160 440,175 480,155 520,150 560,155" fill="none" stroke="#0F766E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="draw-line"/>
+
+              <!-- Prediction line -->
+              <polyline points="560,155 600,145 640,155 680,150 720,140" fill="none" stroke="#0D9488" stroke-width="2.5" stroke-dasharray="8,4" stroke-linecap="round"/>
+
+              <!-- Data points -->
+              <circle cx="560" cy="155" r="4" fill="white" stroke="#0F766E" stroke-width="2"/>
+              <circle cx="720" cy="140" r="4" fill="white" stroke="#0D9488" stroke-width="2"/>
+
+              <!-- Tooltip -->
+              <g transform="translate(500,130)">
+                <rect x="0" y="0" width="120" height="44" rx="8" fill="white" stroke="#e2e8f0" stroke-width="1"/>
+                <text x="10" y="17" fill="#64748b" font-size="10">15 Mar 2026</text>
+                <text x="10" y="34" fill="#0F766E" font-size="13" font-weight="700" font-family="JetBrains Mono">Rp 12.450</text>
+              </g>
+            </svg>
+          </div>
+          <!-- Legend -->
+          <div class="flex items-center gap-6 px-6 pb-4">
+            <div class="flex items-center gap-2"><span class="w-6 h-0.5 bg-pasok-800 rounded"></span><span class="text-xs text-slate-500">Harga Historis</span></div>
+            <div class="flex items-center gap-2"><span class="w-6 h-0.5 border-t-2 border-dashed border-pasok-500"></span><span class="text-xs text-slate-500">Prediksi</span></div>
+            <div class="flex items-center gap-2"><span class="w-4 h-3 bg-pasok-100 rounded-sm"></span><span class="text-xs text-slate-500">Confidence Band</span></div>
+          </div>
+        </div>
+
+        <!-- AI Insight + Action banner -->
+        <div class="bg-white rounded-xl border-l-4 border-pasok-500 border border-slate-200 p-5 flex items-start gap-4 fade-up fade-up-2">
+          <div class="w-10 h-10 rounded-lg bg-pasok-50 flex items-center justify-center shrink-0"><i data-lucide="lightbulb" class="w-5 h-5 text-pasok-600"></i></div>
+          <div class="flex-1">
+            <h3 class="font-semibold text-sm text-slate-900 mb-1">Rekomendasi AI</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">Harga tepung terigu diprediksi <span class="font-semibold text-emerald-600">turun 3-5%</span> dalam 2 minggu ke depan karena masuknya stok impor dari Turki. <span class="font-semibold">Strategi: tunda pembelian besar</span> hingga pertengahan April untuk penghematan estimasi Rp 450/kg.</p>
+            <div class="flex items-center gap-2 mt-3">
+              <span class="text-xs px-2 py-1 rounded-full bg-pasok-50 text-pasok-700 font-medium">Confidence 87%</span>
+              <span class="text-xs px-2 py-1 rounded-full bg-slate-100 text-slate-500">3 sumber data</span>
+            </div>
+          </div>
+          <button class="px-4 py-2 bg-pasok-600 text-white text-sm font-semibold rounded-lg hover:bg-pasok-700 transition shrink-0">Set Reminder</button>
+        </div>
+
+        <div class="grid grid-cols-2 gap-6">
+          <!-- Price factors -->
+          <div class="bg-white rounded-xl border border-slate-200 p-6 fade-up fade-up-3">
+            <h3 class="font-bold text-sm text-slate-900 mb-4">Faktor Penggerak Harga</h3>
+            <div class="space-y-3">
+              <div class="flex items-center gap-3 p-3 rounded-lg bg-slate-50">
+                <div class="w-8 h-8 rounded-lg bg-blue-50 flex items-center justify-center"><i data-lucide="ship" class="w-4 h-4 text-blue-600"></i></div>
+                <div class="flex-1">
+                  <p class="text-sm font-medium text-slate-800">Impor Gandum Turki</p>
+                  <p class="text-xs text-slate-500">Stok masuk via Pelabuhan Tanjung Priok</p>
+                </div>
+                <span class="text-xs font-semibold text-emerald-600 bg-emerald-50 px-2 py-1 rounded-full">↓ Turun</span>
+              </div>
+              <div class="flex items-center gap-3 p-3 rounded-lg bg-slate-50">
+                <div class="w-8 h-8 rounded-lg bg-amber-50 flex items-center justify-center"><i data-lucide="cloud-rain" class="w-4 h-4 text-amber-600"></i></div>
+                <div class="flex-1">
+                  <p class="text-sm font-medium text-slate-800">Cuaca Ekstrem Jawa Timur</p>
+                  <p class="text-xs text-slate-500">Potensi gangguan distribusi lokal</p>
+                </div>
+                <span class="text-xs font-semibold text-amber-600 bg-amber-50 px-2 py-1 rounded-full">↑ Naik</span>
+              </div>
+              <div class="flex items-center gap-3 p-3 rounded-lg bg-slate-50">
+                <div class="w-8 h-8 rounded-lg bg-pasok-50 flex items-center justify-center"><i data-lucide="calendar" class="w-4 h-4 text-pasok-600"></i></div>
+                <div class="flex-1">
+                  <p class="text-sm font-medium text-slate-800">Ramadan Berakhir</p>
+                  <p class="text-xs text-slate-500">Demand kue kering menurun pasca-Lebaran</p>
+                </div>
+                <span class="text-xs font-semibold text-emerald-600 bg-emerald-50 px-2 py-1 rounded-full">↓ Turun</span>
+              </div>
+              <div class="flex items-center gap-3 p-3 rounded-lg bg-slate-50">
+                <div class="w-8 h-8 rounded-lg bg-red-50 flex items-center justify-center"><i data-lucide="fuel" class="w-4 h-4 text-red-500"></i></div>
+                <div class="flex-1">
+                  <p class="text-sm font-medium text-slate-800">Kenaikan Harga Solar</p>
+                  <p class="text-xs text-slate-500">Biaya transport naik 8%</p>
+                </div>
+                <span class="text-xs font-semibold text-red-500 bg-red-50 px-2 py-1 rounded-full">↑ Naik</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Regional comparison -->
+          <div class="bg-white rounded-xl border border-slate-200 p-6 fade-up fade-up-4">
+            <h3 class="font-bold text-sm text-slate-900 mb-4">Perbandingan Harga Regional</h3>
+            <div class="space-y-3">
+              <div class="flex items-center justify-between p-3 rounded-lg bg-slate-50">
+                <div class="flex items-center gap-3">
+                  <span class="w-8 h-8 rounded-full bg-pasok-100 flex items-center justify-center text-pasok-700 text-xs font-bold">JKT</span>
+                  <span class="text-sm font-medium text-slate-800">Jakarta</span>
+                </div>
+                <div class="text-right">
+                  <span class="font-mono text-sm font-bold text-slate-900">Rp 12.450</span>
+                  <span class="block text-xs text-slate-400">Termurah</span>
+                </div>
+              </div>
+              <div class="flex items-center justify-between p-3 rounded-lg bg-slate-50">
+                <div class="flex items-center gap-3">
+                  <span class="w-8 h-8 rounded-full bg-amber-100 flex items-center justify-center text-amber-700 text-xs font-bold">SBY</span>
+                  <span class="text-sm font-medium text-slate-800">Surabaya</span>
+                </div>
+                <div class="text-right">
+                  <span class="font-mono text-sm font-bold text-slate-900">Rp 12.800</span>
+                  <span class="block text-xs text-red-500">+2.8%</span>
+                </div>
+              </div>
+              <div class="flex items-center justify-between p-3 rounded-lg bg-slate-50">
+                <div class="flex items-center gap-3">
+                  <span class="w-8 h-8 rounded-full bg-slate-200 flex items-center justify-center text-slate-600 text-xs font-bold">SMG</span>
+                  <span class="text-sm font-medium text-slate-800">Semarang</span>
+                </div>
+                <div class="text-right">
+                  <span class="font-mono text-sm font-bold text-slate-900">Rp 12.650</span>
+                  <span class="block text-xs text-red-500">+1.6%</span>
+                </div>
+              </div>
+              <div class="flex items-center justify-between p-3 rounded-lg bg-slate-50">
+                <div class="flex items-center gap-3">
+                  <span class="w-8 h-8 rounded-full bg-pasok-100 flex items-center justify-center text-pasok-700 text-xs font-bold">MDN</span>
+                  <span class="text-sm font-medium text-slate-800">Medan</span>
+                </div>
+                <div class="text-right">
+                  <span class="font-mono text-sm font-bold text-slate-900">Rp 13.200</span>
+                  <span class="block text-xs text-red-500">+6.0%</span>
+                </div>
+              </div>
+              <div class="flex items-center justify-between p-3 rounded-lg bg-slate-50">
+                <div class="flex items-center gap-3">
+                  <span class="w-8 h-8 rounded-full bg-slate-200 flex items-center justify-center text-slate-600 text-xs font-bold">MKS</span>
+                  <span class="text-sm font-medium text-slate-800">Makassar</span>
+                </div>
+                <div class="text-right">
+                  <span class="font-mono text-sm font-bold text-slate-900">Rp 13.500</span>
+                  <span class="block text-xs text-red-500">+8.4%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Watchlist -->
+        <div class="bg-white rounded-xl border border-slate-200 fade-up fade-up-4">
+          <div class="flex items-center justify-between p-6 border-b border-slate-100">
+            <h3 class="font-bold text-sm text-slate-900">Watchlist Bahan Baku</h3>
+            <button class="text-sm text-pasok-600 font-semibold hover:underline flex items-center gap-1"><i data-lucide="plus" class="w-4 h-4"></i>Tambah Item</button>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm">
+              <thead>
+                <tr class="border-b border-slate-100 text-left text-xs text-slate-400 uppercase tracking-wide">
+                  <th class="px-6 py-3 font-medium">Bahan Baku</th>
+                  <th class="px-6 py-3 font-medium">Harga Saat Ini</th>
+                  <th class="px-6 py-3 font-medium">7 Hari</th>
+                  <th class="px-6 py-3 font-medium">30 Hari</th>
+                  <th class="px-6 py-3 font-medium">Prediksi</th>
+                  <th class="px-6 py-3 font-medium">Rekomendasi</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="border-b border-slate-50 hover:bg-slate-50 transition">
+                  <td class="px-6 py-4 font-medium text-slate-800">Tepung Terigu</td>
+                  <td class="px-6 py-4 font-mono font-semibold">Rp 12.450</td>
+                  <td class="px-6 py-4 text-emerald-600 font-medium">-2.3%</td>
+                  <td class="px-6 py-4 text-red-500 font-medium">+4.1%</td>
+                  <td class="px-6 py-4"><span class="text-xs px-2 py-1 bg-emerald-50 text-emerald-700 rounded-full font-medium">↓ Turun</span></td>
+                  <td class="px-6 py-4"><span class="text-xs font-semibold text-amber-600">Tunda beli</span></td>
+                </tr>
+                <tr class="border-b border-slate-50 hover:bg-slate-50 transition">
+                  <td class="px-6 py-4 font-medium text-slate-800">Gula Pasir</td>
+                  <td class="px-6 py-4 font-mono font-semibold">Rp 16.800</td>
+                  <td class="px-6 py-4 text-red-500 font-medium">+1.8%</td>
+                  <td class="px-6 py-4 text-red-500 font-medium">+7.2%</td>
+                  <td class="px-6 py-4"><span class="text-xs px-2 py-1 bg-red-50 text-red-600 rounded-full font-medium">↑ Naik</span></td>
+                  <td class="px-6 py-4"><span class="text-xs font-semibold text-pasok-600">Beli sekarang</span></td>
+                </tr>
+                <tr class="border-b border-slate-50 hover:bg-slate-50 transition">
+                  <td class="px-6 py-4 font-medium text-slate-800">Minyak Goreng</td>
+                  <td class="px-6 py-4 font-mono font-semibold">Rp 18.200</td>
+                  <td class="px-6 py-4 text-emerald-600 font-medium">-0.5%</td>
+                  <td class="px-6 py-4 text-emerald-600 font-medium">-3.0%</td>
+                  <td class="px-6 py-4"><span class="text-xs px-2 py-1 bg-slate-100 text-slate-600 rounded-full font-medium">→ Stabil</span></td>
+                  <td class="px-6 py-4"><span class="text-xs font-semibold text-slate-500">Sesuai jadwal</span></td>
+                </tr>
+                <tr class="border-b border-slate-50 hover:bg-slate-50 transition">
+                  <td class="px-6 py-4 font-medium text-slate-800">Telur Ayam</td>
+                  <td class="px-6 py-4 font-mono font-semibold">Rp 28.500</td>
+                  <td class="px-6 py-4 text-red-500 font-medium">+5.2%</td>
+                  <td class="px-6 py-4 text-red-500 font-medium">+12.1%</td>
+                  <td class="px-6 py-4"><span class="text-xs px-2 py-1 bg-red-50 text-red-600 rounded-full font-medium">↑ Naik</span></td>
+                  <td class="px-6 py-4"><span class="text-xs font-semibold text-pasok-600">Beli sekarang</span></td>
+                </tr>
+                <tr class="hover:bg-slate-50 transition">
+                  <td class="px-6 py-4 font-medium text-slate-800">Mentega</td>
+                  <td class="px-6 py-4 font-mono font-semibold">Rp 22.000</td>
+                  <td class="px-6 py-4 text-emerald-600 font-medium">-1.1%</td>
+                  <td class="px-6 py-4 text-emerald-600 font-medium">-2.5%</td>
+                  <td class="px-6 py-4"><span class="text-xs px-2 py-1 bg-emerald-50 text-emerald-700 rounded-full font-medium">↓ Turun</span></td>
+                  <td class="px-6 py-4"><span class="text-xs font-semibold text-amber-600">Tunda beli</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script>lucide.createIcons();</script>
+  <script src="https://mcp.figma.com/mcp/html-to-design/capture.js"></script>
+</body>
+</html>

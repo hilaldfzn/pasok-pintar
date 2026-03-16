@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PasokPintar — Skor Kredit UMKM</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        fontFamily: { sans:['Plus Jakarta Sans','system-ui','sans-serif'], mono:['JetBrains Mono','monospace'] },
+        colors: { pasok:{50:'#F0FDFA',100:'#CCFBF1',200:'#99F6E4',300:'#5EEAD4',400:'#2DD4BF',500:'#14B8A6',600:'#0D9488',700:'#0F766E',800:'#115E59',900:'#134E4A'} }
+      }}
+    }
+  </script>
+  <style>
+    body { font-family:'Plus Jakarta Sans',sans-serif; }
+    @keyframes fadeUp { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
+    .fade-up { animation:fadeUp .5s ease-out both }
+    .fade-up-1{animation-delay:.1s}.fade-up-2{animation-delay:.2s}.fade-up-3{animation-delay:.3s}.fade-up-4{animation-delay:.4s}
+    @keyframes gaugeAnim { from{stroke-dashoffset:565} to{stroke-dashoffset:164} }
+    .gauge-fill { animation:gaugeAnim 1.5s ease-out both; animation-delay:0.3s }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased">
+  <div class="flex min-h-screen">
+
+    <!-- Sidebar -->
+    <aside class="w-64 bg-white border-r border-slate-200 flex flex-col fixed h-full z-20">
+      <div class="h-16 flex items-center px-6 border-b border-slate-100">
+        <div class="w-7 h-7 rounded-lg bg-pasok-800 flex items-center justify-center mr-2"><i data-lucide="package" class="w-4 h-4 text-white"></i></div>
+        <span class="text-lg font-bold">Pasok<span class="text-pasok-600">Pintar</span></span>
+      </div>
+      <nav class="flex-1 px-4 py-6 space-y-1">
+        <a href="02-dashboard.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-50 text-sm"><i data-lucide="layout-dashboard" class="w-5 h-5"></i>Dashboard</a>
+        <a href="04-bahan-baku.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-50 text-sm"><i data-lucide="package" class="w-5 h-5"></i>Bahan Baku</a>
+        <a href="03-price-intelligence.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-50 text-sm"><i data-lucide="line-chart" class="w-5 h-5"></i>Harga</a>
+        <a href="05-demand-forecast.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-50 text-sm"><i data-lucide="bar-chart-3" class="w-5 h-5"></i>Prediksi Permintaan</a>
+        <a href="06-credit-score.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-pasok-50 text-pasok-700 font-semibold text-sm"><i data-lucide="shield-check" class="w-5 h-5"></i>Skor Kredit</a>
+        <a href="07-alerts.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-50 text-sm"><i data-lucide="bell" class="w-5 h-5"></i>Alerts<span class="ml-auto bg-red-500 text-white text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center">3</span></a>
+        <div class="pt-6 mt-6 border-t border-slate-100">
+          <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-50 text-sm"><i data-lucide="user" class="w-5 h-5"></i>Profil</a>
+          <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-50 text-sm"><i data-lucide="help-circle" class="w-5 h-5"></i>Bantuan</a>
+        </div>
+      </nav>
+    </aside>
+
+    <main class="flex-1 ml-64">
+      <!-- Top Bar -->
+      <header class="h-16 bg-white border-b border-slate-200 flex items-center justify-between px-8 sticky top-0 z-10">
+        <div>
+          <h1 class="text-lg font-bold text-slate-900">Skor Kredit UMKM</h1>
+          <p class="text-xs text-slate-500">Credit scoring berbasis data alternatif</p>
+        </div>
+        <div class="flex items-center gap-4">
+          <button class="relative p-2 rounded-lg hover:bg-slate-100"><i data-lucide="bell" class="w-5 h-5 text-slate-500"></i><span class="absolute top-1.5 right-1.5 w-2 h-2 bg-red-500 rounded-full"></span></button>
+          <div class="w-8 h-8 rounded-full bg-pasok-100 flex items-center justify-center text-pasok-700 font-bold text-sm">A</div>
+        </div>
+      </header>
+
+      <div class="p-8 space-y-6">
+        <div class="grid grid-cols-3 gap-6">
+          <!-- Credit Score Gauge -->
+          <div class="bg-white rounded-xl border border-slate-200 p-6 flex flex-col items-center fade-up">
+            <h3 class="font-bold text-sm text-slate-900 mb-2 self-start">Skor Kredit Anda</h3>
+            <div class="relative w-56 h-56">
+              <svg viewBox="0 0 200 200" class="w-full h-full">
+                <!-- Background arc -->
+                <circle cx="100" cy="100" r="90" fill="none" stroke="#e2e8f0" stroke-width="12" stroke-dasharray="565" stroke-dashoffset="141" transform="rotate(135,100,100)" stroke-linecap="round"/>
+                <!-- Score segments (color stops) -->
+                <!-- Red zone 0-300 -->
+                <circle cx="100" cy="100" r="90" fill="none" stroke="#EF4444" stroke-width="12" stroke-dasharray="565" stroke-dashoffset="453" transform="rotate(135,100,100)" stroke-linecap="round" opacity="0.2"/>
+                <!-- Amber zone 300-500 -->
+                <circle cx="100" cy="100" r="90" fill="none" stroke="#F59E0B" stroke-width="12" stroke-dasharray="565" stroke-dashoffset="368" transform="rotate(200,100,100)" stroke-linecap="round" opacity="0.2"/>
+                <!-- Teal zone 500-800 -->
+                <circle cx="100" cy="100" r="90" fill="none" stroke="#0D9488" stroke-width="12" stroke-dasharray="565" stroke-dashoffset="283" transform="rotate(280,100,100)" stroke-linecap="round" opacity="0.2"/>
+                <!-- Filled arc (742/1000 = 74.2% of 270deg arc) -->
+                <circle cx="100" cy="100" r="90" fill="none" stroke="#0D9488" stroke-width="12" stroke-dasharray="565" stroke-dashoffset="164" transform="rotate(135,100,100)" stroke-linecap="round" class="gauge-fill"/>
+                <!-- Center text -->
+                <text x="100" y="88" text-anchor="middle" fill="#134E4A" font-size="42" font-weight="800" font-family="JetBrains Mono">742</text>
+                <text x="100" y="108" text-anchor="middle" fill="#64748b" font-size="12">dari 1.000</text>
+                <text x="100" y="128" text-anchor="middle" fill="#0D9488" font-size="13" font-weight="700">BAIK</text>
+              </svg>
+            </div>
+            <div class="flex items-center gap-4 mt-2 text-xs">
+              <div class="flex items-center gap-1"><span class="w-3 h-1.5 rounded bg-red-400"></span>Rendah</div>
+              <div class="flex items-center gap-1"><span class="w-3 h-1.5 rounded bg-amber-400"></span>Cukup</div>
+              <div class="flex items-center gap-1"><span class="w-3 h-1.5 rounded bg-pasok-500"></span>Baik</div>
+              <div class="flex items-center gap-1"><span class="w-3 h-1.5 rounded bg-emerald-500"></span>Excellent</div>
+            </div>
+            <p class="text-xs text-slate-400 mt-3">Terakhir diupdate: 15 Mar 2026</p>
+          </div>
+
+          <!-- Radar Chart (SVG) -->
+          <div class="bg-white rounded-xl border border-slate-200 p-6 fade-up fade-up-1">
+            <h3 class="font-bold text-sm text-slate-900 mb-4">Profil Kredit</h3>
+            <svg viewBox="0 0 280 260" class="w-full" xmlns="http://www.w3.org/2000/svg">
+              <!-- Radar background rings -->
+              <g transform="translate(140,120)">
+                <polygon points="0,-90 78,-45 78,45 0,90 -78,45 -78,-45" fill="none" stroke="#e2e8f0" stroke-width="0.5"/>
+                <polygon points="0,-60 52,-30 52,30 0,60 -52,30 -52,-30" fill="none" stroke="#e2e8f0" stroke-width="0.5"/>
+                <polygon points="0,-30 26,-15 26,15 0,30 -26,15 -26,-15" fill="none" stroke="#e2e8f0" stroke-width="0.5"/>
+                <!-- Axes -->
+                <line x1="0" y1="0" x2="0" y2="-90" stroke="#e2e8f0" stroke-width="0.5"/>
+                <line x1="0" y1="0" x2="78" y2="-45" stroke="#e2e8f0" stroke-width="0.5"/>
+                <line x1="0" y1="0" x2="78" y2="45" stroke="#e2e8f0" stroke-width="0.5"/>
+                <line x1="0" y1="0" x2="0" y2="90" stroke="#e2e8f0" stroke-width="0.5"/>
+                <line x1="0" y1="0" x2="-78" y2="45" stroke="#e2e8f0" stroke-width="0.5"/>
+                <line x1="0" y1="0" x2="-78" y2="-45" stroke="#e2e8f0" stroke-width="0.5"/>
+                <!-- Data polygon (742/1000 scaled) -->
+                <polygon points="0,-72 62,-27 55,36 0,54 -47,32 -59,-36" fill="#0D9488" opacity="0.12" stroke="#0D9488" stroke-width="2"/>
+                <!-- Data dots -->
+                <circle cx="0" cy="-72" r="3" fill="#0D9488"/>
+                <circle cx="62" cy="-27" r="3" fill="#0D9488"/>
+                <circle cx="55" cy="36" r="3" fill="#0D9488"/>
+                <circle cx="0" cy="54" r="3" fill="#0D9488"/>
+                <circle cx="-47" cy="32" r="3" fill="#0D9488"/>
+                <circle cx="-59" cy="-36" r="3" fill="#0D9488"/>
+              </g>
+              <!-- Labels -->
+              <text x="140" y="16" text-anchor="middle" fill="#334155" font-size="10" font-weight="600">Transaksi Digital</text>
+              <text x="140" y="28" text-anchor="middle" fill="#0D9488" font-size="10" font-weight="700" font-family="JetBrains Mono">80%</text>
+              <text x="260" y="72" text-anchor="start" fill="#334155" font-size="10" font-weight="600">Supply Chain</text>
+              <text x="260" y="84" text-anchor="start" fill="#0D9488" font-size="10" font-weight="700" font-family="JetBrains Mono">70%</text>
+              <text x="260" y="172" text-anchor="start" fill="#334155" font-size="10" font-weight="600">Histori Order</text>
+              <text x="260" y="184" text-anchor="start" fill="#0D9488" font-size="10" font-weight="700" font-family="JetBrains Mono">78%</text>
+              <text x="140" y="240" text-anchor="middle" fill="#334155" font-size="10" font-weight="600">Social Proof</text>
+              <text x="140" y="252" text-anchor="middle" fill="#0D9488" font-size="10" font-weight="700" font-family="JetBrains Mono">60%</text>
+              <text x="20" y="172" text-anchor="end" fill="#334155" font-size="10" font-weight="600">Revenue</text>
+              <text x="20" y="184" text-anchor="end" fill="#0D9488" font-size="10" font-weight="700" font-family="JetBrains Mono">58%</text>
+              <text x="20" y="72" text-anchor="end" fill="#334155" font-size="10" font-weight="600">Konsistensi</text>
+              <text x="20" y="84" text-anchor="end" fill="#0D9488" font-size="10" font-weight="700" font-family="JetBrains Mono">85%</text>
+            </svg>
+          </div>
+
+          <!-- Score breakdown -->
+          <div class="bg-white rounded-xl border border-slate-200 p-6 fade-up fade-up-2">
+            <h3 class="font-bold text-sm text-slate-900 mb-4">Breakdown Skor</h3>
+            <div class="space-y-4">
+              <div>
+                <div class="flex items-center justify-between mb-1">
+                  <span class="text-sm text-slate-700">Transaksi Digital</span>
+                  <span class="font-mono text-sm font-bold text-pasok-700">160/200</span>
+                </div>
+                <div class="w-full bg-slate-100 rounded-full h-2"><div class="bg-pasok-500 h-2 rounded-full" style="width:80%"></div></div>
+              </div>
+              <div>
+                <div class="flex items-center justify-between mb-1">
+                  <span class="text-sm text-slate-700">Konsistensi Supply Chain</span>
+                  <span class="font-mono text-sm font-bold text-pasok-700">170/200</span>
+                </div>
+                <div class="w-full bg-slate-100 rounded-full h-2"><div class="bg-pasok-500 h-2 rounded-full" style="width:85%"></div></div>
+              </div>
+              <div>
+                <div class="flex items-center justify-between mb-1">
+                  <span class="text-sm text-slate-700">Histori Order</span>
+                  <span class="font-mono text-sm font-bold text-pasok-700">156/200</span>
+                </div>
+                <div class="w-full bg-slate-100 rounded-full h-2"><div class="bg-pasok-500 h-2 rounded-full" style="width:78%"></div></div>
+              </div>
+              <div>
+                <div class="flex items-center justify-between mb-1">
+                  <span class="text-sm text-slate-700">Revenue Growth</span>
+                  <span class="font-mono text-sm font-bold text-amber-600">140/200</span>
+                </div>
+                <div class="w-full bg-slate-100 rounded-full h-2"><div class="bg-amber-400 h-2 rounded-full" style="width:70%"></div></div>
+              </div>
+              <div>
+                <div class="flex items-center justify-between mb-1">
+                  <span class="text-sm text-slate-700">Social Proof</span>
+                  <span class="font-mono text-sm font-bold text-amber-600">116/200</span>
+                </div>
+                <div class="w-full bg-slate-100 rounded-full h-2"><div class="bg-amber-400 h-2 rounded-full" style="width:58%"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Improvement tips -->
+        <div class="bg-white rounded-xl border border-slate-200 p-6 fade-up fade-up-3">
+          <h3 class="font-bold text-sm text-slate-900 mb-1">Tips Peningkatan Skor</h3>
+          <p class="text-xs text-slate-500 mb-4">Lakukan langkah ini untuk meningkatkan skor kredit Anda</p>
+          <div class="grid grid-cols-3 gap-4">
+            <div class="p-4 rounded-xl bg-pasok-50 border border-pasok-100 hover:shadow-md transition-shadow">
+              <div class="flex items-center gap-2 mb-3">
+                <div class="w-8 h-8 rounded-lg bg-pasok-100 flex items-center justify-center"><i data-lucide="smartphone" class="w-4 h-4 text-pasok-600"></i></div>
+                <span class="text-xs font-bold text-pasok-700 bg-pasok-100 px-2 py-0.5 rounded-full">+30 poin</span>
+              </div>
+              <h4 class="text-sm font-semibold text-slate-900 mb-1">Hubungkan E-Wallet</h4>
+              <p class="text-xs text-slate-500 leading-relaxed">Integrasikan GoPay/OVO/Dana untuk verifikasi transaksi digital otomatis.</p>
+              <button class="mt-3 text-xs font-semibold text-pasok-600 hover:underline">Hubungkan →</button>
+            </div>
+            <div class="p-4 rounded-xl bg-amber-50 border border-amber-100 hover:shadow-md transition-shadow">
+              <div class="flex items-center gap-2 mb-3">
+                <div class="w-8 h-8 rounded-lg bg-amber-100 flex items-center justify-center"><i data-lucide="star" class="w-4 h-4 text-amber-600"></i></div>
+                <span class="text-xs font-bold text-amber-700 bg-amber-100 px-2 py-0.5 rounded-full">+25 poin</span>
+              </div>
+              <h4 class="text-sm font-semibold text-slate-900 mb-1">Kumpulkan Review</h4>
+              <p class="text-xs text-slate-500 leading-relaxed">Minta pelanggan review di Google/Tokopedia untuk meningkatkan social proof.</p>
+              <button class="mt-3 text-xs font-semibold text-amber-600 hover:underline">Pelajari →</button>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 hover:shadow-md transition-shadow">
+              <div class="flex items-center gap-2 mb-3">
+                <div class="w-8 h-8 rounded-lg bg-slate-200 flex items-center justify-center"><i data-lucide="file-text" class="w-4 h-4 text-slate-600"></i></div>
+                <span class="text-xs font-bold text-slate-600 bg-slate-200 px-2 py-0.5 rounded-full">+20 poin</span>
+              </div>
+              <h4 class="text-sm font-semibold text-slate-900 mb-1">Upload Laporan Keuangan</h4>
+              <p class="text-xs text-slate-500 leading-relaxed">Upload laporan laba/rugi 3 bulan terakhir untuk validasi revenue growth.</p>
+              <button class="mt-3 text-xs font-semibold text-slate-600 hover:underline">Upload →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Data connections + Financing -->
+        <div class="grid grid-cols-2 gap-6">
+          <!-- Connected data sources -->
+          <div class="bg-white rounded-xl border border-slate-200 p-6 fade-up fade-up-3">
+            <h3 class="font-bold text-sm text-slate-900 mb-4">Sumber Data Terhubung</h3>
+            <div class="space-y-3">
+              <div class="flex items-center gap-3 p-3 rounded-lg bg-slate-50">
+                <div class="w-8 h-8 rounded-lg bg-emerald-50 flex items-center justify-center"><i data-lucide="check-circle" class="w-4 h-4 text-emerald-500"></i></div>
+                <div class="flex-1">
+                  <p class="text-sm font-medium text-slate-800">Tokopedia Seller</p>
+                  <p class="text-xs text-emerald-600">Terhubung · 1.247 transaksi</p>
+                </div>
+                <span class="text-xs text-slate-400">Sinkronisasi 2j lalu</span>
+              </div>
+              <div class="flex items-center gap-3 p-3 rounded-lg bg-slate-50">
+                <div class="w-8 h-8 rounded-lg bg-emerald-50 flex items-center justify-center"><i data-lucide="check-circle" class="w-4 h-4 text-emerald-500"></i></div>
+                <div class="flex-1">
+                  <p class="text-sm font-medium text-slate-800">GoPay Business</p>
+                  <p class="text-xs text-emerald-600">Terhubung · 856 transaksi</p>
+                </div>
+                <span class="text-xs text-slate-400">Sinkronisasi 1j lalu</span>
+              </div>
+              <div class="flex items-center gap-3 p-3 rounded-lg bg-slate-50">
+                <div class="w-8 h-8 rounded-lg bg-emerald-50 flex items-center justify-center"><i data-lucide="check-circle" class="w-4 h-4 text-emerald-500"></i></div>
+                <div class="flex-1">
+                  <p class="text-sm font-medium text-slate-800">Google Business</p>
+                  <p class="text-xs text-emerald-600">Terhubung · Rating 4.7</p>
+                </div>
+                <span class="text-xs text-slate-400">Sinkronisasi 6j lalu</span>
+              </div>
+              <div class="flex items-center gap-3 p-3 rounded-lg border border-dashed border-slate-300">
+                <div class="w-8 h-8 rounded-lg bg-slate-100 flex items-center justify-center"><i data-lucide="plus-circle" class="w-4 h-4 text-slate-400"></i></div>
+                <div class="flex-1">
+                  <p class="text-sm font-medium text-slate-500">Shopee Seller</p>
+                  <p class="text-xs text-slate-400">Belum terhubung</p>
+                </div>
+                <button class="text-xs font-semibold text-pasok-600 hover:underline">Hubungkan</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Financing options -->
+          <div class="bg-white rounded-xl border border-slate-200 p-6 fade-up fade-up-4">
+            <h3 class="font-bold text-sm text-slate-900 mb-1">Opsi Pembiayaan</h3>
+            <p class="text-xs text-slate-500 mb-4">Berdasarkan skor kredit Anda (742)</p>
+            <div class="space-y-3">
+              <div class="p-4 rounded-xl border border-pasok-200 bg-pasok-50 hover:shadow-md transition-shadow">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-sm font-bold text-slate-900">KUR BRI Mikro</span>
+                  <span class="text-xs px-2 py-1 bg-emerald-100 text-emerald-700 rounded-full font-medium">Eligible</span>
+                </div>
+                <div class="grid grid-cols-3 gap-2 text-xs">
+                  <div><span class="text-slate-400">Plafon</span><p class="font-mono font-bold text-slate-700">Rp 50 jt</p></div>
+                  <div><span class="text-slate-400">Bunga</span><p class="font-mono font-bold text-emerald-600">6%/th</p></div>
+                  <div><span class="text-slate-400">Tenor</span><p class="font-mono font-bold text-slate-700">3 tahun</p></div>
+                </div>
+              </div>
+              <div class="p-4 rounded-xl border border-slate-200 hover:shadow-md transition-shadow">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-sm font-bold text-slate-900">Amartha Modal Usaha</span>
+                  <span class="text-xs px-2 py-1 bg-emerald-100 text-emerald-700 rounded-full font-medium">Eligible</span>
+                </div>
+                <div class="grid grid-cols-3 gap-2 text-xs">
+                  <div><span class="text-slate-400">Plafon</span><p class="font-mono font-bold text-slate-700">Rp 25 jt</p></div>
+                  <div><span class="text-slate-400">Bunga</span><p class="font-mono font-bold text-slate-700">12%/th</p></div>
+                  <div><span class="text-slate-400">Tenor</span><p class="font-mono font-bold text-slate-700">1 tahun</p></div>
+                </div>
+              </div>
+              <div class="p-4 rounded-xl border border-slate-200 hover:shadow-md transition-shadow">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-sm font-bold text-slate-900">Modalku P2P</span>
+                  <span class="text-xs px-2 py-1 bg-amber-100 text-amber-700 rounded-full font-medium">Perlu +58 poin</span>
+                </div>
+                <div class="grid grid-cols-3 gap-2 text-xs">
+                  <div><span class="text-slate-400">Plafon</span><p class="font-mono font-bold text-slate-700">Rp 100 jt</p></div>
+                  <div><span class="text-slate-400">Bunga</span><p class="font-mono font-bold text-slate-700">15%/th</p></div>
+                  <div><span class="text-slate-400">Tenor</span><p class="font-mono font-bold text-slate-700">2 tahun</p></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script>lucide.createIcons();</script>
+  <script src="https://mcp.figma.com/mcp/html-to-design/capture.js"></script>
+</body>
+</html>

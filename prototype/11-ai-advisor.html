@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PasokPintar — AI Supply Advisor</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        fontFamily: { sans:['Plus Jakarta Sans','system-ui','sans-serif'], mono:['JetBrains Mono','monospace'] },
+        colors: { pasok:{50:'#F0FDFA',100:'#CCFBF1',200:'#99F6E4',300:'#5EEAD4',400:'#2DD4BF',500:'#14B8A6',600:'#0D9488',700:'#0F766E',800:'#115E59',900:'#134E4A'} }
+      }}
+    }
+  </script>
+  <style>
+    body { font-family:'Plus Jakarta Sans',sans-serif; }
+    @keyframes fadeUp { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
+    .fade-up { animation:fadeUp .5s ease-out both }
+    .fade-up-1{animation-delay:.1s}.fade-up-2{animation-delay:.2s}.fade-up-3{animation-delay:.3s}
+    @keyframes typing { from{width:0} to{width:100%} }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased">
+  <div class="flex min-h-screen">
+
+    <!-- Sidebar -->
+    <aside class="w-64 bg-white border-r border-slate-200 flex flex-col fixed h-full z-20">
+      <div class="h-16 flex items-center px-6 border-b border-slate-100">
+        <div class="w-7 h-7 rounded-lg bg-pasok-800 flex items-center justify-center mr-2"><i data-lucide="package" class="w-4 h-4 text-white"></i></div>
+        <span class="text-lg font-bold">Pasok<span class="text-pasok-600">Pintar</span></span>
+      </div>
+      <nav class="flex-1 px-4 py-6 space-y-1">
+        <a href="02-dashboard.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-50 text-sm"><i data-lucide="layout-dashboard" class="w-5 h-5"></i>Dashboard</a>
+        <a href="04-bahan-baku.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-50 text-sm"><i data-lucide="package" class="w-5 h-5"></i>Bahan Baku</a>
+        <a href="03-price-intelligence.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-50 text-sm"><i data-lucide="line-chart" class="w-5 h-5"></i>Harga</a>
+        <a href="05-demand-forecast.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-50 text-sm"><i data-lucide="bar-chart-3" class="w-5 h-5"></i>Prediksi Permintaan</a>
+        <a href="06-credit-score.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-50 text-sm"><i data-lucide="shield-check" class="w-5 h-5"></i>Skor Kredit</a>
+        <a href="07-alerts.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-50 text-sm"><i data-lucide="bell" class="w-5 h-5"></i>Alerts<span class="ml-auto bg-red-500 text-white text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center">3</span></a>
+        <a href="11-ai-advisor.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-pasok-50 text-pasok-700 font-semibold text-sm"><i data-lucide="message-circle" class="w-5 h-5"></i>AI Advisor</a>
+        <div class="pt-6 mt-6 border-t border-slate-100">
+          <a href="13-profile.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-50 text-sm"><i data-lucide="user" class="w-5 h-5"></i>Profil</a>
+          <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-50 text-sm"><i data-lucide="help-circle" class="w-5 h-5"></i>Bantuan</a>
+        </div>
+      </nav>
+    </aside>
+
+    <main class="flex-1 ml-64 flex flex-col h-screen">
+      <!-- Top Bar -->
+      <header class="h-16 bg-white border-b border-slate-200 flex items-center justify-between px-8 flex-shrink-0">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 bg-pasok-100 rounded-xl flex items-center justify-center"><i data-lucide="message-circle" class="w-5 h-5 text-pasok-600"></i></div>
+          <div>
+            <h1 class="text-lg font-bold">AI Supply Advisor</h1>
+            <p class="text-xs text-slate-500">Asisten AI untuk supply chain Anda</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-3">
+          <button class="px-3 py-1.5 border border-slate-200 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-50">Riwayat Chat</button>
+          <button class="px-3 py-1.5 border border-slate-200 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-50">Chat Baru</button>
+        </div>
+      </header>
+
+      <!-- Chat Area -->
+      <div class="flex-1 overflow-y-auto p-8 space-y-6">
+
+        <!-- System Welcome -->
+        <div class="flex justify-center mb-4 fade-up">
+          <div class="bg-pasok-50 border border-pasok-100 rounded-xl px-6 py-3 max-w-lg text-center">
+            <p class="text-sm text-pasok-700 font-medium">Halo Pak Budi! Saya asisten AI PasokPintar.</p>
+            <p class="text-xs text-pasok-600 mt-1">Saya bisa membantu soal bahan baku, harga, supply chain, dan ekspor.</p>
+          </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="flex flex-wrap gap-2 justify-center mb-6 fade-up fade-up-1">
+          <button class="px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs font-medium text-slate-700 hover:border-pasok-300 hover:bg-pasok-50 transition-all flex items-center gap-1.5">
+            <i data-lucide="trending-up" class="w-3.5 h-3.5 text-pasok-600"></i>Prediksi harga rotan minggu depan
+          </button>
+          <button class="px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs font-medium text-slate-700 hover:border-pasok-300 hover:bg-pasok-50 transition-all flex items-center gap-1.5">
+            <i data-lucide="package" class="w-3.5 h-3.5 text-amber-500"></i>Carikan supplier termurah
+          </button>
+          <button class="px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs font-medium text-slate-700 hover:border-pasok-300 hover:bg-pasok-50 transition-all flex items-center gap-1.5">
+            <i data-lucide="globe" class="w-3.5 h-3.5 text-blue-500"></i>Bagaimana cara mulai ekspor?
+          </button>
+          <button class="px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs font-medium text-slate-700 hover:border-pasok-300 hover:bg-pasok-50 transition-all flex items-center gap-1.5">
+            <i data-lucide="shield-check" class="w-3.5 h-3.5 text-emerald-500"></i>Jelaskan skor kredit saya
+          </button>
+        </div>
+
+        <!-- User Message 1 -->
+        <div class="flex justify-end fade-up fade-up-1">
+          <div class="bg-pasok-600 text-white rounded-2xl rounded-br-md px-5 py-3 max-w-md">
+            <p class="text-sm">Harga rotan naik terus nih. Kapan sebaiknya saya beli stok besar?</p>
+          </div>
+        </div>
+
+        <!-- AI Response 1 -->
+        <div class="flex gap-3 fade-up fade-up-2">
+          <div class="w-8 h-8 bg-pasok-100 rounded-lg flex items-center justify-center flex-shrink-0 mt-1"><i data-lucide="message-circle" class="w-4 h-4 text-pasok-600"></i></div>
+          <div class="bg-white border border-slate-200 rounded-2xl rounded-bl-md px-5 py-4 max-w-lg">
+            <p class="text-sm text-slate-700 mb-3">Berdasarkan analisis data harga rotan mentah dari <span class="font-semibold text-slate-900">PIHPS Bank Indonesia</span>, berikut rekomendasi saya:</p>
+
+            <!-- Insight Card inside chat -->
+            <div class="bg-pasok-50 border border-pasok-100 rounded-xl p-4 mb-3">
+              <div class="flex items-center gap-2 mb-2">
+                <div class="w-6 h-6 bg-pasok-200 rounded-md flex items-center justify-center"><i data-lucide="trending-up" class="w-3.5 h-3.5 text-pasok-700"></i></div>
+                <p class="text-xs font-semibold text-pasok-800">Prediksi Harga 14 Hari</p>
+              </div>
+              <div class="flex items-baseline gap-3">
+                <span class="text-xl font-extrabold font-mono text-pasok-700">Rp 13.500</span>
+                <span class="text-xs font-semibold text-red-600">↑ 8% dari sekarang</span>
+              </div>
+              <p class="text-xs text-pasok-600 mt-1">Confidence: 87% · Sumber: PIHPS BI, OpenWeather</p>
+            </div>
+
+            <p class="text-sm text-slate-700 mb-2"><span class="font-semibold">Rekomendasi:</span> Beli dalam <span class="font-semibold text-pasok-700">3-5 hari ke depan</span>. Harga saat ini Rp 12.500/kg relatif masih rendah. Faktor yang mendorong kenaikan:</p>
+            <ul class="text-sm text-slate-600 space-y-1 ml-4 list-disc mb-3">
+              <li>Musim hujan memperlambat panen di Kalimantan</li>
+              <li>Permintaan global naik (furniture expo Eropa)</li>
+              <li>Stok di supplier utama menipis</li>
+            </ul>
+
+            <div class="flex gap-2">
+              <button class="px-3 py-1.5 bg-pasok-600 text-white text-xs font-semibold rounded-lg hover:bg-pasok-700">Cari Supplier Sekarang</button>
+              <button class="px-3 py-1.5 border border-slate-200 text-xs font-semibold text-slate-600 rounded-lg hover:bg-slate-50">Set Price Alert</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- User Message 2 -->
+        <div class="flex justify-end fade-up fade-up-3">
+          <div class="bg-pasok-600 text-white rounded-2xl rounded-br-md px-5 py-3 max-w-md">
+            <p class="text-sm">Kalau saya mau ekspor kursi rotan ke Jepang, apa saja yang perlu disiapkan?</p>
+          </div>
+        </div>
+
+        <!-- AI Response 2 -->
+        <div class="flex gap-3 fade-up fade-up-3">
+          <div class="w-8 h-8 bg-pasok-100 rounded-lg flex items-center justify-center flex-shrink-0 mt-1"><i data-lucide="message-circle" class="w-4 h-4 text-pasok-600"></i></div>
+          <div class="bg-white border border-slate-200 rounded-2xl rounded-bl-md px-5 py-4 max-w-lg">
+            <p class="text-sm text-slate-700 mb-3">Ekspor furnitur rotan ke Jepang membutuhkan beberapa persiapan. Berdasarkan profil bisnis Anda (skor kesiapan ekspor: <span class="font-semibold text-amber-600">60/100</span>), berikut langkah-langkahnya:</p>
+
+            <div class="space-y-3 mb-3">
+              <div class="flex items-start gap-3">
+                <div class="w-6 h-6 bg-emerald-100 rounded-md flex items-center justify-center flex-shrink-0 mt-0.5"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600"></i></div>
+                <div>
+                  <p class="text-sm font-semibold text-slate-900">1. Dokumen Legal</p>
+                  <p class="text-xs text-slate-500">NIB ✓ · NPWP ✓ · <span class="text-red-600 font-medium">ETPIK (belum)</span> · <span class="text-red-600 font-medium">Fumigation Certificate (belum)</span></p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3">
+                <div class="w-6 h-6 bg-amber-100 rounded-md flex items-center justify-center flex-shrink-0 mt-0.5"><i data-lucide="clock" class="w-3.5 h-3.5 text-amber-600"></i></div>
+                <div>
+                  <p class="text-sm font-semibold text-slate-900">2. Standar Jepang (JIS/JAS)</p>
+                  <p class="text-xs text-slate-500">Produk rotan perlu memenuhi standar keamanan material. Proses sertifikasi ~2 bulan.</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3">
+                <div class="w-6 h-6 bg-pasok-100 rounded-md flex items-center justify-center flex-shrink-0 mt-0.5"><i data-lucide="ship" class="w-3.5 h-3.5 text-pasok-600"></i></div>
+                <div>
+                  <p class="text-sm font-semibold text-slate-900">3. Logistik & Pengiriman</p>
+                  <p class="text-xs text-slate-500">Estimasi biaya pengiriman Cirebon → Tokyo: Rp 15-25 juta / kontainer 20ft. Transit 7-14 hari.</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3">
+                <div class="w-6 h-6 bg-blue-100 rounded-md flex items-center justify-center flex-shrink-0 mt-0.5"><i data-lucide="wallet" class="w-3.5 h-3.5 text-blue-600"></i></div>
+                <div>
+                  <p class="text-sm font-semibold text-slate-900">4. Pembayaran (L/C)</p>
+                  <p class="text-xs text-slate-500">Jepang umumnya menggunakan skema Letter of Credit. Konsultasi dengan bank Anda.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex gap-2">
+              <button class="px-3 py-1.5 bg-pasok-600 text-white text-xs font-semibold rounded-lg hover:bg-pasok-700">Lihat Detail Kesiapan Ekspor</button>
+              <button class="px-3 py-1.5 border border-slate-200 text-xs font-semibold text-slate-600 rounded-lg hover:bg-slate-50">Jadwalkan Konsultasi</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chat Input -->
+      <div class="border-t border-slate-200 bg-white px-8 py-4 flex-shrink-0">
+        <div class="flex items-end gap-3 max-w-3xl mx-auto">
+          <div class="flex-1 relative">
+            <textarea rows="1" placeholder="Tanyakan seputar supply chain, harga, ekspor..." class="w-full px-4 py-3 border border-slate-200 rounded-xl text-sm resize-none focus:outline-none focus:ring-2 focus:ring-pasok-500/20 focus:border-pasok-500 pr-24"></textarea>
+            <div class="absolute right-2 bottom-2 flex items-center gap-1">
+              <button class="p-1.5 text-slate-400 hover:text-slate-600 rounded-lg hover:bg-slate-100"><i data-lucide="paperclip" class="w-4 h-4"></i></button>
+              <button class="p-1.5 text-slate-400 hover:text-slate-600 rounded-lg hover:bg-slate-100"><i data-lucide="mic" class="w-4 h-4"></i></button>
+            </div>
+          </div>
+          <button class="p-3 bg-pasok-600 hover:bg-pasok-700 text-white rounded-xl transition-colors flex-shrink-0"><i data-lucide="send" class="w-5 h-5"></i></button>
+        </div>
+        <p class="text-center text-xs text-slate-400 mt-2">AI Advisor memberikan saran berdasarkan data. Selalu verifikasi informasi penting.</p>
+      </div>
+    </main>
+  </div>
+
+  <script>lucide.createIcons();</script>
+  <script src="https://mcp.figma.com/mcp/html-to-design/capture.js" async></script>
+</body>
+</html>

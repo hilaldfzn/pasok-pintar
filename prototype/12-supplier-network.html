@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PasokPintar — Supplier Network & Review</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        fontFamily: { sans:['Plus Jakarta Sans','system-ui','sans-serif'], mono:['JetBrains Mono','monospace'] },
+        colors: { pasok:{50:'#F0FDFA',100:'#CCFBF1',200:'#99F6E4',300:'#5EEAD4',400:'#2DD4BF',500:'#14B8A6',600:'#0D9488',700:'#0F766E',800:'#115E59',900:'#134E4A'} }
+      }}
+    }
+  </script>
+  <style>
+    body { font-family:'Plus Jakarta Sans',sans-serif; }
+    @keyframes fadeUp { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
+    .fade-up { animation:fadeUp .5s ease-out both }
+    .fade-up-1{animation-delay:.1s}.fade-up-2{animation-delay:.2s}.fade-up-3{animation-delay:.3s}.fade-up-4{animation-delay:.4s}.fade-up-5{animation-delay:.5s}
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased">
+  <div class="flex min-h-screen">
+
+    <!-- Sidebar -->
+    <aside class="w-64 bg-white border-r border-slate-200 flex flex-col fixed h-full z-20">
+      <div class="h-16 flex items-center px-6 border-b border-slate-100">
+        <div class="w-7 h-7 rounded-lg bg-pasok-800 flex items-center justify-center mr-2"><i data-lucide="package" class="w-4 h-4 text-white"></i></div>
+        <span class="text-lg font-bold">Pasok<span class="text-pasok-600">Pintar</span></span>
+      </div>
+      <nav class="flex-1 px-4 py-6 space-y-1">
+        <a href="02-dashboard.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-50 text-sm"><i data-lucide="layout-dashboard" class="w-5 h-5"></i>Dashboard</a>
+        <a href="04-bahan-baku.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-50 text-sm"><i data-lucide="package" class="w-5 h-5"></i>Bahan Baku</a>
+        <a href="03-price-intelligence.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-50 text-sm"><i data-lucide="line-chart" class="w-5 h-5"></i>Harga</a>
+        <a href="05-demand-forecast.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-50 text-sm"><i data-lucide="bar-chart-3" class="w-5 h-5"></i>Prediksi Permintaan</a>
+        <a href="06-credit-score.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-50 text-sm"><i data-lucide="shield-check" class="w-5 h-5"></i>Skor Kredit</a>
+        <a href="07-alerts.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-50 text-sm"><i data-lucide="bell" class="w-5 h-5"></i>Alerts<span class="ml-auto bg-red-500 text-white text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center">3</span></a>
+        <a href="12-supplier-network.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-pasok-50 text-pasok-700 font-semibold text-sm"><i data-lucide="users" class="w-5 h-5"></i>Jaringan Supplier</a>
+        <div class="pt-6 mt-6 border-t border-slate-100">
+          <a href="13-profile.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-50 text-sm"><i data-lucide="user" class="w-5 h-5"></i>Profil</a>
+          <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-50 text-sm"><i data-lucide="help-circle" class="w-5 h-5"></i>Bantuan</a>
+        </div>
+      </nav>
+    </aside>
+
+    <main class="flex-1 ml-64">
+      <header class="h-16 bg-white border-b border-slate-200 flex items-center justify-between px-8 sticky top-0 z-10">
+        <div>
+          <h1 class="text-lg font-bold">Jaringan Supplier</h1>
+          <p class="text-xs text-slate-500">Temukan & review supplier terpercaya</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="relative">
+            <i data-lucide="search" class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400"></i>
+            <input type="text" placeholder="Cari supplier..." class="pl-10 pr-4 py-2 border border-slate-200 rounded-lg text-sm w-64 focus:outline-none focus:ring-2 focus:ring-pasok-500/20 focus:border-pasok-500" />
+          </div>
+          <div class="w-8 h-8 rounded-full bg-pasok-100 text-pasok-700 flex items-center justify-center text-xs font-bold">BW</div>
+        </div>
+      </header>
+
+      <div class="p-8">
+        <!-- Stats Row -->
+        <div class="grid grid-cols-4 gap-4 mb-6">
+          <div class="bg-white rounded-xl border border-slate-200 p-4 fade-up">
+            <p class="text-xs text-slate-500">Total Supplier</p>
+            <p class="text-2xl font-extrabold font-mono text-slate-900 mt-1">127</p>
+          </div>
+          <div class="bg-white rounded-xl border border-slate-200 p-4 fade-up fade-up-1">
+            <p class="text-xs text-slate-500">Terverifikasi</p>
+            <p class="text-2xl font-extrabold font-mono text-emerald-600 mt-1">89</p>
+          </div>
+          <div class="bg-white rounded-xl border border-slate-200 p-4 fade-up fade-up-2">
+            <p class="text-xs text-slate-500">Rata-rata Rating</p>
+            <p class="text-2xl font-extrabold font-mono text-amber-500 mt-1">4.3<span class="text-sm text-slate-400">/5</span></p>
+          </div>
+          <div class="bg-white rounded-xl border border-slate-200 p-4 fade-up fade-up-3">
+            <p class="text-xs text-slate-500">Supplier Anda</p>
+            <p class="text-2xl font-extrabold font-mono text-pasok-700 mt-1">5</p>
+          </div>
+        </div>
+
+        <!-- Filter Chips -->
+        <div class="flex items-center gap-2 mb-6 fade-up">
+          <span class="text-sm font-medium text-slate-600 mr-1">Kategori:</span>
+          <button class="px-3 py-1.5 bg-pasok-600 text-white text-xs font-semibold rounded-full">Semua</button>
+          <button class="px-3 py-1.5 bg-white border border-slate-200 text-xs font-medium text-slate-600 rounded-full hover:border-pasok-300">Rotan</button>
+          <button class="px-3 py-1.5 bg-white border border-slate-200 text-xs font-medium text-slate-600 rounded-full hover:border-pasok-300">Kayu</button>
+          <button class="px-3 py-1.5 bg-white border border-slate-200 text-xs font-medium text-slate-600 rounded-full hover:border-pasok-300">Cat & Finishing</button>
+          <button class="px-3 py-1.5 bg-white border border-slate-200 text-xs font-medium text-slate-600 rounded-full hover:border-pasok-300">Perekat</button>
+          <button class="px-3 py-1.5 bg-white border border-slate-200 text-xs font-medium text-slate-600 rounded-full hover:border-pasok-300">Tekstil</button>
+          <div class="ml-auto flex items-center gap-2">
+            <span class="text-xs text-slate-400">Urutkan:</span>
+            <div class="text-xs border border-slate-200 rounded-lg px-2 py-1 bg-white flex items-center gap-1 cursor-pointer">
+              <span>Rating Tertinggi</span>
+              <i data-lucide="chevron-down" class="w-3 h-3 text-slate-400"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- Supplier Grid -->
+        <div class="grid grid-cols-2 gap-4 mb-6">
+          <!-- Supplier 1 - Featured -->
+          <div class="bg-white rounded-xl border-2 border-pasok-200 p-5 hover:shadow-md transition-shadow fade-up fade-up-1 relative">
+            <div class="absolute top-4 right-4"><span class="px-2 py-0.5 bg-amber-100 text-amber-700 text-xs font-semibold rounded-full flex items-center gap-1"><i data-lucide="star" class="w-3 h-3 fill-amber-500 text-amber-500"></i>Top Rated</span></div>
+            <div class="flex items-start gap-4">
+              <div class="w-14 h-14 bg-pasok-100 rounded-xl flex items-center justify-center text-lg font-bold text-pasok-700">RS</div>
+              <div class="flex-1">
+                <div class="flex items-center gap-2">
+                  <h3 class="text-base font-bold">PT Rotan Sejahtera</h3>
+                  <span class="px-1.5 py-0.5 bg-emerald-100 text-emerald-700 text-[10px] font-semibold rounded flex items-center gap-0.5"><i data-lucide="check-circle" class="w-3 h-3"></i>Verified</span>
+                </div>
+                <p class="text-xs text-slate-500 mt-0.5">Rotan Mentah, Rotan Setengah Jadi · Kalimantan Barat</p>
+                <div class="flex items-center gap-3 mt-2">
+                  <div class="flex items-center gap-0.5">
+                    <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400 text-amber-400"></i>
+                    <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400 text-amber-400"></i>
+                    <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400 text-amber-400"></i>
+                    <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400 text-amber-400"></i>
+                    <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400 text-amber-400"></i>
+                    <span class="text-xs font-mono font-semibold text-slate-700 ml-1">4.9</span>
+                    <span class="text-xs text-slate-400">(128 review)</span>
+                  </div>
+                </div>
+                <div class="flex flex-wrap gap-1.5 mt-3">
+                  <span class="px-2 py-0.5 bg-pasok-50 text-pasok-700 text-[10px] font-medium rounded">Fast Delivery</span>
+                  <span class="px-2 py-0.5 bg-blue-50 text-blue-700 text-[10px] font-medium rounded">Bulk Order</span>
+                  <span class="px-2 py-0.5 bg-emerald-50 text-emerald-700 text-[10px] font-medium rounded">Konsisten</span>
+                </div>
+                <div class="flex items-center gap-2 mt-3">
+                  <button class="px-3 py-1.5 bg-pasok-600 text-white text-xs font-semibold rounded-lg hover:bg-pasok-700">Hubungi</button>
+                  <button class="px-3 py-1.5 border border-slate-200 text-xs font-semibold text-slate-600 rounded-lg hover:bg-slate-50">Lihat Profil</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Supplier 2 -->
+          <div class="bg-white rounded-xl border border-slate-200 p-5 hover:shadow-md transition-shadow fade-up fade-up-2">
+            <div class="flex items-start gap-4">
+              <div class="w-14 h-14 bg-amber-100 rounded-xl flex items-center justify-center text-lg font-bold text-amber-700">KJ</div>
+              <div class="flex-1">
+                <div class="flex items-center gap-2">
+                  <h3 class="text-base font-bold">CV Kayu Jaya</h3>
+                  <span class="px-1.5 py-0.5 bg-emerald-100 text-emerald-700 text-[10px] font-semibold rounded flex items-center gap-0.5"><i data-lucide="check-circle" class="w-3 h-3"></i>Verified</span>
+                </div>
+                <p class="text-xs text-slate-500 mt-0.5">Kayu Jati, Kayu Mahoni · Jepara, Jawa Tengah</p>
+                <div class="flex items-center gap-3 mt-2">
+                  <div class="flex items-center gap-0.5">
+                    <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400 text-amber-400"></i>
+                    <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400 text-amber-400"></i>
+                    <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400 text-amber-400"></i>
+                    <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400 text-amber-400"></i>
+                    <i data-lucide="star" class="w-3.5 h-3.5 text-slate-300"></i>
+                    <span class="text-xs font-mono font-semibold text-slate-700 ml-1">4.5</span>
+                    <span class="text-xs text-slate-400">(87 review)</span>
+                  </div>
+                </div>
+                <div class="flex flex-wrap gap-1.5 mt-3">
+                  <span class="px-2 py-0.5 bg-amber-50 text-amber-700 text-[10px] font-medium rounded">Premium Quality</span>
+                  <span class="px-2 py-0.5 bg-pasok-50 text-pasok-700 text-[10px] font-medium rounded">Sertifikat SVLK</span>
+                </div>
+                <div class="flex items-center gap-2 mt-3">
+                  <button class="px-3 py-1.5 bg-pasok-600 text-white text-xs font-semibold rounded-lg hover:bg-pasok-700">Hubungi</button>
+                  <button class="px-3 py-1.5 border border-slate-200 text-xs font-semibold text-slate-600 rounded-lg hover:bg-slate-50">Lihat Profil</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Supplier 3 -->
+          <div class="bg-white rounded-xl border border-slate-200 p-5 hover:shadow-md transition-shadow fade-up fade-up-3">
+            <div class="flex items-start gap-4">
+              <div class="w-14 h-14 bg-blue-100 rounded-xl flex items-center justify-center text-lg font-bold text-blue-700">CP</div>
+              <div class="flex-1">
+                <div class="flex items-center gap-2">
+                  <h3 class="text-base font-bold">UD Cat Prima</h3>
+                </div>
+                <p class="text-xs text-slate-500 mt-0.5">Cat Pernis, Finishing · Surabaya, Jawa Timur</p>
+                <div class="flex items-center gap-3 mt-2">
+                  <div class="flex items-center gap-0.5">
+                    <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400 text-amber-400"></i>
+                    <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400 text-amber-400"></i>
+                    <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400 text-amber-400"></i>
+                    <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400 text-amber-400"></i>
+                    <i data-lucide="star" class="w-3.5 h-3.5 text-slate-300"></i>
+                    <span class="text-xs font-mono font-semibold text-slate-700 ml-1">4.2</span>
+                    <span class="text-xs text-slate-400">(53 review)</span>
+                  </div>
+                </div>
+                <div class="flex flex-wrap gap-1.5 mt-3">
+                  <span class="px-2 py-0.5 bg-emerald-50 text-emerald-700 text-[10px] font-medium rounded">Eco-Friendly</span>
+                  <span class="px-2 py-0.5 bg-blue-50 text-blue-700 text-[10px] font-medium rounded">Sample Gratis</span>
+                </div>
+                <div class="flex items-center gap-2 mt-3">
+                  <button class="px-3 py-1.5 bg-pasok-600 text-white text-xs font-semibold rounded-lg hover:bg-pasok-700">Hubungi</button>
+                  <button class="px-3 py-1.5 border border-slate-200 text-xs font-semibold text-slate-600 rounded-lg hover:bg-slate-50">Lihat Profil</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Supplier 4 -->
+          <div class="bg-white rounded-xl border border-slate-200 p-5 hover:shadow-md transition-shadow fade-up fade-up-4">
+            <div class="flex items-start gap-4">
+              <div class="w-14 h-14 bg-emerald-100 rounded-xl flex items-center justify-center text-lg font-bold text-emerald-700">LM</div>
+              <div class="flex-1">
+                <div class="flex items-center gap-2">
+                  <h3 class="text-base font-bold">PT Lem Makmur</h3>
+                  <span class="px-1.5 py-0.5 bg-emerald-100 text-emerald-700 text-[10px] font-semibold rounded flex items-center gap-0.5"><i data-lucide="check-circle" class="w-3 h-3"></i>Verified</span>
+                </div>
+                <p class="text-xs text-slate-500 mt-0.5">Lem Kayu, Perekat Industri · Tangerang, Banten</p>
+                <div class="flex items-center gap-3 mt-2">
+                  <div class="flex items-center gap-0.5">
+                    <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400 text-amber-400"></i>
+                    <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400 text-amber-400"></i>
+                    <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400 text-amber-400"></i>
+                    <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400 text-amber-400"></i>
+                    <i data-lucide="star" class="w-3.5 h-3.5 text-slate-300"></i>
+                    <span class="text-xs font-mono font-semibold text-slate-700 ml-1">4.0</span>
+                    <span class="text-xs text-slate-400">(41 review)</span>
+                  </div>
+                </div>
+                <div class="flex flex-wrap gap-1.5 mt-3">
+                  <span class="px-2 py-0.5 bg-pasok-50 text-pasok-700 text-[10px] font-medium rounded">Fast Delivery</span>
+                  <span class="px-2 py-0.5 bg-amber-50 text-amber-700 text-[10px] font-medium rounded">Harga Bersaing</span>
+                </div>
+                <div class="flex items-center gap-2 mt-3">
+                  <button class="px-3 py-1.5 bg-pasok-600 text-white text-xs font-semibold rounded-lg hover:bg-pasok-700">Hubungi</button>
+                  <button class="px-3 py-1.5 border border-slate-200 text-xs font-semibold text-slate-600 rounded-lg hover:bg-slate-50">Lihat Profil</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Reviews -->
+        <div class="bg-white rounded-xl border border-slate-200 p-6 fade-up fade-up-4">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="text-base font-bold">Review Terbaru dari Komunitas</h3>
+            <a href="#" class="text-xs text-pasok-600 font-semibold hover:underline">Lihat Semua</a>
+          </div>
+          <div class="space-y-4">
+            <div class="flex items-start gap-3 p-4 bg-slate-50 rounded-xl">
+              <div class="w-9 h-9 bg-pasok-100 rounded-full flex items-center justify-center text-xs font-bold text-pasok-700">AR</div>
+              <div class="flex-1">
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-2">
+                    <p class="text-sm font-semibold">Andi Rizki</p>
+                    <span class="text-xs text-slate-400">untuk PT Rotan Sejahtera</span>
+                  </div>
+                  <span class="text-xs text-slate-400">2 hari lalu</span>
+                </div>
+                <div class="flex items-center gap-0.5 mt-1">
+                  <i data-lucide="star" class="w-3 h-3 fill-amber-400 text-amber-400"></i>
+                  <i data-lucide="star" class="w-3 h-3 fill-amber-400 text-amber-400"></i>
+                  <i data-lucide="star" class="w-3 h-3 fill-amber-400 text-amber-400"></i>
+                  <i data-lucide="star" class="w-3 h-3 fill-amber-400 text-amber-400"></i>
+                  <i data-lucide="star" class="w-3 h-3 fill-amber-400 text-amber-400"></i>
+                </div>
+                <p class="text-xs text-slate-600 mt-1.5">Kualitas rotan sangat bagus dan konsisten. Pengiriman selalu tepat waktu. Sudah 6 bulan berlangganan, tidak pernah mengecewakan.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3 p-4 bg-slate-50 rounded-xl">
+              <div class="w-9 h-9 bg-amber-100 rounded-full flex items-center justify-center text-xs font-bold text-amber-700">SM</div>
+              <div class="flex-1">
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-2">
+                    <p class="text-sm font-semibold">Siti Maryam</p>
+                    <span class="text-xs text-slate-400">untuk CV Kayu Jaya</span>
+                  </div>
+                  <span class="text-xs text-slate-400">5 hari lalu</span>
+                </div>
+                <div class="flex items-center gap-0.5 mt-1">
+                  <i data-lucide="star" class="w-3 h-3 fill-amber-400 text-amber-400"></i>
+                  <i data-lucide="star" class="w-3 h-3 fill-amber-400 text-amber-400"></i>
+                  <i data-lucide="star" class="w-3 h-3 fill-amber-400 text-amber-400"></i>
+                  <i data-lucide="star" class="w-3 h-3 fill-amber-400 text-amber-400"></i>
+                  <i data-lucide="star" class="w-3 h-3 text-slate-300"></i>
+                </div>
+                <p class="text-xs text-slate-600 mt-1.5">Kayu jati kualitas premium. Sedikit delay di pengiriman terakhir, tapi sudah dikomunikasikan sebelumnya. Overall sangat recommended.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>lucide.createIcons();</script>
+  <script src="https://mcp.figma.com/mcp/html-to-design/capture.js" async></script>
+</body>
+</html>

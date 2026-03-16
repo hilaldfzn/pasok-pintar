@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PasokPintar — AI-Powered Supply Chain Intelligence untuk UMKM</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Plus Jakarta Sans','system-ui','sans-serif'], mono: ['JetBrains Mono','monospace'] },
+          colors: {
+            pasok: { 50:'#F0FDFA',100:'#CCFBF1',200:'#99F6E4',300:'#5EEAD4',400:'#2DD4BF',500:'#14B8A6',600:'#0D9488',700:'#0F766E',800:'#115E59',900:'#134E4A' },
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    @keyframes fadeUp { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:translateY(0); } }
+    .fade-up { animation: fadeUp .6s ease-out both; }
+    .fade-up-1 { animation-delay:.1s } .fade-up-2 { animation-delay:.2s } .fade-up-3 { animation-delay:.3s }
+    .fade-up-4 { animation-delay:.4s } .fade-up-5 { animation-delay:.5s } .fade-up-6 { animation-delay:.6s }
+    @keyframes ticker { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+    .ticker-track { animation: ticker 30s linear infinite; }
+    .ticker-track:hover { animation-play-state: paused; }
+  </style>
+</head>
+<body class="bg-white text-slate-900 antialiased">
+
+  <!-- Navbar -->
+  <nav class="sticky top-0 z-50 bg-white/90 backdrop-blur border-b border-slate-100">
+    <div class="max-w-7xl mx-auto flex items-center justify-between px-6 h-16">
+      <div class="flex items-center gap-2">
+        <div class="w-8 h-8 rounded-lg bg-pasok-800 flex items-center justify-center">
+          <i data-lucide="package" class="w-4 h-4 text-white"></i>
+        </div>
+        <span class="text-lg font-bold tracking-tight">Pasok<span class="text-pasok-600">Pintar</span></span>
+      </div>
+      <div class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600">
+        <a href="#fitur" class="hover:text-slate-900 transition-colors">Fitur</a>
+        <a href="#cara-kerja" class="hover:text-slate-900 transition-colors">Cara Kerja</a>
+        <a href="#" class="hover:text-slate-900 transition-colors">Harga</a>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="#" class="text-sm font-semibold text-slate-700 hover:text-slate-900 px-3 py-2">Masuk</a>
+        <a href="#" class="text-sm font-semibold text-white bg-pasok-600 hover:bg-pasok-700 px-4 py-2 rounded-lg transition-colors">Mulai Gratis</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="relative overflow-hidden" style="background: linear-gradient(180deg, #F8FAFC 0%, #F0FDFA 100%);">
+    <div class="max-w-7xl mx-auto px-6 py-20 lg:py-28">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div class="fade-up">
+          <div class="inline-flex items-center gap-2 bg-pasok-100 text-pasok-700 text-xs font-semibold px-3 py-1.5 rounded-full mb-6">
+            <i data-lucide="zap" class="w-3.5 h-3.5"></i>
+            Platform Supply Chain Cerdas untuk UMKM
+          </div>
+          <h1 class="text-4xl lg:text-5xl font-extrabold leading-tight tracking-tight text-slate-900 mb-5">
+            Dari Bahan Baku Sampai Ekspor, Semua Terpantau &amp; Terprediksi
+          </h1>
+          <p class="text-lg text-slate-600 leading-relaxed mb-8 max-w-lg">
+            Platform AI yang membantu UMKM Indonesia mengoptimalkan supply chain dengan data alternatif dan predictive analytics — dari pengadaan bahan baku hingga akses pasar.
+          </p>
+          <div class="flex flex-wrap gap-3 mb-4">
+            <a href="#" class="inline-flex items-center gap-2 text-sm font-semibold text-white bg-pasok-600 hover:bg-pasok-700 px-6 py-3 rounded-lg transition-colors shadow-sm">
+              Mulai Gratis
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+            <a href="#" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-700 bg-white hover:bg-slate-50 border border-slate-200 px-6 py-3 rounded-lg transition-colors">
+              <i data-lucide="play-circle" class="w-4 h-4"></i>
+              Lihat Demo
+            </a>
+          </div>
+          <p class="text-xs text-slate-400">Gratis untuk UMKM · Tanpa kartu kredit · Setup 5 menit</p>
+        </div>
+        <!-- Dashboard Preview Card -->
+        <div class="fade-up fade-up-2">
+          <div class="bg-white rounded-2xl shadow-xl border border-slate-200 p-6 relative">
+            <div class="flex items-center justify-between mb-5">
+              <div><p class="text-xs text-slate-500">Harga Rotan Mentah</p><p class="text-xl font-bold font-mono">Rp 12.500<span class="text-xs text-red-500 ml-2">↑ 3.2%</span></p></div>
+              <div class="bg-pasok-100 text-pasok-700 text-xs font-bold px-3 py-1 rounded-full">Akurasi 87%</div>
+            </div>
+            <svg viewBox="0 0 400 120" class="w-full mb-5">
+              <line x1="0" y1="30" x2="400" y2="30" stroke="#F1F5F9" stroke-width="1"/><line x1="0" y1="60" x2="400" y2="60" stroke="#F1F5F9" stroke-width="1"/><line x1="0" y1="90" x2="400" y2="90" stroke="#F1F5F9" stroke-width="1"/>
+              <path d="M0,95 L40,85 L80,88 L120,75 L160,70 L200,58 L240,55 L260,50" fill="none" stroke="#0D9488" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M260,50 L300,42 L340,35 L380,28" fill="none" stroke="#0D9488" stroke-width="2.5" stroke-dasharray="6 4" stroke-linecap="round"/>
+              <path d="M260,50 L300,42 L340,35 L380,28 L380,45 L340,48 L300,52 L260,55 Z" fill="#0D9488" opacity="0.08"/>
+              <circle cx="260" cy="50" r="4" fill="white" stroke="#0D9488" stroke-width="2"/>
+            </svg>
+            <div class="grid grid-cols-3 gap-3">
+              <div class="bg-slate-50 rounded-lg p-3 text-center"><p class="text-xs text-slate-500">Skor Kredit</p><p class="text-lg font-bold font-mono text-pasok-700">742</p></div>
+              <div class="bg-slate-50 rounded-lg p-3 text-center"><p class="text-xs text-slate-500">Demand</p><p class="text-lg font-bold font-mono">~45 unit</p></div>
+              <div class="bg-slate-50 rounded-lg p-3 text-center"><p class="text-xs text-slate-500">Alert Aktif</p><p class="text-lg font-bold font-mono text-amber-500">3</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Commodity Price Ticker -->
+    <div class="border-t border-slate-200/60 bg-white/60 backdrop-blur-sm">
+      <div class="max-w-full overflow-hidden">
+        <div class="flex items-center">
+          <div class="shrink-0 bg-pasok-600 text-white text-xs font-bold px-4 py-3 flex items-center gap-1.5 z-10">
+            <i data-lucide="radio" class="w-3.5 h-3.5"></i>
+            HARGA LIVE
+          </div>
+          <div class="overflow-hidden flex-1">
+            <div class="ticker-track flex items-center gap-8 py-3 whitespace-nowrap" style="width: max-content;">
+              <!-- Set 1 -->
+              <div class="flex items-center gap-2 px-2">
+                <span class="text-xs text-slate-500">Tepung Terigu</span>
+                <span class="font-mono text-xs font-bold text-slate-900">Rp 12.450/kg</span>
+                <span class="text-xs font-semibold text-emerald-600">▼ 2.3%</span>
+              </div>
+              <span class="text-slate-200">|</span>
+              <div class="flex items-center gap-2 px-2">
+                <span class="text-xs text-slate-500">Gula Pasir</span>
+                <span class="font-mono text-xs font-bold text-slate-900">Rp 16.800/kg</span>
+                <span class="text-xs font-semibold text-red-500">▲ 1.8%</span>
+              </div>
+              <span class="text-slate-200">|</span>
+              <div class="flex items-center gap-2 px-2">
+                <span class="text-xs text-slate-500">Minyak Goreng</span>
+                <span class="font-mono text-xs font-bold text-slate-900">Rp 18.200/L</span>
+                <span class="text-xs font-semibold text-emerald-600">▼ 0.5%</span>
+              </div>
+              <span class="text-slate-200">|</span>
+              <div class="flex items-center gap-2 px-2">
+                <span class="text-xs text-slate-500">Telur Ayam</span>
+                <span class="font-mono text-xs font-bold text-slate-900">Rp 28.500/kg</span>
+                <span class="text-xs font-semibold text-red-500">▲ 5.2%</span>
+              </div>
+              <span class="text-slate-200">|</span>
+              <div class="flex items-center gap-2 px-2">
+                <span class="text-xs text-slate-500">Beras IR64</span>
+                <span class="font-mono text-xs font-bold text-slate-900">Rp 13.500/kg</span>
+                <span class="text-xs font-semibold text-red-500">▲ 1.2%</span>
+              </div>
+              <span class="text-slate-200">|</span>
+              <div class="flex items-center gap-2 px-2">
+                <span class="text-xs text-slate-500">Mentega</span>
+                <span class="font-mono text-xs font-bold text-slate-900">Rp 22.000/kg</span>
+                <span class="text-xs font-semibold text-emerald-600">▼ 1.1%</span>
+              </div>
+              <span class="text-slate-200">|</span>
+              <div class="flex items-center gap-2 px-2">
+                <span class="text-xs text-slate-500">Rotan Mentah</span>
+                <span class="font-mono text-xs font-bold text-slate-900">Rp 12.500/kg</span>
+                <span class="text-xs font-semibold text-red-500">▲ 3.2%</span>
+              </div>
+              <span class="text-slate-200">|</span>
+              <div class="flex items-center gap-2 px-2">
+                <span class="text-xs text-slate-500">Kopi Robusta</span>
+                <span class="font-mono text-xs font-bold text-slate-900">Rp 42.000/kg</span>
+                <span class="text-xs font-semibold text-emerald-600">▼ 0.8%</span>
+              </div>
+              <span class="text-slate-200">|</span>
+              <div class="flex items-center gap-2 px-2">
+                <span class="text-xs text-slate-500">Kakao</span>
+                <span class="font-mono text-xs font-bold text-slate-900">Rp 38.700/kg</span>
+                <span class="text-xs font-semibold text-red-500">▲ 2.4%</span>
+              </div>
+              <span class="text-slate-200">|</span>
+              <div class="flex items-center gap-2 px-2">
+                <span class="text-xs text-slate-500">Kelapa Sawit</span>
+                <span class="font-mono text-xs font-bold text-slate-900">Rp 2.850/kg</span>
+                <span class="text-xs font-semibold text-emerald-600">▼ 1.5%</span>
+              </div>
+              <span class="text-slate-200">|</span>
+              <!-- Set 2 (duplicate for seamless loop) -->
+              <div class="flex items-center gap-2 px-2">
+                <span class="text-xs text-slate-500">Tepung Terigu</span>
+                <span class="font-mono text-xs font-bold text-slate-900">Rp 12.450/kg</span>
+                <span class="text-xs font-semibold text-emerald-600">▼ 2.3%</span>
+              </div>
+              <span class="text-slate-200">|</span>
+              <div class="flex items-center gap-2 px-2">
+                <span class="text-xs text-slate-500">Gula Pasir</span>
+                <span class="font-mono text-xs font-bold text-slate-900">Rp 16.800/kg</span>
+                <span class="text-xs font-semibold text-red-500">▲ 1.8%</span>
+              </div>
+              <span class="text-slate-200">|</span>
+              <div class="flex items-center gap-2 px-2">
+                <span class="text-xs text-slate-500">Minyak Goreng</span>
+                <span class="font-mono text-xs font-bold text-slate-900">Rp 18.200/L</span>
+                <span class="text-xs font-semibold text-emerald-600">▼ 0.5%</span>
+              </div>
+              <span class="text-slate-200">|</span>
+              <div class="flex items-center gap-2 px-2">
+                <span class="text-xs text-slate-500">Telur Ayam</span>
+                <span class="font-mono text-xs font-bold text-slate-900">Rp 28.500/kg</span>
+                <span class="text-xs font-semibold text-red-500">▲ 5.2%</span>
+              </div>
+              <span class="text-slate-200">|</span>
+              <div class="flex items-center gap-2 px-2">
+                <span class="text-xs text-slate-500">Beras IR64</span>
+                <span class="font-mono text-xs font-bold text-slate-900">Rp 13.500/kg</span>
+                <span class="text-xs font-semibold text-red-500">▲ 1.2%</span>
+              </div>
+              <span class="text-slate-200">|</span>
+              <div class="flex items-center gap-2 px-2">
+                <span class="text-xs text-slate-500">Mentega</span>
+                <span class="font-mono text-xs font-bold text-slate-900">Rp 22.000/kg</span>
+                <span class="text-xs font-semibold text-emerald-600">▼ 1.1%</span>
+              </div>
+              <span class="text-slate-200">|</span>
+              <div class="flex items-center gap-2 px-2">
+                <span class="text-xs text-slate-500">Rotan Mentah</span>
+                <span class="font-mono text-xs font-bold text-slate-900">Rp 12.500/kg</span>
+                <span class="text-xs font-semibold text-red-500">▲ 3.2%</span>
+              </div>
+              <span class="text-slate-200">|</span>
+              <div class="flex items-center gap-2 px-2">
+                <span class="text-xs text-slate-500">Kopi Robusta</span>
+                <span class="font-mono text-xs font-bold text-slate-900">Rp 42.000/kg</span>
+                <span class="text-xs font-semibold text-emerald-600">▼ 0.8%</span>
+              </div>
+              <span class="text-slate-200">|</span>
+              <div class="flex items-center gap-2 px-2">
+                <span class="text-xs text-slate-500">Kakao</span>
+                <span class="font-mono text-xs font-bold text-slate-900">Rp 38.700/kg</span>
+                <span class="text-xs font-semibold text-red-500">▲ 2.4%</span>
+              </div>
+              <span class="text-slate-200">|</span>
+              <div class="flex items-center gap-2 px-2">
+                <span class="text-xs text-slate-500">Kelapa Sawit</span>
+                <span class="font-mono text-xs font-bold text-slate-900">Rp 2.850/kg</span>
+                <span class="text-xs font-semibold text-emerald-600">▼ 1.5%</span>
+              </div>
+              <span class="text-slate-200">|</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Problem Stats -->
+  <section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="text-center mb-12 fade-up">
+        <h2 class="text-2xl lg:text-3xl font-bold tracking-tight mb-3">Masalah yang Dihadapi UMKM</h2>
+        <p class="text-slate-500 max-w-xl mx-auto">Data menunjukkan mayoritas UMKM Indonesia masih kesulitan mengelola rantai pasok secara efisien.</p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-6 fade-up fade-up-1">
+        <div class="bg-white rounded-xl border border-slate-200 p-6 border-l-4 border-l-pasok-600">
+          <p class="text-4xl font-extrabold font-mono text-pasok-700 mb-2">67%</p>
+          <p class="text-sm font-semibold text-slate-900 mb-1">UMKM kesulitan bahan baku stabil</p>
+          <p class="text-xs text-slate-400">Kementerian Koperasi & UKM, 2024</p>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 p-6 border-l-4 border-l-amber-500">
+          <p class="text-4xl font-extrabold font-mono text-amber-600 mb-2">45%</p>
+          <p class="text-sm font-semibold text-slate-900 mb-1">Rugi akibat salah prediksi stok</p>
+          <p class="text-xs text-slate-400">Bank Indonesia, 2024</p>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 p-6 border-l-4 border-l-red-500">
+          <p class="text-4xl font-extrabold font-mono text-red-500 mb-2">62%</p>
+          <p class="text-sm font-semibold text-slate-900 mb-1">UMKM unbankable, tanpa akses kredit</p>
+          <p class="text-xs text-slate-400">IFC, 2023 · Gap Rp 1.600 triliun</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section id="fitur" class="py-20" style="background: linear-gradient(180deg, #F8FAFC 0%, #F0FDFA 100%);">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="text-center mb-14 fade-up">
+        <h2 class="text-2xl lg:text-3xl font-bold tracking-tight mb-3">Solusi Lengkap untuk Supply Chain UMKM</h2>
+        <p class="text-slate-500 max-w-xl mx-auto">Empat fitur utama yang saling terhubung untuk mengoptimalkan setiap aspek rantai pasok Anda.</p>
+      </div>
+      <div class="grid md:grid-cols-2 gap-6">
+        <!-- Feature 1 -->
+        <div class="bg-white rounded-xl border border-slate-200 p-6 hover:shadow-md hover:border-pasok-200 transition-all duration-200 fade-up fade-up-1">
+          <div class="w-10 h-10 bg-pasok-50 rounded-lg flex items-center justify-center mb-4">
+            <i data-lucide="package" class="w-5 h-5 text-pasok-600"></i>
+          </div>
+          <h3 class="text-base font-bold mb-2">Smart Bahan Baku Matching</h3>
+          <p class="text-sm text-slate-500 leading-relaxed">AI mencocokkan kebutuhan bahan baku Anda dengan supplier terbaik berdasarkan lokasi, harga, kualitas, dan ketersediaan stok.</p>
+        </div>
+        <!-- Feature 2 -->
+        <div class="bg-white rounded-xl border border-slate-200 p-6 hover:shadow-md hover:border-pasok-200 transition-all duration-200 fade-up fade-up-2">
+          <div class="w-10 h-10 bg-pasok-50 rounded-lg flex items-center justify-center mb-4">
+            <i data-lucide="line-chart" class="w-5 h-5 text-pasok-600"></i>
+          </div>
+          <h3 class="text-base font-bold mb-2">Dynamic Price Intelligence</h3>
+          <p class="text-sm text-slate-500 leading-relaxed">Monitoring harga bahan baku real-time dengan prediksi 7-30 hari ke depan. Beli di waktu tepat, hemat biaya produksi.</p>
+        </div>
+        <!-- Feature 3 -->
+        <div class="bg-white rounded-xl border border-slate-200 p-6 hover:shadow-md hover:border-pasok-200 transition-all duration-200 fade-up fade-up-3">
+          <div class="w-10 h-10 bg-amber-50 rounded-lg flex items-center justify-center mb-4">
+            <i data-lucide="bar-chart-3" class="w-5 h-5 text-amber-600"></i>
+          </div>
+          <h3 class="text-base font-bold mb-2">Demand Forecasting Dashboard</h3>
+          <p class="text-sm text-slate-500 leading-relaxed">Prediksi permintaan produk berdasarkan data historis, tren musiman, dan event nasional. Produksi tepat, zero waste.</p>
+        </div>
+        <!-- Feature 4 -->
+        <div class="bg-white rounded-xl border border-slate-200 p-6 hover:shadow-md hover:border-pasok-200 transition-all duration-200 fade-up fade-up-4">
+          <div class="w-10 h-10 bg-emerald-50 rounded-lg flex items-center justify-center mb-4">
+            <i data-lucide="badge-check" class="w-5 h-5 text-emerald-600"></i>
+          </div>
+          <h3 class="text-base font-bold mb-2">UMKM Credit Score</h3>
+          <p class="text-sm text-slate-500 leading-relaxed">Credit scoring berbasis data alternatif — transaksi digital, supply chain behavior, dan social proof. Akses pembiayaan tanpa agunan.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section id="cara-kerja" class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="text-center mb-14 fade-up">
+        <h2 class="text-2xl lg:text-3xl font-bold tracking-tight mb-3">3 Langkah Mudah</h2>
+        <p class="text-slate-500">Mulai optimalkan supply chain Anda dalam hitungan menit.</p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-8 fade-up fade-up-1">
+        <div class="text-center relative">
+          <div class="w-12 h-12 rounded-full bg-pasok-600 text-white flex items-center justify-center text-lg font-bold mx-auto mb-5">1</div>
+          <h3 class="text-base font-bold mb-2">Daftarkan Bisnis Anda</h3>
+          <p class="text-sm text-slate-500">Isi profil bisnis, pilih bahan baku utama, dan tentukan tujuan Anda. Proses 5 menit.</p>
+        </div>
+        <div class="text-center relative">
+          <div class="w-12 h-12 rounded-full bg-pasok-600 text-white flex items-center justify-center text-lg font-bold mx-auto mb-5">2</div>
+          <h3 class="text-base font-bold mb-2">AI Analisis Data Anda</h3>
+          <p class="text-sm text-slate-500">Platform otomatis mengumpulkan data harga, cuaca, tren pasar, dan menganalisis supply chain Anda.</p>
+        </div>
+        <div class="text-center relative">
+          <div class="w-12 h-12 rounded-full bg-pasok-600 text-white flex items-center justify-center text-lg font-bold mx-auto mb-5">3</div>
+          <h3 class="text-base font-bold mb-2">Ambil Keputusan Cerdas</h3>
+          <p class="text-sm text-slate-500">Dapatkan rekomendasi actionable — kapan beli, berapa produksi, dan siapa supplier terbaik.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Impact Numbers -->
+  <section class="py-20 bg-pasok-800">
+    <div class="max-w-7xl mx-auto px-6 fade-up">
+      <div class="text-center mb-12">
+        <h2 class="text-2xl lg:text-3xl font-bold tracking-tight text-white mb-3">Dampak Nyata untuk UMKM</h2>
+        <p class="text-pasok-200">Proyeksi berdasarkan data riset dan analisis supply chain UMKM Indonesia.</p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-8 text-center">
+        <div>
+          <p class="text-5xl font-extrabold font-mono text-white mb-2">20-30%</p>
+          <p class="text-pasok-200 text-sm font-medium">Hemat biaya bahan baku melalui price intelligence</p>
+        </div>
+        <div>
+          <p class="text-5xl font-extrabold font-mono text-white mb-2">40%</p>
+          <p class="text-pasok-200 text-sm font-medium">UMKM unbankable bisa akses kredit via data alternatif</p>
+        </div>
+        <div>
+          <p class="text-5xl font-extrabold font-mono text-white mb-2">15-20%</p>
+          <p class="text-pasok-200 text-sm font-medium">Kurangi food waste melalui demand forecasting</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section class="py-24 bg-white">
+    <div class="max-w-2xl mx-auto px-6 text-center fade-up">
+      <h2 class="text-2xl lg:text-3xl font-bold tracking-tight mb-4">Siap Optimalkan Supply Chain Anda?</h2>
+      <p class="text-slate-500 mb-8">Bergabung dengan ribuan UMKM yang sudah lebih cerdas mengelola rantai pasok mereka.</p>
+      <a href="#" class="inline-flex items-center gap-2 text-base font-semibold text-white bg-pasok-600 hover:bg-pasok-700 px-8 py-3.5 rounded-lg transition-colors shadow-sm">
+        Daftar Sekarang — Gratis
+        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+      </a>
+      <p class="text-xs text-slate-400 mt-4">Tanpa kartu kredit · Bisa langsung pakai · Support WhatsApp</p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-slate-900 text-slate-400 py-12">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid md:grid-cols-4 gap-8 mb-8">
+        <div>
+          <div class="flex items-center gap-2 mb-4">
+            <div class="w-7 h-7 rounded-lg bg-pasok-600 flex items-center justify-center"><i data-lucide="package" class="w-3.5 h-3.5 text-white"></i></div>
+            <span class="text-base font-bold text-white">Pasok<span class="text-pasok-400">Pintar</span></span>
+          </div>
+          <p class="text-xs leading-relaxed">AI-Powered Supply Chain Intelligence untuk UMKM Indonesia.</p>
+        </div>
+        <div>
+          <p class="text-xs font-semibold text-slate-200 uppercase tracking-wider mb-3">Produk</p>
+          <ul class="space-y-2 text-xs"><li><a href="#" class="hover:text-white transition-colors">Bahan Baku Matching</a></li><li><a href="#" class="hover:text-white transition-colors">Price Intelligence</a></li><li><a href="#" class="hover:text-white transition-colors">Demand Forecasting</a></li><li><a href="#" class="hover:text-white transition-colors">Credit Score</a></li></ul>
+        </div>
+        <div>
+          <p class="text-xs font-semibold text-slate-200 uppercase tracking-wider mb-3">Perusahaan</p>
+          <ul class="space-y-2 text-xs"><li><a href="#" class="hover:text-white transition-colors">Tentang Kami</a></li><li><a href="#" class="hover:text-white transition-colors">Blog</a></li><li><a href="#" class="hover:text-white transition-colors">Karir</a></li><li><a href="#" class="hover:text-white transition-colors">Kontak</a></li></ul>
+        </div>
+        <div>
+          <p class="text-xs font-semibold text-slate-200 uppercase tracking-wider mb-3">Bantuan</p>
+          <ul class="space-y-2 text-xs"><li><a href="#" class="hover:text-white transition-colors">Pusat Bantuan</a></li><li><a href="#" class="hover:text-white transition-colors">Dokumentasi API</a></li><li><a href="#" class="hover:text-white transition-colors">Kebijakan Privasi</a></li><li><a href="#" class="hover:text-white transition-colors">Syarat & Ketentuan</a></li></ul>
+        </div>
+      </div>
+      <div class="border-t border-slate-800 pt-6 text-xs text-center">&copy; 2026 PasokPintar. Hak cipta dilindungi.</div>
+    </div>
+  </footer>
+
+  <script>lucide.createIcons();</script>
+  <script src="https://mcp.figma.com/mcp/html-to-design/capture.js" async></script>
+</body>
+</html>

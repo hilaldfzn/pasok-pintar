@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PasokPintar — Bahan Baku Matching</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        fontFamily: { sans:['Plus Jakarta Sans','system-ui','sans-serif'], mono:['JetBrains Mono','monospace'] },
+        colors: { pasok:{50:'#F0FDFA',100:'#CCFBF1',200:'#99F6E4',300:'#5EEAD4',400:'#2DD4BF',500:'#14B8A6',600:'#0D9488',700:'#0F766E',800:'#115E59',900:'#134E4A'} }
+      }}
+    }
+  </script>
+  <style>
+    body { font-family:'Plus Jakarta Sans',sans-serif; }
+    @keyframes fadeUp { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
+    .fade-up { animation:fadeUp .5s ease-out both }
+    .fade-up-1{animation-delay:.1s}.fade-up-2{animation-delay:.2s}.fade-up-3{animation-delay:.3s}.fade-up-4{animation-delay:.4s}.fade-up-5{animation-delay:.5s}
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased">
+  <div class="flex min-h-screen">
+
+    <!-- Sidebar -->
+    <aside class="w-64 bg-white border-r border-slate-200 flex flex-col fixed h-full z-20">
+      <div class="h-16 flex items-center px-6 border-b border-slate-100">
+        <div class="w-7 h-7 rounded-lg bg-pasok-800 flex items-center justify-center mr-2"><i data-lucide="package" class="w-4 h-4 text-white"></i></div>
+        <span class="text-lg font-bold">Pasok<span class="text-pasok-600">Pintar</span></span>
+      </div>
+      <nav class="flex-1 px-4 py-6 space-y-1">
+        <a href="02-dashboard.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-50 text-sm"><i data-lucide="layout-dashboard" class="w-5 h-5"></i>Dashboard</a>
+        <a href="04-bahan-baku.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-pasok-50 text-pasok-700 font-semibold text-sm"><i data-lucide="package" class="w-5 h-5"></i>Bahan Baku</a>
+        <a href="03-price-intelligence.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-50 text-sm"><i data-lucide="line-chart" class="w-5 h-5"></i>Harga</a>
+        <a href="05-demand-forecast.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-50 text-sm"><i data-lucide="bar-chart-3" class="w-5 h-5"></i>Prediksi Permintaan</a>
+        <a href="06-credit-score.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-50 text-sm"><i data-lucide="shield-check" class="w-5 h-5"></i>Skor Kredit</a>
+        <a href="07-alerts.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-50 text-sm"><i data-lucide="bell" class="w-5 h-5"></i>Alerts<span class="ml-auto bg-red-500 text-white text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center">3</span></a>
+        <div class="pt-6 mt-6 border-t border-slate-100">
+          <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-50 text-sm"><i data-lucide="user" class="w-5 h-5"></i>Profil</a>
+          <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-50 text-sm"><i data-lucide="help-circle" class="w-5 h-5"></i>Bantuan</a>
+        </div>
+      </nav>
+    </aside>
+
+    <main class="flex-1 ml-64">
+      <!-- Top Bar -->
+      <header class="h-16 bg-white border-b border-slate-200 flex items-center justify-between px-8 sticky top-0 z-10">
+        <div>
+          <h1 class="text-lg font-bold text-slate-900">Smart Bahan Baku Matching</h1>
+          <p class="text-xs text-slate-500">Temukan supplier terbaik dengan AI</p>
+        </div>
+        <div class="flex items-center gap-4">
+          <button class="relative p-2 rounded-lg hover:bg-slate-100"><i data-lucide="bell" class="w-5 h-5 text-slate-500"></i><span class="absolute top-1.5 right-1.5 w-2 h-2 bg-red-500 rounded-full"></span></button>
+          <div class="w-8 h-8 rounded-full bg-pasok-100 flex items-center justify-center text-pasok-700 font-bold text-sm">A</div>
+        </div>
+      </header>
+
+      <div class="p-8 space-y-6">
+        <!-- Search & Filter -->
+        <div class="bg-white rounded-xl border border-slate-200 p-6 fade-up">
+          <div class="flex gap-3 mb-4">
+            <div class="flex-1 relative">
+              <i data-lucide="search" class="w-5 h-5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+              <input type="text" placeholder="Cari bahan baku... (misal: tepung terigu, gula pasir)" class="w-full pl-10 pr-4 py-3 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-pasok-500 focus:border-transparent" value="Tepung Terigu" />
+            </div>
+            <div class="relative w-48 px-4 py-3 border border-slate-200 rounded-lg text-sm bg-white flex items-center justify-between gap-2 cursor-pointer hover:border-slate-300">
+              <span class="text-slate-900">Jabodetabek</span>
+              <svg class="w-4 h-4 text-slate-400 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+            </div>
+            <button class="px-6 py-3 bg-pasok-600 text-white text-sm font-semibold rounded-lg hover:bg-pasok-700 transition flex items-center gap-2"><i data-lucide="search" class="w-4 h-4"></i>Cari</button>
+          </div>
+          <!-- Filter chips -->
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="text-xs text-slate-400 mr-1">Filter:</span>
+            <button class="px-3 py-1.5 rounded-full text-xs font-medium bg-pasok-50 text-pasok-700 border border-pasok-200">Terdekat</button>
+            <button class="px-3 py-1.5 rounded-full text-xs font-medium bg-white text-slate-600 border border-slate-200 hover:bg-slate-50">Termurah</button>
+            <button class="px-3 py-1.5 rounded-full text-xs font-medium bg-white text-slate-600 border border-slate-200 hover:bg-slate-50">Rating Tertinggi</button>
+            <button class="px-3 py-1.5 rounded-full text-xs font-medium bg-white text-slate-600 border border-slate-200 hover:bg-slate-50">Stok Ready</button>
+            <button class="px-3 py-1.5 rounded-full text-xs font-medium bg-white text-slate-600 border border-slate-200 hover:bg-slate-50">Sertifikasi Halal</button>
+          </div>
+        </div>
+
+        <!-- Results info -->
+        <div class="flex items-center justify-between">
+          <p class="text-sm text-slate-500">Ditemukan <span class="font-semibold text-slate-700">23 supplier</span> untuk "Tepung Terigu" di Jabodetabek</p>
+          <div class="flex items-center gap-2">
+            <span class="text-xs text-slate-400">Urutkan:</span>
+            <div class="relative text-sm border border-slate-200 rounded-lg px-4 py-2.5 bg-white flex items-center justify-between gap-2 cursor-pointer hover:border-slate-300" style="min-width:180px">
+              <span class="text-slate-900">AI Score Tertinggi</span>
+              <svg class="w-4 h-4 text-slate-400 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Supplier cards -->
+        <div class="grid grid-cols-1 gap-4">
+          <!-- Supplier 1 - Best match -->
+          <div class="bg-white rounded-xl border-2 border-pasok-200 p-6 hover:shadow-md transition-shadow fade-up fade-up-1 relative">
+            <div class="absolute top-4 right-4">
+              <span class="px-2.5 py-1 bg-pasok-600 text-white text-xs font-bold rounded-full">Best Match</span>
+            </div>
+            <div class="flex items-start gap-5">
+              <div class="w-14 h-14 rounded-xl bg-pasok-50 flex items-center justify-center shrink-0"><i data-lucide="factory" class="w-7 h-7 text-pasok-600"></i></div>
+              <div class="flex-1">
+                <div class="flex items-center gap-2 mb-1">
+                  <h3 class="font-bold text-slate-900">PT Bogasari Flour Mills</h3>
+                  <span class="flex items-center gap-0.5 text-xs text-amber-600"><i data-lucide="star" class="w-3 h-3 fill-amber-400 text-amber-400"></i>4.9</span>
+                  <span class="text-xs px-2 py-0.5 bg-emerald-50 text-emerald-700 rounded-full font-medium">Verified</span>
+                </div>
+                <p class="text-sm text-slate-500 mb-3">Jakarta Utara · 12 km · Pengalaman 35+ tahun</p>
+                <div class="grid grid-cols-4 gap-4">
+                  <div>
+                    <p class="text-xs text-slate-400">Harga/kg</p>
+                    <p class="font-mono text-sm font-bold text-slate-900">Rp 11.800</p>
+                  </div>
+                  <div>
+                    <p class="text-xs text-slate-400">Min. Order</p>
+                    <p class="text-sm font-semibold text-slate-700">500 kg</p>
+                  </div>
+                  <div>
+                    <p class="text-xs text-slate-400">Lead Time</p>
+                    <p class="text-sm font-semibold text-slate-700">2-3 hari</p>
+                  </div>
+                  <div>
+                    <p class="text-xs text-slate-400">AI Match Score</p>
+                    <p class="font-mono text-sm font-bold text-pasok-700">96/100</p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2 mt-3">
+                  <span class="text-xs px-2 py-1 bg-slate-100 text-slate-600 rounded-full">Halal MUI</span>
+                  <span class="text-xs px-2 py-1 bg-slate-100 text-slate-600 rounded-full">ISO 22000</span>
+                  <span class="text-xs px-2 py-1 bg-slate-100 text-slate-600 rounded-full">BPOM</span>
+                </div>
+              </div>
+              <div class="flex flex-col gap-2 shrink-0">
+                <button class="px-4 py-2 bg-pasok-600 text-white text-sm font-semibold rounded-lg hover:bg-pasok-700 transition">Hubungi</button>
+                <button class="px-4 py-2 border border-slate-200 text-slate-600 text-sm font-medium rounded-lg hover:bg-slate-50 transition">Bandingkan</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Supplier 2 -->
+          <div class="bg-white rounded-xl border border-slate-200 p-6 hover:shadow-md transition-shadow fade-up fade-up-2">
+            <div class="flex items-start gap-5">
+              <div class="w-14 h-14 rounded-xl bg-amber-50 flex items-center justify-center shrink-0"><i data-lucide="warehouse" class="w-7 h-7 text-amber-600"></i></div>
+              <div class="flex-1">
+                <div class="flex items-center gap-2 mb-1">
+                  <h3 class="font-bold text-slate-900">CV Sumber Makmur</h3>
+                  <span class="flex items-center gap-0.5 text-xs text-amber-600"><i data-lucide="star" class="w-3 h-3 fill-amber-400 text-amber-400"></i>4.7</span>
+                  <span class="text-xs px-2 py-0.5 bg-emerald-50 text-emerald-700 rounded-full font-medium">Verified</span>
+                </div>
+                <p class="text-sm text-slate-500 mb-3">Tangerang · 28 km · Pengalaman 12 tahun</p>
+                <div class="grid grid-cols-4 gap-4">
+                  <div>
+                    <p class="text-xs text-slate-400">Harga/kg</p>
+                    <p class="font-mono text-sm font-bold text-slate-900">Rp 11.500</p>
+                  </div>
+                  <div>
+                    <p class="text-xs text-slate-400">Min. Order</p>
+                    <p class="text-sm font-semibold text-slate-700">200 kg</p>
+                  </div>
+                  <div>
+                    <p class="text-xs text-slate-400">Lead Time</p>
+                    <p class="text-sm font-semibold text-slate-700">3-5 hari</p>
+                  </div>
+                  <div>
+                    <p class="text-xs text-slate-400">AI Match Score</p>
+                    <p class="font-mono text-sm font-bold text-pasok-700">91/100</p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2 mt-3">
+                  <span class="text-xs px-2 py-1 bg-slate-100 text-slate-600 rounded-full">Halal MUI</span>
+                  <span class="text-xs px-2 py-1 bg-slate-100 text-slate-600 rounded-full">BPOM</span>
+                </div>
+              </div>
+              <div class="flex flex-col gap-2 shrink-0">
+                <button class="px-4 py-2 bg-pasok-600 text-white text-sm font-semibold rounded-lg hover:bg-pasok-700 transition">Hubungi</button>
+                <button class="px-4 py-2 border border-slate-200 text-slate-600 text-sm font-medium rounded-lg hover:bg-slate-50 transition">Bandingkan</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Supplier 3 -->
+          <div class="bg-white rounded-xl border border-slate-200 p-6 hover:shadow-md transition-shadow fade-up fade-up-3">
+            <div class="flex items-start gap-5">
+              <div class="w-14 h-14 rounded-xl bg-slate-100 flex items-center justify-center shrink-0"><i data-lucide="store" class="w-7 h-7 text-slate-500"></i></div>
+              <div class="flex-1">
+                <div class="flex items-center gap-2 mb-1">
+                  <h3 class="font-bold text-slate-900">UD Jaya Abadi</h3>
+                  <span class="flex items-center gap-0.5 text-xs text-amber-600"><i data-lucide="star" class="w-3 h-3 fill-amber-400 text-amber-400"></i>4.5</span>
+                </div>
+                <p class="text-sm text-slate-500 mb-3">Bekasi · 35 km · Pengalaman 8 tahun</p>
+                <div class="grid grid-cols-4 gap-4">
+                  <div>
+                    <p class="text-xs text-slate-400">Harga/kg</p>
+                    <p class="font-mono text-sm font-bold text-emerald-600">Rp 11.200</p>
+                  </div>
+                  <div>
+                    <p class="text-xs text-slate-400">Min. Order</p>
+                    <p class="text-sm font-semibold text-slate-700">100 kg</p>
+                  </div>
+                  <div>
+                    <p class="text-xs text-slate-400">Lead Time</p>
+                    <p class="text-sm font-semibold text-slate-700">5-7 hari</p>
+                  </div>
+                  <div>
+                    <p class="text-xs text-slate-400">AI Match Score</p>
+                    <p class="font-mono text-sm font-bold text-pasok-700">85/100</p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2 mt-3">
+                  <span class="text-xs px-2 py-1 bg-slate-100 text-slate-600 rounded-full">Halal MUI</span>
+                  <span class="text-xs px-2 py-1 bg-amber-50 text-amber-600 rounded-full">Min. Order Rendah</span>
+                </div>
+              </div>
+              <div class="flex flex-col gap-2 shrink-0">
+                <button class="px-4 py-2 bg-pasok-600 text-white text-sm font-semibold rounded-lg hover:bg-pasok-700 transition">Hubungi</button>
+                <button class="px-4 py-2 border border-slate-200 text-slate-600 text-sm font-medium rounded-lg hover:bg-slate-50 transition">Bandingkan</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Supplier 4 -->
+          <div class="bg-white rounded-xl border border-slate-200 p-6 hover:shadow-md transition-shadow fade-up fade-up-4">
+            <div class="flex items-start gap-5">
+              <div class="w-14 h-14 rounded-xl bg-blue-50 flex items-center justify-center shrink-0"><i data-lucide="building-2" class="w-7 h-7 text-blue-600"></i></div>
+              <div class="flex-1">
+                <div class="flex items-center gap-2 mb-1">
+                  <h3 class="font-bold text-slate-900">PT Eastern Pearl Flour</h3>
+                  <span class="flex items-center gap-0.5 text-xs text-amber-600"><i data-lucide="star" class="w-3 h-3 fill-amber-400 text-amber-400"></i>4.8</span>
+                  <span class="text-xs px-2 py-0.5 bg-emerald-50 text-emerald-700 rounded-full font-medium">Verified</span>
+                </div>
+                <p class="text-sm text-slate-500 mb-3">Jakarta Barat · 18 km · Pengalaman 25 tahun</p>
+                <div class="grid grid-cols-4 gap-4">
+                  <div>
+                    <p class="text-xs text-slate-400">Harga/kg</p>
+                    <p class="font-mono text-sm font-bold text-slate-900">Rp 12.100</p>
+                  </div>
+                  <div>
+                    <p class="text-xs text-slate-400">Min. Order</p>
+                    <p class="text-sm font-semibold text-slate-700">1.000 kg</p>
+                  </div>
+                  <div>
+                    <p class="text-xs text-slate-400">Lead Time</p>
+                    <p class="text-sm font-semibold text-slate-700">1-2 hari</p>
+                  </div>
+                  <div>
+                    <p class="text-xs text-slate-400">AI Match Score</p>
+                    <p class="font-mono text-sm font-bold text-pasok-700">88/100</p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2 mt-3">
+                  <span class="text-xs px-2 py-1 bg-slate-100 text-slate-600 rounded-full">Halal MUI</span>
+                  <span class="text-xs px-2 py-1 bg-slate-100 text-slate-600 rounded-full">ISO 22000</span>
+                  <span class="text-xs px-2 py-1 bg-slate-100 text-slate-600 rounded-full">BPOM</span>
+                  <span class="text-xs px-2 py-1 bg-slate-100 text-slate-600 rounded-full">SNI</span>
+                </div>
+              </div>
+              <div class="flex flex-col gap-2 shrink-0">
+                <button class="px-4 py-2 bg-pasok-600 text-white text-sm font-semibold rounded-lg hover:bg-pasok-700 transition">Hubungi</button>
+                <button class="px-4 py-2 border border-slate-200 text-slate-600 text-sm font-medium rounded-lg hover:bg-slate-50 transition">Bandingkan</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Map placeholder + Comparison -->
+        <div class="grid grid-cols-2 gap-6">
+          <!-- Map -->
+          <div class="bg-white rounded-xl border border-slate-200 overflow-hidden fade-up fade-up-4">
+            <div class="p-4 border-b border-slate-100">
+              <h3 class="font-bold text-sm text-slate-900">Peta Supplier</h3>
+            </div>
+            <div class="h-72 bg-slate-100 flex items-center justify-center relative">
+              <div class="text-center">
+                <i data-lucide="map-pin" class="w-10 h-10 text-slate-300 mx-auto mb-2"></i>
+                <p class="text-sm text-slate-400">Google Maps Integration</p>
+                <p class="text-xs text-slate-300">4 supplier di Jabodetabek</p>
+              </div>
+              <!-- Fake map pins -->
+              <div class="absolute top-8 left-16 w-6 h-6 bg-pasok-600 rounded-full flex items-center justify-center text-white text-xs font-bold shadow-lg">1</div>
+              <div class="absolute top-20 right-20 w-6 h-6 bg-amber-500 rounded-full flex items-center justify-center text-white text-xs font-bold shadow-lg">2</div>
+              <div class="absolute bottom-16 right-32 w-6 h-6 bg-slate-500 rounded-full flex items-center justify-center text-white text-xs font-bold shadow-lg">3</div>
+              <div class="absolute bottom-24 left-28 w-6 h-6 bg-blue-500 rounded-full flex items-center justify-center text-white text-xs font-bold shadow-lg">4</div>
+            </div>
+          </div>
+
+          <!-- Quick comparison -->
+          <div class="bg-white rounded-xl border border-slate-200 p-6 fade-up fade-up-5">
+            <h3 class="font-bold text-sm text-slate-900 mb-4">Perbandingan Cepat</h3>
+            <table class="w-full text-sm">
+              <thead>
+                <tr class="text-xs text-slate-400 border-b border-slate-100">
+                  <th class="pb-2 text-left font-medium">Supplier</th>
+                  <th class="pb-2 text-right font-medium">Harga</th>
+                  <th class="pb-2 text-right font-medium">Jarak</th>
+                  <th class="pb-2 text-right font-medium">Score</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="border-b border-slate-50">
+                  <td class="py-3 font-medium text-slate-800">PT Bogasari</td>
+                  <td class="py-3 text-right font-mono text-slate-700">11.800</td>
+                  <td class="py-3 text-right text-slate-500">12 km</td>
+                  <td class="py-3 text-right font-mono font-bold text-pasok-700">96</td>
+                </tr>
+                <tr class="border-b border-slate-50">
+                  <td class="py-3 font-medium text-slate-800">CV Sumber Makmur</td>
+                  <td class="py-3 text-right font-mono text-slate-700">11.500</td>
+                  <td class="py-3 text-right text-slate-500">28 km</td>
+                  <td class="py-3 text-right font-mono font-bold text-pasok-700">91</td>
+                </tr>
+                <tr class="border-b border-slate-50">
+                  <td class="py-3 font-medium text-slate-800">UD Jaya Abadi</td>
+                  <td class="py-3 text-right font-mono text-emerald-600 font-bold">11.200</td>
+                  <td class="py-3 text-right text-slate-500">35 km</td>
+                  <td class="py-3 text-right font-mono font-bold text-pasok-700">85</td>
+                </tr>
+                <tr>
+                  <td class="py-3 font-medium text-slate-800">PT Eastern Pearl</td>
+                  <td class="py-3 text-right font-mono text-slate-700">12.100</td>
+                  <td class="py-3 text-right text-slate-500">18 km</td>
+                  <td class="py-3 text-right font-mono font-bold text-pasok-700">88</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="mt-4 p-3 rounded-lg bg-pasok-50 border-l-4 border-pasok-500">
+              <p class="text-xs text-pasok-800"><span class="font-semibold">Rekomendasi AI:</span> PT Bogasari menawarkan keseimbangan terbaik antara harga, kualitas, dan kecepatan pengiriman untuk kebutuhan Anda.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script>lucide.createIcons();</script>
+  <script src="https://mcp.figma.com/mcp/html-to-design/capture.js"></script>
+</body>
+</html>
