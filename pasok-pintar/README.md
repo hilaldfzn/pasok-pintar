@@ -8,10 +8,10 @@ Dibangun untuk **PIDI – DIGDAYA X Hackathon 2026** (Bank Indonesia × OJK) ole
 
 | Modul | Status | Keterangan |
 |---|---|---|
-| Auth, dashboard shell | 🟡 In development (M0) | JWT auth, onboarding |
-| Data pipeline (PIHPS BI) | ⚪ Planned (M1) | Scraping harian + backfill 2020→kini |
-| **PasokRadar** — prediksi harga | ⚪ Planned (M2) | **Fungsional, data riil** (target) |
-| PasokMitra — supplier matching | ⚪ Planned (M3) | Fungsional atas ±50 supplier kurasi (`is_seed=true`) |
+| Auth, dashboard shell | 🟢 Fungsional (M0) | JWT auth teruji end-to-end; deploy staging menyusul |
+| Data pipeline (PIHPS BI) | 🟢 Fungsional (M1) | Scraper JSON endpoint resmi BI (21 komoditas × 10 kota), upsert idempoten, outlier flagging, seeder, admin CSV fallback — lihat `api/app/pipeline/PIHPS_NOTES.md` |
+| **PasokRadar** — prediksi harga | 🟡 In development (M2) | Target: **fungsional, data riil** |
+| PasokMitra — supplier matching | ⚪ Planned (M3) | Fungsional atas ±46 supplier kurasi (`is_seed=true`) |
 | PasokTarget — demand forecast | ⚪ Planned (M4) | Mekanisme fungsional + mode "contoh data" |
 | PasokModal — skor kredit | ⚪ Planned (M5) | **Simulasi** self-assessment (`is_simulated=true`) |
 

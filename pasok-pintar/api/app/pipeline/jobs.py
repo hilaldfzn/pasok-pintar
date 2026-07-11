@@ -1,10 +1,8 @@
-"""APScheduler job registry — M0 scaffold.
+"""APScheduler job registry (docs/plan/02-DATA_PIPELINE.md §4).
 
-M1 fills in the real jobs (docs/plan/02-DATA_PIPELINE.md §4):
-  scrape_pihps_daily 06:30 WIB · forecast_batch 07:15 · price_alert_scan 07:45
-
-Every job must wrap itself in `record_job_run` so /health and /admin/jobs can
-report pipeline freshness.
+Schedule (WIB): scrape_pihps_daily 06:30 · forecast_batch 07:15 (M2) ·
+price_alert_scan 07:45 (M2). Every job wraps itself in `record_job_run` so
+/health and /api/v1/admin/jobs report pipeline freshness.
 """
 
 import logging
@@ -13,6 +11,7 @@ from contextlib import contextmanager
 
 from apscheduler.schedulers.background import BackgroundScheduler
 from apscheduler.triggers.cron import CronTrigger
+from sqlalchemy import select
 
 from app.db import SessionLocal
 from app.models import JobRun, utcnow
@@ -20,6 +19,7 @@ from app.models import JobRun, utcnow
 logger = logging.getLogger(__name__)
 
 WIB = "Asia/Jakarta"
+FAILURE_ALERT_THRESHOLD = 2
 
 
 @contextmanager
@@ -40,21 +40,51 @@ def record_job_run(job_name: str):
     finally:
         run.finished_at = utcnow()
         db.commit()
+        _alert_on_consecutive_failures(db, job_name)
         db.close()
 
 
-def heartbeat() -> None:
-    """Placeholder job proving the scheduler loop works end-to-end."""
-    with record_job_run("heartbeat") as run:
-        run.rows_affected = 0
+def _alert_on_consecutive_failures(db, job_name: str) -> None:
+    """N consecutive failures -> loud log line. TODO(M6): email/Telegram channel."""
+    recent = list(
+        db.scalars(
+            select(JobRun.status)
+            .where(JobRun.job_name == job_name, JobRun.status != "running")
+            .order_by(JobRun.started_at.desc())
+            .limit(FAILURE_ALERT_THRESHOLD)
+        )
+    )
+    if len(recent) == FAILURE_ALERT_THRESHOLD and all(s == "failed" for s in recent):
+        logger.error(
+            "ALERT: job %s failed %d consecutive times — investigate now "
+            "(fallback: admin CSV import, see PIHPS_NOTES.md)",
+            job_name,
+            FAILURE_ALERT_THRESHOLD,
+        )
+
+
+def scrape_pihps_daily() -> None:
+    """Re-fetch the trailing week of PIHPS prices (corrections included)."""
+    from app.pipeline.pihps import scrape_daily
+
+    with record_job_run("scrape_pihps_daily") as run:
+        db = SessionLocal()
+        try:
+            run.rows_affected = scrape_daily(db)
+        finally:
+            db.close()
 
 
 def start_scheduler() -> BackgroundScheduler:
     scheduler = BackgroundScheduler(timezone=WIB)
     jobs: list[tuple[Callable[[], None], CronTrigger, str]] = [
-        (heartbeat, CronTrigger(hour="*", minute=0, timezone=WIB), "heartbeat"),
-        # M1: scrape_pihps_daily — CronTrigger(hour=6, minute=30, timezone=WIB)
+        (
+            scrape_pihps_daily,
+            CronTrigger(hour=6, minute=30, timezone=WIB),
+            "scrape_pihps_daily",
+        ),
         # M2: forecast_batch — CronTrigger(hour=7, minute=15, timezone=WIB)
+        # M2: price_alert_scan — CronTrigger(hour=7, minute=45, timezone=WIB)
     ]
     for func, trigger, job_id in jobs:
         scheduler.add_job(func, trigger, id=job_id, max_instances=1, coalesce=True)
