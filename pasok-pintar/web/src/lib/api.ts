@@ -71,6 +71,7 @@ export async function apiHealth(): Promise<{
   status: string;
   db: string;
   last_successful_scrape_at: string | null;
+  last_price_date: string | null;
 }> {
   const root = BASE.replace(/\/api\/v1\/?$/, "");
   const res = await fetch(`${root}/health`);
