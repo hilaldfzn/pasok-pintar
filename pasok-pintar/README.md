@@ -14,7 +14,7 @@ Dibangun untuk **PIDI – DIGDAYA X Hackathon 2026** (Bank Indonesia × OJK) ole
 | **PasokRadar** — prediksi harga | 🟢 **Fungsional, data riil (M2)** | Prophet per seri (209 seri), prediksi 7–30 hari + confidence interval, rekomendasi transparan, alert rules. **Backtest riil** (`api/app/ml/artifacts/metrics.json`): MAPE 7-hari median **1,6%**, 30-hari median **2,4%**; 14 seri volatil (cabai) diberi label *low-confidence* dan rekomendasinya ditahan |
 | Notifikasi (alert harga) | 🟢 Fungsional (M2) | Aturan above/below/forecast-spike, scan harian 07:45 WIB, dedupe per hari |
 | PasokMitra — supplier matching | 🟢 **Fungsional (M3)** | Skor transparan (jarak 30% · harga 25% · rating 20% · stok 15% · reliabilitas 10%) atas ±46 supplier kurasi (`is_seed=true`); **penawaran ditambatkan mingguan ke harga pasar PIHPS riil**; pembanding harga pasar + breakdown skor di UI |
-| PasokTarget — demand forecast | ⚪ Planned (M4) | Mekanisme fungsional + mode "contoh data" |
+| PasokTarget — demand forecast | 🟢 **Fungsional (M4)** | Unggah CSV dengan validasi per baris (pesan Bahasa Indonesia), prediksi mingguan Prophet dengan *ladder* kejujuran (≥52mg penuh · 26–51 parsial · 12–25 terbatas · <12 rata-rata berlabel "BUKAN prediksi AI"), kalkulator bahan baku dengan **harga & tren PIHPS riil**, mode "contoh data" berlabel |
 | PasokModal — skor kredit | ⚪ Planned (M5) | **Simulasi** self-assessment (`is_simulated=true`) |
 
 > Prinsip: status di README, di UI, dan di proposal tidak boleh saling bertentangan.

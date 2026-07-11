@@ -9,7 +9,8 @@ import {
   Search,
   Star,
 } from "lucide-react";
-import { useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { Suspense, useState } from "react";
 
 import { Alert, Button, Card, Input, cn } from "@/components/ui/primitives";
 import {
@@ -211,7 +212,8 @@ function ComparisonTable({
   );
 }
 
-export default function MitraPage() {
+function MitraInner() {
+  const searchParams = useSearchParams();
   const user = useAuthStore((s) => s.user);
   const regions = useRegions();
   const cityRegions = (regions.data ?? []).filter((r) =>
@@ -222,8 +224,11 @@ export default function MitraPage() {
     cityRegions.some((r) => r.city === user?.city) && user?.city ? user.city : "Bandung";
 
   const [region, setRegion] = useState<string | null>(null);
-  const [commodity, setCommodity] = useState("com_14");
-  const [quantity, setQuantity] = useState("100");
+  // prefill from PasokTarget's "Cari supplier" link (?commodity=com_17&qty=120)
+  const [commodity, setCommodity] = useState(
+    searchParams.get("commodity") ?? "com_14",
+  );
+  const [quantity, setQuantity] = useState(searchParams.get("qty") ?? "100");
   const [budget, setBudget] = useState("");
   const [compare, setCompare] = useState<string[]>([]);
   const selectedRegion = region ?? defaultRegion;
@@ -365,5 +370,13 @@ export default function MitraPage() {
         </>
       )}
     </div>
+  );
+}
+
+export default function MitraPage() {
+  return (
+    <Suspense fallback={<Card className="mx-auto h-96 max-w-4xl animate-pulse bg-slate-100" />}>
+      <MitraInner />
+    </Suspense>
   );
 }

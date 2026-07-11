@@ -6,7 +6,7 @@ from slowapi.errors import RateLimitExceeded
 from slowapi.extension import _rate_limit_exceeded_handler
 
 from app.core.settings import get_settings
-from app.routers import admin, alerts, auth, health, match, prices
+from app.routers import admin, alerts, auth, health, match, prices, sales
 
 settings = get_settings()
 
@@ -49,3 +49,4 @@ app.include_router(admin.router, prefix=API_V1)
 app.include_router(prices.router, prefix=API_V1)
 app.include_router(alerts.router, prefix=API_V1)
 app.include_router(match.router, prefix=API_V1)
+app.include_router(sales.router, prefix=API_V1)

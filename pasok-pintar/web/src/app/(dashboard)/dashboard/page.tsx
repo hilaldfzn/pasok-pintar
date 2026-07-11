@@ -28,8 +28,9 @@ const ROADMAP: {
   },
   {
     name: "PasokTarget",
-    desc: "Prediksi permintaan dari data penjualan + kalkulasi bahan baku.",
-    status: "Milestone M4 — direncanakan",
+    desc: "Prediksi permintaan dari data penjualan + kalkulasi bahan baku (harga PIHPS riil).",
+    status: "Aktif",
+    href: "/target",
   },
   {
     name: "PasokModal",
@@ -96,11 +97,12 @@ export default function DashboardPage() {
               <Timer className="h-5 w-5 text-pasok-700" aria-hidden />
             </span>
             <div>
-              <p className="text-xs text-slate-500">Data harga terakhir</p>
+              <p className="text-xs text-slate-500">Data harga terakhir (PIHPS)</p>
               <p className="text-sm font-semibold text-slate-800">
-                {health.data?.last_successful_scrape_at
-                  ? new Date(health.data.last_successful_scrape_at).toLocaleString("id-ID")
-                  : "Belum ada (pipeline M1)"}
+                {health.data?.last_price_date ??
+                  (health.data?.last_successful_scrape_at
+                    ? new Date(health.data.last_successful_scrape_at).toLocaleDateString("id-ID")
+                    : "Belum ada")}
               </p>
             </div>
           </div>

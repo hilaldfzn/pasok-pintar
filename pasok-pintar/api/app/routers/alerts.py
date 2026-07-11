@@ -1,7 +1,7 @@
 """Price alert rules + in-app alert feed (docs/plan/03 task 9)."""
 
 import uuid
-from datetime import date
+from datetime import UTC, datetime
 
 from fastapi import APIRouter, HTTPException, status
 from pydantic import BaseModel, Field
@@ -100,11 +100,67 @@ def list_alerts(user: CurrentUser, db: DbSession, limit: int = 50) -> list[dict]
 
 
 def _already_alerted_today(db, user_id: uuid.UUID, title: str) -> bool:
-    today = date.today()
+    # created_at is stored as UTC — compare against the UTC date, not the local
+    # one, or dedupe silently breaks for the first 7 hours of every WIB day.
+    today_utc = datetime.now(UTC).date()
     existing = db.scalars(
         select(Alert).where(Alert.user_id == user_id, Alert.title == title)
     )
-    return any(a.created_at.date() == today for a in existing)
+    return any(a.created_at.date() == today_utc for a in existing)
+
+
+def _evaluate_rule(db, rule, commodity, region) -> tuple[str, str, str] | None:
+    """(title, body, severity) if the rule fires against latest data, else None."""
+    from app.models import PriceDaily, PriceForecast
+
+    latest = db.execute(
+        select(PriceDaily.date, PriceDaily.price)
+        .where(
+            PriceDaily.commodity_id == rule.commodity_id,
+            PriceDaily.region_id == rule.region_id,
+        )
+        .order_by(PriceDaily.date.desc())
+        .limit(1)
+    ).first()
+    if latest is None:
+        return None
+    latest_date, latest_price = latest[0], float(latest[1])
+
+    if rule.condition == "above" and latest_price >= float(rule.threshold):
+        return (
+            f"Harga {commodity.name} di {region.city} menembus ambang atas",
+            f"Harga {latest_date:%d/%m/%Y}: Rp {latest_price:,.0f}/kg "
+            f"(ambang Rp {float(rule.threshold):,.0f}).",
+            "high",
+        )
+    if rule.condition == "below" and latest_price <= float(rule.threshold):
+        return (
+            f"Harga {commodity.name} di {region.city} turun di bawah ambang",
+            f"Harga {latest_date:%d/%m/%Y}: Rp {latest_price:,.0f}/kg "
+            f"(ambang Rp {float(rule.threshold):,.0f}). Waktu beli potensial.",
+            "medium",
+        )
+    if rule.condition == "forecast_spike" and latest_price > 0:
+        yhats = db.scalars(
+            select(PriceForecast.yhat)
+            .where(
+                PriceForecast.commodity_id == rule.commodity_id,
+                PriceForecast.region_id == rule.region_id,
+                PriceForecast.target_date > latest_date,
+            )
+            .order_by(PriceForecast.target_date)
+            .limit(14)
+        ).all()
+        if yhats:
+            max_change = (max(float(y) for y in yhats) - latest_price) / latest_price
+            if max_change >= 0.10:
+                return (
+                    f"Prediksi lonjakan harga {commodity.name} di {region.city}",
+                    f"Model memprediksi kenaikan hingga {max_change * 100:.0f}% "
+                    f"dalam 14 hari. Pertimbangkan beli lebih awal.",
+                    "high",
+                )
+    return None
 
 
 def run_alert_scan(db) -> int:
@@ -112,8 +168,6 @@ def run_alert_scan(db) -> int:
 
     Deduped per (user, title, day) so users get at most one alert per rule per day.
     """
-    from app.models import PriceDaily, PriceForecast
-
     created = 0
     rules = db.execute(
         select(AlertRule, Commodity, Region)
@@ -123,59 +177,11 @@ def run_alert_scan(db) -> int:
     ).all()
 
     for rule, commodity, region in rules:
-        latest = db.execute(
-            select(PriceDaily.date, PriceDaily.price)
-            .where(
-                PriceDaily.commodity_id == rule.commodity_id,
-                PriceDaily.region_id == rule.region_id,
-            )
-            .order_by(PriceDaily.date.desc())
-            .limit(1)
-        ).first()
-        if latest is None:
+        fired = _evaluate_rule(db, rule, commodity, region)
+        if fired is None:
             continue
-        latest_date, latest_price = latest[0], float(latest[1])
-
-        title = None
-        body = None
-        severity = "medium"
-        if rule.condition == "above" and latest_price >= float(rule.threshold):
-            title = f"Harga {commodity.name} di {region.city} menembus ambang atas"
-            body = (
-                f"Harga {latest_date:%d/%m/%Y}: Rp {latest_price:,.0f}/kg "
-                f"(ambang Rp {float(rule.threshold):,.0f})."
-            )
-            severity = "high"
-        elif rule.condition == "below" and latest_price <= float(rule.threshold):
-            title = f"Harga {commodity.name} di {region.city} turun di bawah ambang"
-            body = (
-                f"Harga {latest_date:%d/%m/%Y}: Rp {latest_price:,.0f}/kg "
-                f"(ambang Rp {float(rule.threshold):,.0f}). Waktu beli potensial."
-            )
-        elif rule.condition == "forecast_spike":
-            yhats = db.scalars(
-                select(PriceForecast.yhat)
-                .where(
-                    PriceForecast.commodity_id == rule.commodity_id,
-                    PriceForecast.region_id == rule.region_id,
-                    PriceForecast.target_date > latest_date,
-                )
-                .order_by(PriceForecast.target_date)
-                .limit(14)
-            ).all()
-            if yhats and latest_price > 0:
-                max_change = (max(float(y) for y in yhats) - latest_price) / latest_price
-                if max_change >= 0.10:
-                    title = (
-                        f"Prediksi lonjakan harga {commodity.name} di {region.city}"
-                    )
-                    body = (
-                        f"Model memprediksi kenaikan hingga {max_change * 100:.0f}% "
-                        f"dalam 14 hari. Pertimbangkan beli lebih awal."
-                    )
-                    severity = "high"
-
-        if title and not _already_alerted_today(db, rule.user_id, title):
+        title, body, severity = fired
+        if not _already_alerted_today(db, rule.user_id, title):
             db.add(
                 Alert(
                     user_id=rule.user_id,
