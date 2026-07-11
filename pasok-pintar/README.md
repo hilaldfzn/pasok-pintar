@@ -9,8 +9,9 @@ Dibangun untuk **PIDI – DIGDAYA X Hackathon 2026** (Bank Indonesia × OJK) ole
 | Modul | Status | Keterangan |
 |---|---|---|
 | Auth, dashboard shell | 🟢 Fungsional (M0) | JWT auth teruji end-to-end; deploy staging menyusul |
-| Data pipeline (PIHPS BI) | 🟢 Fungsional (M1) | Scraper JSON endpoint resmi BI (21 komoditas × 10 kota), upsert idempoten, outlier flagging, seeder, admin CSV fallback — lihat `api/app/pipeline/PIHPS_NOTES.md` |
-| **PasokRadar** — prediksi harga | 🟡 In development (M2) | Target: **fungsional, data riil** |
+| Data pipeline (PIHPS BI) | 🟢 Fungsional (M1) | Scraper JSON endpoint resmi BI, **217 ribu baris harga riil 2022–2026** (21 komoditas × 10 kota), upsert idempoten, outlier flagging, seeder, admin CSV fallback — lihat `api/app/pipeline/PIHPS_NOTES.md` |
+| **PasokRadar** — prediksi harga | 🟢 **Fungsional, data riil (M2)** | Prophet per seri (209 seri), prediksi 7–30 hari + confidence interval, rekomendasi transparan, alert rules. **Backtest riil** (`api/app/ml/artifacts/metrics.json`): MAPE 7-hari median **1,6%**, 30-hari median **2,4%**; 14 seri volatil (cabai) diberi label *low-confidence* dan rekomendasinya ditahan |
+| Notifikasi (alert harga) | 🟢 Fungsional (M2) | Aturan above/below/forecast-spike, scan harian 07:45 WIB, dedupe per hari |
 | PasokMitra — supplier matching | ⚪ Planned (M3) | Fungsional atas ±46 supplier kurasi (`is_seed=true`) |
 | PasokTarget — demand forecast | ⚪ Planned (M4) | Mekanisme fungsional + mode "contoh data" |
 | PasokModal — skor kredit | ⚪ Planned (M5) | **Simulasi** self-assessment (`is_simulated=true`) |

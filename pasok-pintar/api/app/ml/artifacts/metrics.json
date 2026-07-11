@@ -1,0 +1,1061 @@
+{
+  "generated_at": "2026-07-11T19:41:31",
+  "model_version": "prophet-v1",
+  "n_cutoffs": 3,
+  "n_series_evaluated": 209,
+  "aggregate": {
+    "mape_7d_median": 0.0158,
+    "mape_7d_mean": 0.0499,
+    "mape_14d_median": 0.0192,
+    "mape_14d_mean": 0.0637,
+    "mape_30d_median": 0.0238,
+    "mape_30d_mean": 0.0856
+  },
+  "series": {
+    "com_10|Bandung": {
+      "mape_7d": 0.0311,
+      "mape_14d": 0.0383,
+      "mape_30d": 0.0693
+    },
+    "com_10|Bekasi": {
+      "mape_7d": 0.0313,
+      "mape_14d": 0.0389,
+      "mape_30d": 0.0653
+    },
+    "com_10|Bogor": {
+      "mape_7d": 0.0415,
+      "mape_14d": 0.0524,
+      "mape_30d": 0.0791
+    },
+    "com_10|Jakarta": {
+      "mape_7d": 0.0464,
+      "mape_14d": 0.0543,
+      "mape_30d": 0.0748
+    },
+    "com_10|Medan": {
+      "mape_7d": 0.0072,
+      "mape_14d": 0.0087,
+      "mape_30d": 0.0163
+    },
+    "com_10|Palembang": {
+      "mape_7d": 0.0162,
+      "mape_14d": 0.0262,
+      "mape_30d": 0.0468
+    },
+    "com_10|Semarang": {
+      "mape_7d": 0.0492,
+      "mape_14d": 0.0515,
+      "mape_30d": 0.0754
+    },
+    "com_10|Surabaya": {
+      "mape_7d": 0.0398,
+      "mape_14d": 0.0471,
+      "mape_30d": 0.0786
+    },
+    "com_10|Tangerang": {
+      "mape_7d": 0.0441,
+      "mape_14d": 0.0487,
+      "mape_30d": 0.0828
+    },
+    "com_10|Yogyakarta": {
+      "mape_7d": 0.0493,
+      "mape_14d": 0.0512,
+      "mape_30d": 0.0745
+    },
+    "com_11|Bandung": {
+      "mape_7d": 0.0693,
+      "mape_14d": 0.1002,
+      "mape_30d": 0.1735
+    },
+    "com_11|Bekasi": {
+      "mape_7d": 0.1031,
+      "mape_14d": 0.1428,
+      "mape_30d": 0.2365
+    },
+    "com_11|Bogor": {
+      "mape_7d": 0.1022,
+      "mape_14d": 0.1315,
+      "mape_30d": 0.2067
+    },
+    "com_11|Jakarta": {
+      "mape_7d": 0.0608,
+      "mape_14d": 0.0952,
+      "mape_30d": 0.1475
+    },
+    "com_11|Medan": {
+      "mape_7d": 0.0392,
+      "mape_14d": 0.0627,
+      "mape_30d": 0.0992
+    },
+    "com_11|Palembang": {
+      "mape_7d": 0.0329,
+      "mape_14d": 0.0475,
+      "mape_30d": 0.0806
+    },
+    "com_11|Semarang": {
+      "mape_7d": 0.1041,
+      "mape_14d": 0.0935,
+      "mape_30d": 0.1372
+    },
+    "com_11|Surabaya": {
+      "mape_7d": 0.0866,
+      "mape_14d": 0.0982,
+      "mape_30d": 0.1325
+    },
+    "com_11|Tangerang": {
+      "mape_7d": 0.0939,
+      "mape_14d": 0.1189,
+      "mape_30d": 0.2053
+    },
+    "com_11|Yogyakarta": {
+      "mape_7d": 0.0702,
+      "mape_14d": 0.0704,
+      "mape_30d": 0.0921
+    },
+    "com_12|Bandung": {
+      "mape_7d": 0.053,
+      "mape_14d": 0.0619,
+      "mape_30d": 0.0792
+    },
+    "com_12|Bekasi": {
+      "mape_7d": 0.0475,
+      "mape_14d": 0.0575,
+      "mape_30d": 0.0738
+    },
+    "com_12|Bogor": {
+      "mape_7d": 0.0673,
+      "mape_14d": 0.0778,
+      "mape_30d": 0.0816
+    },
+    "com_12|Jakarta": {
+      "mape_7d": 0.0568,
+      "mape_14d": 0.0661,
+      "mape_30d": 0.0871
+    },
+    "com_12|Medan": {
+      "mape_7d": 0.0771,
+      "mape_14d": 0.0851,
+      "mape_30d": 0.0915
+    },
+    "com_12|Palembang": {
+      "mape_7d": 0.0323,
+      "mape_14d": 0.0304,
+      "mape_30d": 0.0422
+    },
+    "com_12|Semarang": {
+      "mape_7d": 0.0709,
+      "mape_14d": 0.0729,
+      "mape_30d": 0.0735
+    },
+    "com_12|Surabaya": {
+      "mape_7d": 0.0379,
+      "mape_14d": 0.0467,
+      "mape_30d": 0.0519
+    },
+    "com_12|Tangerang": {
+      "mape_7d": 0.0725,
+      "mape_14d": 0.0927,
+      "mape_30d": 0.0918
+    },
+    "com_12|Yogyakarta": {
+      "mape_7d": 0.0383,
+      "mape_14d": 0.0351,
+      "mape_30d": 0.053
+    },
+    "com_13|Bandung": {
+      "mape_7d": 0.1644,
+      "mape_14d": 0.231,
+      "mape_30d": 0.2844
+    },
+    "com_13|Bekasi": {
+      "mape_7d": 0.2203,
+      "mape_14d": 0.3284,
+      "mape_30d": 0.4662
+    },
+    "com_13|Bogor": {
+      "mape_7d": 0.3183,
+      "mape_14d": 0.4057,
+      "mape_30d": 0.4931
+    },
+    "com_13|Jakarta": {
+      "mape_7d": 0.1806,
+      "mape_14d": 0.2444,
+      "mape_30d": 0.3391
+    },
+    "com_13|Palembang": {
+      "mape_7d": 0.2296,
+      "mape_14d": 0.2312,
+      "mape_30d": 0.2883
+    },
+    "com_13|Semarang": {
+      "mape_7d": 0.3225,
+      "mape_14d": 0.3864,
+      "mape_30d": 0.439
+    },
+    "com_13|Surabaya": {
+      "mape_7d": 0.4027,
+      "mape_14d": 0.4575,
+      "mape_30d": 0.4892
+    },
+    "com_13|Tangerang": {
+      "mape_7d": 0.1792,
+      "mape_14d": 0.222,
+      "mape_30d": 0.3308
+    },
+    "com_13|Yogyakarta": {
+      "mape_7d": 0.2323,
+      "mape_14d": 0.3133,
+      "mape_30d": 0.4711
+    },
+    "com_14|Bandung": {
+      "mape_7d": 0.1345,
+      "mape_14d": 0.169,
+      "mape_30d": 0.2454
+    },
+    "com_14|Bekasi": {
+      "mape_7d": 0.2519,
+      "mape_14d": 0.3103,
+      "mape_30d": 0.3742
+    },
+    "com_14|Bogor": {
+      "mape_7d": 0.2753,
+      "mape_14d": 0.3623,
+      "mape_30d": 0.4409
+    },
+    "com_14|Jakarta": {
+      "mape_7d": 0.1994,
+      "mape_14d": 0.2479,
+      "mape_30d": 0.3252
+    },
+    "com_14|Medan": {
+      "mape_7d": 0.3372,
+      "mape_14d": 0.3538,
+      "mape_30d": 0.309
+    },
+    "com_14|Palembang": {
+      "mape_7d": 0.2253,
+      "mape_14d": 0.2342,
+      "mape_30d": 0.3146
+    },
+    "com_14|Semarang": {
+      "mape_7d": 0.2233,
+      "mape_14d": 0.2539,
+      "mape_30d": 0.2695
+    },
+    "com_14|Surabaya": {
+      "mape_7d": 0.1605,
+      "mape_14d": 0.2299,
+      "mape_30d": 0.3511
+    },
+    "com_14|Tangerang": {
+      "mape_7d": 0.3036,
+      "mape_14d": 0.3478,
+      "mape_30d": 0.4132
+    },
+    "com_14|Yogyakarta": {
+      "mape_7d": 0.2749,
+      "mape_14d": 0.3113,
+      "mape_30d": 0.3785
+    },
+    "com_15|Bandung": {
+      "mape_7d": 0.1048,
+      "mape_14d": 0.1428,
+      "mape_30d": 0.1525
+    },
+    "com_15|Bekasi": {
+      "mape_7d": 0.1265,
+      "mape_14d": 0.1534,
+      "mape_30d": 0.1784
+    },
+    "com_15|Bogor": {
+      "mape_7d": 0.1454,
+      "mape_14d": 0.1794,
+      "mape_30d": 0.2239
+    },
+    "com_15|Jakarta": {
+      "mape_7d": 0.0874,
+      "mape_14d": 0.1196,
+      "mape_30d": 0.1657
+    },
+    "com_15|Medan": {
+      "mape_7d": 0.1037,
+      "mape_14d": 0.1564,
+      "mape_30d": 0.2049
+    },
+    "com_15|Palembang": {
+      "mape_7d": 0.1083,
+      "mape_14d": 0.1579,
+      "mape_30d": 0.3054
+    },
+    "com_15|Semarang": {
+      "mape_7d": 0.1166,
+      "mape_14d": 0.1534,
+      "mape_30d": 0.228
+    },
+    "com_15|Surabaya": {
+      "mape_7d": 0.0568,
+      "mape_14d": 0.0924,
+      "mape_30d": 0.1764
+    },
+    "com_15|Tangerang": {
+      "mape_7d": 0.1106,
+      "mape_14d": 0.1297,
+      "mape_30d": 0.1542
+    },
+    "com_15|Yogyakarta": {
+      "mape_7d": 0.1703,
+      "mape_14d": 0.1889,
+      "mape_30d": 0.2317
+    },
+    "com_16|Bandung": {
+      "mape_7d": 0.075,
+      "mape_14d": 0.1442,
+      "mape_30d": 0.2819
+    },
+    "com_16|Bekasi": {
+      "mape_7d": 0.0719,
+      "mape_14d": 0.1759,
+      "mape_30d": 0.3104
+    },
+    "com_16|Bogor": {
+      "mape_7d": 0.1078,
+      "mape_14d": 0.1856,
+      "mape_30d": 0.3313
+    },
+    "com_16|Jakarta": {
+      "mape_7d": 0.0658,
+      "mape_14d": 0.1508,
+      "mape_30d": 0.2621
+    },
+    "com_16|Medan": {
+      "mape_7d": 0.1223,
+      "mape_14d": 0.1693,
+      "mape_30d": 0.2107
+    },
+    "com_16|Palembang": {
+      "mape_7d": 0.1112,
+      "mape_14d": 0.191,
+      "mape_30d": 0.3343
+    },
+    "com_16|Semarang": {
+      "mape_7d": 0.2058,
+      "mape_14d": 0.3258,
+      "mape_30d": 0.4389
+    },
+    "com_16|Surabaya": {
+      "mape_7d": 0.1398,
+      "mape_14d": 0.3126,
+      "mape_30d": 0.4629
+    },
+    "com_16|Tangerang": {
+      "mape_7d": 0.0866,
+      "mape_14d": 0.2105,
+      "mape_30d": 0.3443
+    },
+    "com_16|Yogyakarta": {
+      "mape_7d": 0.1022,
+      "mape_14d": 0.2065,
+      "mape_30d": 0.3263
+    },
+    "com_17|Bandung": {
+      "mape_7d": 0.0515,
+      "mape_14d": 0.0591,
+      "mape_30d": 0.0634
+    },
+    "com_17|Bekasi": {
+      "mape_7d": 0.0393,
+      "mape_14d": 0.0423,
+      "mape_30d": 0.0465
+    },
+    "com_17|Bogor": {
+      "mape_7d": 0.0437,
+      "mape_14d": 0.0462,
+      "mape_30d": 0.0465
+    },
+    "com_17|Jakarta": {
+      "mape_7d": 0.0457,
+      "mape_14d": 0.0554,
+      "mape_30d": 0.0608
+    },
+    "com_17|Medan": {
+      "mape_7d": 0.0113,
+      "mape_14d": 0.0123,
+      "mape_30d": 0.0166
+    },
+    "com_17|Palembang": {
+      "mape_7d": 0.0107,
+      "mape_14d": 0.0133,
+      "mape_30d": 0.0161
+    },
+    "com_17|Semarang": {
+      "mape_7d": 0.0269,
+      "mape_14d": 0.0267,
+      "mape_30d": 0.0238
+    },
+    "com_17|Surabaya": {
+      "mape_7d": 0.028,
+      "mape_14d": 0.0301,
+      "mape_30d": 0.0348
+    },
+    "com_17|Tangerang": {
+      "mape_7d": 0.0499,
+      "mape_14d": 0.0498,
+      "mape_30d": 0.0583
+    },
+    "com_17|Yogyakarta": {
+      "mape_7d": 0.0325,
+      "mape_14d": 0.033,
+      "mape_30d": 0.0351
+    },
+    "com_18|Bandung": {
+      "mape_7d": 0.0206,
+      "mape_14d": 0.0204,
+      "mape_30d": 0.0188
+    },
+    "com_18|Bekasi": {
+      "mape_7d": 0.0094,
+      "mape_14d": 0.0103,
+      "mape_30d": 0.0095
+    },
+    "com_18|Bogor": {
+      "mape_7d": 0.0242,
+      "mape_14d": 0.0248,
+      "mape_30d": 0.0302
+    },
+    "com_18|Jakarta": {
+      "mape_7d": 0.0091,
+      "mape_14d": 0.0097,
+      "mape_30d": 0.0146
+    },
+    "com_18|Medan": {
+      "mape_7d": 0.0067,
+      "mape_14d": 0.0066,
+      "mape_30d": 0.0082
+    },
+    "com_18|Palembang": {
+      "mape_7d": 0.0103,
+      "mape_14d": 0.0109,
+      "mape_30d": 0.0118
+    },
+    "com_18|Semarang": {
+      "mape_7d": 0.0201,
+      "mape_14d": 0.0213,
+      "mape_30d": 0.0278
+    },
+    "com_18|Surabaya": {
+      "mape_7d": 0.0049,
+      "mape_14d": 0.0065,
+      "mape_30d": 0.0114
+    },
+    "com_18|Tangerang": {
+      "mape_7d": 0.0334,
+      "mape_14d": 0.0354,
+      "mape_30d": 0.0431
+    },
+    "com_18|Yogyakarta": {
+      "mape_7d": 0.0112,
+      "mape_14d": 0.0136,
+      "mape_30d": 0.0217
+    },
+    "com_19|Bandung": {
+      "mape_7d": 0.0168,
+      "mape_14d": 0.0164,
+      "mape_30d": 0.0143
+    },
+    "com_19|Bekasi": {
+      "mape_7d": 0.0135,
+      "mape_14d": 0.0152,
+      "mape_30d": 0.0163
+    },
+    "com_19|Bogor": {
+      "mape_7d": 0.0213,
+      "mape_14d": 0.0225,
+      "mape_30d": 0.0247
+    },
+    "com_19|Jakarta": {
+      "mape_7d": 0.0077,
+      "mape_14d": 0.0105,
+      "mape_30d": 0.0179
+    },
+    "com_19|Medan": {
+      "mape_7d": 0.0089,
+      "mape_14d": 0.0084,
+      "mape_30d": 0.0094
+    },
+    "com_19|Palembang": {
+      "mape_7d": 0.0044,
+      "mape_14d": 0.0047,
+      "mape_30d": 0.006
+    },
+    "com_19|Semarang": {
+      "mape_7d": 0.0201,
+      "mape_14d": 0.0247,
+      "mape_30d": 0.0415
+    },
+    "com_19|Surabaya": {
+      "mape_7d": 0.0088,
+      "mape_14d": 0.0123,
+      "mape_30d": 0.022
+    },
+    "com_19|Tangerang": {
+      "mape_7d": 0.0295,
+      "mape_14d": 0.0309,
+      "mape_30d": 0.0272
+    },
+    "com_19|Yogyakarta": {
+      "mape_7d": 0.0126,
+      "mape_14d": 0.0122,
+      "mape_30d": 0.0115
+    },
+    "com_1|Bandung": {
+      "mape_7d": 0.0084,
+      "mape_14d": 0.0101,
+      "mape_30d": 0.0149
+    },
+    "com_1|Bekasi": {
+      "mape_7d": 0.0025,
+      "mape_14d": 0.0038,
+      "mape_30d": 0.0058
+    },
+    "com_1|Bogor": {
+      "mape_7d": 0.0034,
+      "mape_14d": 0.0039,
+      "mape_30d": 0.0049
+    },
+    "com_1|Jakarta": {
+      "mape_7d": 0.0054,
+      "mape_14d": 0.0049,
+      "mape_30d": 0.0055
+    },
+    "com_1|Medan": {
+      "mape_7d": 0.0034,
+      "mape_14d": 0.0045,
+      "mape_30d": 0.0062
+    },
+    "com_1|Palembang": {
+      "mape_7d": 0.0037,
+      "mape_14d": 0.0042,
+      "mape_30d": 0.0057
+    },
+    "com_1|Semarang": {
+      "mape_7d": 0.0039,
+      "mape_14d": 0.0043,
+      "mape_30d": 0.0074
+    },
+    "com_1|Surabaya": {
+      "mape_7d": 0.005,
+      "mape_14d": 0.0065,
+      "mape_30d": 0.0095
+    },
+    "com_1|Tangerang": {
+      "mape_7d": 0.0027,
+      "mape_14d": 0.0046,
+      "mape_30d": 0.0092
+    },
+    "com_1|Yogyakarta": {
+      "mape_7d": 0.0077,
+      "mape_14d": 0.0089,
+      "mape_30d": 0.0095
+    },
+    "com_20|Bandung": {
+      "mape_7d": 0.005,
+      "mape_14d": 0.0066,
+      "mape_30d": 0.0106
+    },
+    "com_20|Bekasi": {
+      "mape_7d": 0.0085,
+      "mape_14d": 0.0105,
+      "mape_30d": 0.0132
+    },
+    "com_20|Bogor": {
+      "mape_7d": 0.0047,
+      "mape_14d": 0.0057,
+      "mape_30d": 0.0076
+    },
+    "com_20|Jakarta": {
+      "mape_7d": 0.0071,
+      "mape_14d": 0.0095,
+      "mape_30d": 0.0149
+    },
+    "com_20|Medan": {
+      "mape_7d": 0.0053,
+      "mape_14d": 0.0058,
+      "mape_30d": 0.0062
+    },
+    "com_20|Palembang": {
+      "mape_7d": 0.0055,
+      "mape_14d": 0.0064,
+      "mape_30d": 0.0089
+    },
+    "com_20|Semarang": {
+      "mape_7d": 0.0279,
+      "mape_14d": 0.0325,
+      "mape_30d": 0.0377
+    },
+    "com_20|Surabaya": {
+      "mape_7d": 0.0017,
+      "mape_14d": 0.0025,
+      "mape_30d": 0.0053
+    },
+    "com_20|Tangerang": {
+      "mape_7d": 0.0022,
+      "mape_14d": 0.0018,
+      "mape_30d": 0.0031
+    },
+    "com_20|Yogyakarta": {
+      "mape_7d": 0.0086,
+      "mape_14d": 0.0068,
+      "mape_30d": 0.01
+    },
+    "com_21|Bandung": {
+      "mape_7d": 0.0063,
+      "mape_14d": 0.0061,
+      "mape_30d": 0.0055
+    },
+    "com_21|Bekasi": {
+      "mape_7d": 0.0073,
+      "mape_14d": 0.0116,
+      "mape_30d": 0.0155
+    },
+    "com_21|Bogor": {
+      "mape_7d": 0.005,
+      "mape_14d": 0.0071,
+      "mape_30d": 0.0186
+    },
+    "com_21|Jakarta": {
+      "mape_7d": 0.0049,
+      "mape_14d": 0.0076,
+      "mape_30d": 0.0124
+    },
+    "com_21|Medan": {
+      "mape_7d": 0.0142,
+      "mape_14d": 0.0165,
+      "mape_30d": 0.0205
+    },
+    "com_21|Palembang": {
+      "mape_7d": 0.0062,
+      "mape_14d": 0.0065,
+      "mape_30d": 0.0066
+    },
+    "com_21|Semarang": {
+      "mape_7d": 0.0566,
+      "mape_14d": 0.0578,
+      "mape_30d": 0.0564
+    },
+    "com_21|Surabaya": {
+      "mape_7d": 0.0084,
+      "mape_14d": 0.0111,
+      "mape_30d": 0.0196
+    },
+    "com_21|Tangerang": {
+      "mape_7d": 0.0013,
+      "mape_14d": 0.0013,
+      "mape_30d": 0.0029
+    },
+    "com_21|Yogyakarta": {
+      "mape_7d": 0.0092,
+      "mape_14d": 0.0106,
+      "mape_30d": 0.0157
+    },
+    "com_2|Bandung": {
+      "mape_7d": 0.0115,
+      "mape_14d": 0.0143,
+      "mape_30d": 0.0196
+    },
+    "com_2|Bekasi": {
+      "mape_7d": 0.0035,
+      "mape_14d": 0.0056,
+      "mape_30d": 0.0084
+    },
+    "com_2|Bogor": {
+      "mape_7d": 0.0028,
+      "mape_14d": 0.0027,
+      "mape_30d": 0.0033
+    },
+    "com_2|Jakarta": {
+      "mape_7d": 0.0059,
+      "mape_14d": 0.0059,
+      "mape_30d": 0.0071
+    },
+    "com_2|Medan": {
+      "mape_7d": 0.0027,
+      "mape_14d": 0.003,
+      "mape_30d": 0.0035
+    },
+    "com_2|Palembang": {
+      "mape_7d": 0.0029,
+      "mape_14d": 0.0044,
+      "mape_30d": 0.0068
+    },
+    "com_2|Semarang": {
+      "mape_7d": 0.0069,
+      "mape_14d": 0.0109,
+      "mape_30d": 0.0163
+    },
+    "com_2|Surabaya": {
+      "mape_7d": 0.0035,
+      "mape_14d": 0.0039,
+      "mape_30d": 0.0061
+    },
+    "com_2|Tangerang": {
+      "mape_7d": 0.0033,
+      "mape_14d": 0.0056,
+      "mape_30d": 0.0095
+    },
+    "com_2|Yogyakarta": {
+      "mape_7d": 0.0054,
+      "mape_14d": 0.0055,
+      "mape_30d": 0.0052
+    },
+    "com_3|Bandung": {
+      "mape_7d": 0.0051,
+      "mape_14d": 0.0065,
+      "mape_30d": 0.0103
+    },
+    "com_3|Bekasi": {
+      "mape_7d": 0.0032,
+      "mape_14d": 0.0042,
+      "mape_30d": 0.0062
+    },
+    "com_3|Bogor": {
+      "mape_7d": 0.003,
+      "mape_14d": 0.0036,
+      "mape_30d": 0.0049
+    },
+    "com_3|Jakarta": {
+      "mape_7d": 0.0045,
+      "mape_14d": 0.0045,
+      "mape_30d": 0.0078
+    },
+    "com_3|Medan": {
+      "mape_7d": 0.0037,
+      "mape_14d": 0.0072,
+      "mape_30d": 0.0119
+    },
+    "com_3|Palembang": {
+      "mape_7d": 0.0052,
+      "mape_14d": 0.0067,
+      "mape_30d": 0.0114
+    },
+    "com_3|Semarang": {
+      "mape_7d": 0.0026,
+      "mape_14d": 0.002,
+      "mape_30d": 0.0028
+    },
+    "com_3|Surabaya": {
+      "mape_7d": 0.0047,
+      "mape_14d": 0.0056,
+      "mape_30d": 0.0073
+    },
+    "com_3|Tangerang": {
+      "mape_7d": 0.002,
+      "mape_14d": 0.0027,
+      "mape_30d": 0.0078
+    },
+    "com_3|Yogyakarta": {
+      "mape_7d": 0.0071,
+      "mape_14d": 0.0075,
+      "mape_30d": 0.0071
+    },
+    "com_4|Bandung": {
+      "mape_7d": 0.0051,
+      "mape_14d": 0.0069,
+      "mape_30d": 0.0117
+    },
+    "com_4|Bekasi": {
+      "mape_7d": 0.0036,
+      "mape_14d": 0.0052,
+      "mape_30d": 0.0081
+    },
+    "com_4|Bogor": {
+      "mape_7d": 0.003,
+      "mape_14d": 0.0043,
+      "mape_30d": 0.007
+    },
+    "com_4|Jakarta": {
+      "mape_7d": 0.0052,
+      "mape_14d": 0.0056,
+      "mape_30d": 0.0093
+    },
+    "com_4|Medan": {
+      "mape_7d": 0.0031,
+      "mape_14d": 0.007,
+      "mape_30d": 0.0113
+    },
+    "com_4|Palembang": {
+      "mape_7d": 0.0033,
+      "mape_14d": 0.0034,
+      "mape_30d": 0.005
+    },
+    "com_4|Semarang": {
+      "mape_7d": 0.0033,
+      "mape_14d": 0.0051,
+      "mape_30d": 0.0067
+    },
+    "com_4|Surabaya": {
+      "mape_7d": 0.0039,
+      "mape_14d": 0.0045,
+      "mape_30d": 0.0056
+    },
+    "com_4|Tangerang": {
+      "mape_7d": 0.0018,
+      "mape_14d": 0.003,
+      "mape_30d": 0.0082
+    },
+    "com_4|Yogyakarta": {
+      "mape_7d": 0.0068,
+      "mape_14d": 0.0075,
+      "mape_30d": 0.0071
+    },
+    "com_5|Bandung": {
+      "mape_7d": 0.0043,
+      "mape_14d": 0.0043,
+      "mape_30d": 0.0052
+    },
+    "com_5|Bekasi": {
+      "mape_7d": 0.0038,
+      "mape_14d": 0.0046,
+      "mape_30d": 0.0054
+    },
+    "com_5|Bogor": {
+      "mape_7d": 0.0026,
+      "mape_14d": 0.004,
+      "mape_30d": 0.0059
+    },
+    "com_5|Jakarta": {
+      "mape_7d": 0.0044,
+      "mape_14d": 0.0053,
+      "mape_30d": 0.0064
+    },
+    "com_5|Medan": {
+      "mape_7d": 0.0043,
+      "mape_14d": 0.0092,
+      "mape_30d": 0.0151
+    },
+    "com_5|Palembang": {
+      "mape_7d": 0.0062,
+      "mape_14d": 0.0061,
+      "mape_30d": 0.0054
+    },
+    "com_5|Semarang": {
+      "mape_7d": 0.0032,
+      "mape_14d": 0.0038,
+      "mape_30d": 0.0042
+    },
+    "com_5|Surabaya": {
+      "mape_7d": 0.0023,
+      "mape_14d": 0.0036,
+      "mape_30d": 0.006
+    },
+    "com_5|Tangerang": {
+      "mape_7d": 0.0059,
+      "mape_14d": 0.0062,
+      "mape_30d": 0.0081
+    },
+    "com_5|Yogyakarta": {
+      "mape_7d": 0.0055,
+      "mape_14d": 0.0095,
+      "mape_30d": 0.0124
+    },
+    "com_6|Bandung": {
+      "mape_7d": 0.0044,
+      "mape_14d": 0.0047,
+      "mape_30d": 0.0066
+    },
+    "com_6|Bekasi": {
+      "mape_7d": 0.0024,
+      "mape_14d": 0.0029,
+      "mape_30d": 0.0039
+    },
+    "com_6|Bogor": {
+      "mape_7d": 0.0038,
+      "mape_14d": 0.0049,
+      "mape_30d": 0.0063
+    },
+    "com_6|Jakarta": {
+      "mape_7d": 0.0033,
+      "mape_14d": 0.0038,
+      "mape_30d": 0.0048
+    },
+    "com_6|Medan": {
+      "mape_7d": 0.0034,
+      "mape_14d": 0.0076,
+      "mape_30d": 0.0127
+    },
+    "com_6|Palembang": {
+      "mape_7d": 0.0027,
+      "mape_14d": 0.0038,
+      "mape_30d": 0.0073
+    },
+    "com_6|Semarang": {
+      "mape_7d": 0.0024,
+      "mape_14d": 0.0022,
+      "mape_30d": 0.0038
+    },
+    "com_6|Surabaya": {
+      "mape_7d": 0.0043,
+      "mape_14d": 0.0063,
+      "mape_30d": 0.0103
+    },
+    "com_6|Tangerang": {
+      "mape_7d": 0.0068,
+      "mape_14d": 0.0067,
+      "mape_30d": 0.0076
+    },
+    "com_6|Yogyakarta": {
+      "mape_7d": 0.0048,
+      "mape_14d": 0.0076,
+      "mape_30d": 0.0081
+    },
+    "com_7|Bandung": {
+      "mape_7d": 0.0195,
+      "mape_14d": 0.0238,
+      "mape_30d": 0.0392
+    },
+    "com_7|Bekasi": {
+      "mape_7d": 0.0214,
+      "mape_14d": 0.0239,
+      "mape_30d": 0.0364
+    },
+    "com_7|Bogor": {
+      "mape_7d": 0.017,
+      "mape_14d": 0.0287,
+      "mape_30d": 0.0568
+    },
+    "com_7|Jakarta": {
+      "mape_7d": 0.0228,
+      "mape_14d": 0.0244,
+      "mape_30d": 0.0394
+    },
+    "com_7|Medan": {
+      "mape_7d": 0.1186,
+      "mape_14d": 0.1268,
+      "mape_30d": 0.1348
+    },
+    "com_7|Palembang": {
+      "mape_7d": 0.0764,
+      "mape_14d": 0.0682,
+      "mape_30d": 0.0759
+    },
+    "com_7|Semarang": {
+      "mape_7d": 0.0299,
+      "mape_14d": 0.0372,
+      "mape_30d": 0.0426
+    },
+    "com_7|Surabaya": {
+      "mape_7d": 0.0194,
+      "mape_14d": 0.0157,
+      "mape_30d": 0.0372
+    },
+    "com_7|Tangerang": {
+      "mape_7d": 0.0378,
+      "mape_14d": 0.0347,
+      "mape_30d": 0.0386
+    },
+    "com_7|Yogyakarta": {
+      "mape_7d": 0.0375,
+      "mape_14d": 0.0305,
+      "mape_30d": 0.0472
+    },
+    "com_8|Bandung": {
+      "mape_7d": 0.0055,
+      "mape_14d": 0.0066,
+      "mape_30d": 0.0065
+    },
+    "com_8|Bekasi": {
+      "mape_7d": 0.0141,
+      "mape_14d": 0.0192,
+      "mape_30d": 0.0258
+    },
+    "com_8|Bogor": {
+      "mape_7d": 0.0097,
+      "mape_14d": 0.009,
+      "mape_30d": 0.0252
+    },
+    "com_8|Jakarta": {
+      "mape_7d": 0.0131,
+      "mape_14d": 0.0151,
+      "mape_30d": 0.0186
+    },
+    "com_8|Medan": {
+      "mape_7d": 0.0158,
+      "mape_14d": 0.021,
+      "mape_30d": 0.0272
+    },
+    "com_8|Palembang": {
+      "mape_7d": 0.0176,
+      "mape_14d": 0.0214,
+      "mape_30d": 0.0305
+    },
+    "com_8|Semarang": {
+      "mape_7d": 0.0474,
+      "mape_14d": 0.0515,
+      "mape_30d": 0.0451
+    },
+    "com_8|Surabaya": {
+      "mape_7d": 0.0078,
+      "mape_14d": 0.0089,
+      "mape_30d": 0.0104
+    },
+    "com_8|Tangerang": {
+      "mape_7d": 0.0423,
+      "mape_14d": 0.0445,
+      "mape_30d": 0.0427
+    },
+    "com_8|Yogyakarta": {
+      "mape_7d": 0.0312,
+      "mape_14d": 0.0349,
+      "mape_30d": 0.0377
+    },
+    "com_9|Bandung": {
+      "mape_7d": 0.0056,
+      "mape_14d": 0.0072,
+      "mape_30d": 0.0137
+    },
+    "com_9|Bekasi": {
+      "mape_7d": 0.0108,
+      "mape_14d": 0.0123,
+      "mape_30d": 0.0167
+    },
+    "com_9|Bogor": {
+      "mape_7d": 0.0138,
+      "mape_14d": 0.01,
+      "mape_30d": 0.0198
+    },
+    "com_9|Jakarta": {
+      "mape_7d": 0.0135,
+      "mape_14d": 0.0155,
+      "mape_30d": 0.0195
+    },
+    "com_9|Medan": {
+      "mape_7d": 0.0157,
+      "mape_14d": 0.02,
+      "mape_30d": 0.0254
+    },
+    "com_9|Palembang": {
+      "mape_7d": 0.0204,
+      "mape_14d": 0.0192,
+      "mape_30d": 0.0195
+    },
+    "com_9|Semarang": {
+      "mape_7d": 0.0473,
+      "mape_14d": 0.0514,
+      "mape_30d": 0.0466
+    },
+    "com_9|Surabaya": {
+      "mape_7d": 0.0107,
+      "mape_14d": 0.0117,
+      "mape_30d": 0.0175
+    },
+    "com_9|Tangerang": {
+      "mape_7d": 0.0408,
+      "mape_14d": 0.0434,
+      "mape_30d": 0.0483
+    },
+    "com_9|Yogyakarta": {
+      "mape_7d": 0.036,
+      "mape_14d": 0.0402,
+      "mape_30d": 0.0433
+    }
+  }
+}

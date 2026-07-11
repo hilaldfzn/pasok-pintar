@@ -32,6 +32,14 @@ def utcnow() -> datetime:
     return datetime.now(UTC)
 
 
+# FK targets (single source for table-qualified column names)
+FK_USERS = "users.id"
+FK_UMKM_PROFILES = "umkm_profiles.id"
+FK_COMMODITIES = "commodities.id"
+FK_REGIONS = "regions.id"
+FK_SUPPLIERS = "suppliers.id"
+
+
 class User(Base):
     __tablename__ = "users"
 
@@ -48,7 +56,7 @@ class UmkmProfile(Base):
     __tablename__ = "umkm_profiles"
 
     id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
-    user_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id"), unique=True)
+    user_id: Mapped[uuid.UUID] = mapped_column(ForeignKey(FK_USERS), unique=True)
     business_name: Mapped[str] = mapped_column(String(255))
     category: Mapped[str | None] = mapped_column(String(100))
     city: Mapped[str | None] = mapped_column(String(100))
@@ -87,8 +95,8 @@ class PriceDaily(Base):
     )
 
     id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
-    commodity_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("commodities.id"), index=True)
-    region_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("regions.id"), index=True)
+    commodity_id: Mapped[uuid.UUID] = mapped_column(ForeignKey(FK_COMMODITIES), index=True)
+    region_id: Mapped[uuid.UUID] = mapped_column(ForeignKey(FK_REGIONS), index=True)
     date: Mapped[date] = mapped_column(Date, index=True)
     price: Mapped[float] = mapped_column(Numeric(14, 2))
     source: Mapped[str] = mapped_column(String(20), default="pihps")  # pihps|csv_fallback
@@ -102,8 +110,8 @@ class PriceForecast(Base):
     )
 
     id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
-    commodity_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("commodities.id"), index=True)
-    region_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("regions.id"), index=True)
+    commodity_id: Mapped[uuid.UUID] = mapped_column(ForeignKey(FK_COMMODITIES), index=True)
+    region_id: Mapped[uuid.UUID] = mapped_column(ForeignKey(FK_REGIONS), index=True)
     target_date: Mapped[date] = mapped_column(Date)
     yhat: Mapped[float] = mapped_column(Numeric(14, 2))
     yhat_lower: Mapped[float] = mapped_column(Numeric(14, 2))
@@ -135,8 +143,8 @@ class SupplierCommodity(Base):
     )
 
     id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
-    supplier_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("suppliers.id"), index=True)
-    commodity_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("commodities.id"), index=True)
+    supplier_id: Mapped[uuid.UUID] = mapped_column(ForeignKey(FK_SUPPLIERS), index=True)
+    commodity_id: Mapped[uuid.UUID] = mapped_column(ForeignKey(FK_COMMODITIES), index=True)
     price: Mapped[float] = mapped_column(Numeric(14, 2))
     min_order: Mapped[float | None] = mapped_column(Numeric(14, 2))
     stock_qty: Mapped[float | None] = mapped_column(Numeric(14, 2))
@@ -149,8 +157,8 @@ class MatchRequest(Base):
     __tablename__ = "match_requests"
 
     id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
-    umkm_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("umkm_profiles.id"), index=True)
-    commodity_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("commodities.id"))
+    umkm_id: Mapped[uuid.UUID] = mapped_column(ForeignKey(FK_UMKM_PROFILES), index=True)
+    commodity_id: Mapped[uuid.UUID] = mapped_column(ForeignKey(FK_COMMODITIES))
     quantity: Mapped[float] = mapped_column(Numeric(14, 2))
     max_budget: Mapped[float | None] = mapped_column(Numeric(14, 2))
     needed_by: Mapped[date | None] = mapped_column(Date)
@@ -164,7 +172,7 @@ class SalesRecord(Base):
     )
 
     id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
-    umkm_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("umkm_profiles.id"), index=True)
+    umkm_id: Mapped[uuid.UUID] = mapped_column(ForeignKey(FK_UMKM_PROFILES), index=True)
     product_name: Mapped[str] = mapped_column(String(255))
     sale_date: Mapped[date] = mapped_column(Date)
     quantity: Mapped[int] = mapped_column(Integer)
@@ -179,9 +187,9 @@ class Recipe(Base):
     )
 
     id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
-    umkm_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("umkm_profiles.id"), index=True)
+    umkm_id: Mapped[uuid.UUID] = mapped_column(ForeignKey(FK_UMKM_PROFILES), index=True)
     product_name: Mapped[str] = mapped_column(String(255))
-    commodity_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("commodities.id"))
+    commodity_id: Mapped[uuid.UUID] = mapped_column(ForeignKey(FK_COMMODITIES))
     qty_per_unit: Mapped[float] = mapped_column(Numeric(14, 4))
 
 
@@ -189,7 +197,7 @@ class DemandForecast(Base):
     __tablename__ = "demand_forecasts"
 
     id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
-    umkm_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("umkm_profiles.id"), index=True)
+    umkm_id: Mapped[uuid.UUID] = mapped_column(ForeignKey(FK_UMKM_PROFILES), index=True)
     product_name: Mapped[str] = mapped_column(String(255))
     period_start: Mapped[date] = mapped_column(Date)
     yhat: Mapped[float] = mapped_column(Numeric(14, 2))
@@ -202,7 +210,7 @@ class CreditScore(Base):
     __tablename__ = "credit_scores"
 
     id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
-    umkm_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("umkm_profiles.id"), index=True)
+    umkm_id: Mapped[uuid.UUID] = mapped_column(ForeignKey(FK_UMKM_PROFILES), index=True)
     score: Mapped[int] = mapped_column(Integer)  # 0–100
     band: Mapped[str] = mapped_column(String(30))
     breakdown: Mapped[dict] = mapped_column(JSON, default=dict)
@@ -212,16 +220,29 @@ class CreditScore(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
 
 
+class AlertRule(Base):
+    __tablename__ = "alert_rules"
+
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    user_id: Mapped[uuid.UUID] = mapped_column(ForeignKey(FK_USERS), index=True)
+    commodity_id: Mapped[uuid.UUID] = mapped_column(ForeignKey(FK_COMMODITIES))
+    region_id: Mapped[uuid.UUID] = mapped_column(ForeignKey(FK_REGIONS))
+    condition: Mapped[str] = mapped_column(String(20))  # above|below|forecast_spike
+    threshold: Mapped[float | None] = mapped_column(Numeric(14, 2))  # null for forecast_spike
+    active: Mapped[bool] = mapped_column(Boolean, default=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
 class Alert(Base):
     __tablename__ = "alerts"
 
     id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
-    user_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id"), index=True)
+    user_id: Mapped[uuid.UUID] = mapped_column(ForeignKey(FK_USERS), index=True)
     type: Mapped[str] = mapped_column(String(30))  # price_spike|forecast_spike|system
     severity: Mapped[str] = mapped_column(String(10), default="medium")  # high|medium|low
     title: Mapped[str] = mapped_column(String(255))
     body: Mapped[str | None] = mapped_column(Text)
-    commodity_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("commodities.id"))
+    commodity_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey(FK_COMMODITIES))
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
     read_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 

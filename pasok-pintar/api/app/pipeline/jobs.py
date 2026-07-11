@@ -75,6 +75,30 @@ def scrape_pihps_daily() -> None:
             db.close()
 
 
+def forecast_batch() -> None:
+    """Refit Prophet & persist forecasts for every series (after the scrape)."""
+    from app.ml.forecasting import run_forecast_batch
+
+    with record_job_run("forecast_batch") as run:
+        db = SessionLocal()
+        try:
+            run.rows_affected = run_forecast_batch(db)
+        finally:
+            db.close()
+
+
+def price_alert_scan() -> None:
+    """Evaluate user alert rules against fresh prices & forecasts."""
+    from app.routers.alerts import run_alert_scan
+
+    with record_job_run("price_alert_scan") as run:
+        db = SessionLocal()
+        try:
+            run.rows_affected = run_alert_scan(db)
+        finally:
+            db.close()
+
+
 def start_scheduler() -> BackgroundScheduler:
     scheduler = BackgroundScheduler(timezone=WIB)
     jobs: list[tuple[Callable[[], None], CronTrigger, str]] = [
@@ -83,8 +107,12 @@ def start_scheduler() -> BackgroundScheduler:
             CronTrigger(hour=6, minute=30, timezone=WIB),
             "scrape_pihps_daily",
         ),
-        # M2: forecast_batch — CronTrigger(hour=7, minute=15, timezone=WIB)
-        # M2: price_alert_scan — CronTrigger(hour=7, minute=45, timezone=WIB)
+        (forecast_batch, CronTrigger(hour=7, minute=15, timezone=WIB), "forecast_batch"),
+        (
+            price_alert_scan,
+            CronTrigger(hour=7, minute=45, timezone=WIB),
+            "price_alert_scan",
+        ),
     ]
     for func, trigger, job_id in jobs:
         scheduler.add_job(func, trigger, id=job_id, max_instances=1, coalesce=True)

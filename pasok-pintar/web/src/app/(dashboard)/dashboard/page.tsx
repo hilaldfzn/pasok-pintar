@@ -2,16 +2,23 @@
 
 import { useQuery } from "@tanstack/react-query";
 import { Activity, Database, Timer } from "lucide-react";
+import Link from "next/link";
 
 import { Card, cn } from "@/components/ui/primitives";
 import { apiHealth } from "@/lib/api";
 import { useAuthStore } from "@/stores/auth";
 
-const ROADMAP = [
+const ROADMAP: {
+  name: string;
+  desc: string;
+  status: string;
+  href?: string;
+}[] = [
   {
     name: "PasokRadar",
     desc: "Prediksi harga bahan baku 7–30 hari (data PIHPS Bank Indonesia).",
-    status: "Milestone M2 — dalam pengembangan",
+    status: "Aktif — data riil",
+    href: "/radar",
   },
   {
     name: "PasokMitra",
@@ -106,9 +113,26 @@ export default function DashboardPage() {
             <Card key={f.name} className="border-l-4 border-l-pasok-600">
               <h3 className="font-semibold text-slate-800">{f.name}</h3>
               <p className="mt-1 text-sm text-slate-500">{f.desc}</p>
-              <p className="mt-3 inline-block rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-semibold text-amber-700">
-                {f.status}
-              </p>
+              <div className="mt-3 flex items-center justify-between gap-2">
+                <p
+                  className={cn(
+                    "inline-block rounded-full px-2.5 py-0.5 text-xs font-semibold",
+                    f.href
+                      ? "bg-emerald-100 text-emerald-700"
+                      : "bg-amber-100 text-amber-700",
+                  )}
+                >
+                  {f.status}
+                </p>
+                {f.href && (
+                  <Link
+                    href={f.href}
+                    className="text-xs font-semibold text-pasok-700 hover:underline"
+                  >
+                    Buka →
+                  </Link>
+                )}
+              </div>
             </Card>
           ))}
         </div>

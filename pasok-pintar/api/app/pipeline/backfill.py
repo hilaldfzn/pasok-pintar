@@ -53,15 +53,19 @@ def main() -> None:
     )
     args = parser.parse_args()
 
+    from app.pipeline.jobs import record_job_run
+
     db = SessionLocal()
     try:
-        total = 0
-        chunk_start = args.start
-        while chunk_start <= args.end:
-            chunk_end = min(chunk_start + timedelta(days=CHUNK_DAYS - 1), args.end)
-            logger.info("chunk %s .. %s", chunk_start, chunk_end)
-            total += scrape_range(db, chunk_start, chunk_end, delay_s=args.delay)
-            chunk_start = chunk_end + timedelta(days=1)
+        with record_job_run("backfill_pihps") as run:
+            total = 0
+            chunk_start = args.start
+            while chunk_start <= args.end:
+                chunk_end = min(chunk_start + timedelta(days=CHUNK_DAYS - 1), args.end)
+                logger.info("chunk %s .. %s", chunk_start, chunk_end)
+                total += scrape_range(db, chunk_start, chunk_end, delay_s=args.delay)
+                chunk_start = chunk_end + timedelta(days=1)
+            run.rows_affected = total
         logger.info("backfill done: %d rows upserted", total)
 
         args.snapshot_dir.mkdir(parents=True, exist_ok=True)

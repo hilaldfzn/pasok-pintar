@@ -4,14 +4,14 @@ PIHPS now lives at **`https://www.bi.go.id/hargapangan`** (the old `hargapangan.
 
 ## Endpoints (all GET, base `https://www.bi.go.id/hargapangan/WebSite/TabelHarga`)
 
-| Endpoint | Params | Returns |
-|---|---|---|
-| `GetRefPriceType` | — | `{data:[{id:1,name:"Pasar Tradisional"},{2 Pasar Modern},{3 Pedagang Besar},{4 Produsen}]}` |
-| `GetRefCommodityAndCategory` | — | 10 categories (`cat_N`) + **21 commodities** (`com_1`…`com_21`), all `denomination:"kg"` |
-| `GetRefProvince` | — | 34 provinces `{id,name}` — Jawa: Banten 11, Jabar 12, DKI 13, Jateng 14, DIY 15, Jatim 16; Sumut 2, Sumsel 8 |
-| `GetRefRegency` | `province_id` | returned `{data:[]}` in recon — regency filter unused; use `showKota` instead |
-| `GetGridDataKomoditas` | see below | price grid |
-| `GetChartKomoditas` | (untested) | chart series — alternative if grid changes |
+| Endpoint                       | Params          | Returns                                                                                                        |
+| ------------------------------ | --------------- | -------------------------------------------------------------------------------------------------------------- |
+| `GetRefPriceType`            | —              | `{data:[{id:1,name:"Pasar Tradisional"},{2 Pasar Modern},{3 Pedagang Besar},{4 Produsen}]}`                  |
+| `GetRefCommodityAndCategory` | —              | 10 categories (`cat_N`) + **21 commodities** (`com_1`…`com_21`), all `denomination:"kg"`        |
+| `GetRefProvince`             | —              | 34 provinces`{id,name}` — Jawa: Banten 11, Jabar 12, DKI 13, Jateng 14, DIY 15, Jatim 16; Sumut 2, Sumsel 8 |
+| `GetRefRegency`              | `province_id` | returned`{data:[]}` in recon — regency filter unused; use `showKota` instead                              |
+| `GetGridDataKomoditas`       | see below       | price grid                                                                                                     |
+| `GetChartKomoditas`          | (untested)      | chart series — alternative if grid changes                                                                    |
 
 ## GetGridDataKomoditas parameters (confirmed live)
 
