@@ -41,7 +41,17 @@ def seed_reference(db) -> dict[str, "Commodity"]:
     existing_regions = {r.pihps_slug for r in db.scalars(select(Region)) if r.pihps_slug}
     for slug, city, province, lat, lng in REGIONS:
         if slug not in existing_regions:
-            db.add(Region(city=city, province=province, pihps_slug=slug, lat=lat, lng=lng))
+            db.add(
+                Region(
+                    city=city,
+                    province=province,
+                    pihps_slug=slug,
+                    lat=lat,
+                    lng=lng,
+                    kind="city",
+                    forecast_enabled=True,  # beachhead cities always forecast
+                )
+            )
     db.commit()
     logger.info("reference: %d commodities, %d regions", len(COMMODITIES), len(REGIONS))
     return by_slug
@@ -71,6 +81,7 @@ def seed_suppliers(db, commodities: dict[str, Commodity]) -> None:
                     supplier_id=supplier.id,
                     commodity_id=commodities[offer["commodity_slug"]].id,
                     price=offer["price"],
+                    market_ratio=offer.get("market_ratio"),
                     min_order=offer["min_order"],
                     stock_qty=offer["stock_qty"],
                     lead_time_days=offer["lead_time_days"],

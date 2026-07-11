@@ -71,6 +71,63 @@ def fetch_grid(
             c.close()
 
 
+def fetch_provinces(client: httpx.Client | None = None) -> dict[int, str]:
+    """Live province reference {id: name} — all 34 provinces."""
+    own_client = client is None
+    c = client or httpx.Client(headers={"User-Agent": USER_AGENT}, timeout=30)
+    try:
+        resp = c.get(f"{BASE_URL}/GetRefProvince")
+        resp.raise_for_status()
+        return {int(p["id"]): p["name"] for p in resp.json()["data"]}
+    finally:
+        if own_client:
+            c.close()
+
+
+def register_regions(
+    db: Session, payload: dict, province_id: int, province_name: str
+) -> dict[str, uuid.UUID]:
+    """Auto-register every level-1/level-2 row we haven't seen (kind per level).
+
+    New regions default forecast_enabled=False: prices are stored for ALL of
+    Indonesia, while the nightly Prophet batch stays bounded to enabled regions.
+    Returns the slug->region_id map for this province.
+    """
+    slug_map: dict[str, uuid.UUID] = {
+        r.pihps_slug: r.id
+        for r in db.scalars(
+            select(Region).where(Region.pihps_slug.like(f"{province_id}|%"))
+        )
+    }
+    existing_names = {r for (r,) in db.execute(select(Region.city))}
+    created = 0
+    for entry in payload.get("data", []):
+        level = entry.get("level")
+        name = (entry.get("name") or "").strip()
+        if level not in (1, 2) or not name:
+            continue
+        slug = f"{province_id}|{name}"
+        if slug in slug_map:
+            continue
+        display = name if name not in existing_names else f"{name} ({province_name})"
+        region = Region(
+            city=display,
+            province=province_name,
+            pihps_slug=slug,
+            kind="province" if level == 1 else "city",
+            forecast_enabled=(level == 1),  # province aggregates get forecasts
+        )
+        db.add(region)
+        db.flush()
+        slug_map[slug] = region.id
+        existing_names.add(display)
+        created += 1
+    if created:
+        db.commit()
+        logger.info("registered %d new regions for %s", created, province_name)
+    return slug_map
+
+
 def parse_price(raw: str | None) -> float | None:
     """'50,150' -> 50150.0; '-' / '' / None -> None."""
     if raw is None:
@@ -178,24 +235,27 @@ def scrape_range(
     start: date,
     end: date,
     delay_s: float = REQUEST_DELAY_S,
+    province_ids: list[int] | None = None,
 ) -> int:
-    """Fetch all tracked commodities × provinces for [start, end]; upsert; flag outliers."""
-    commodities = list(db.scalars(select(Commodity).where(Commodity.pihps_slug.is_not(None))))
-    regions = list(db.scalars(select(Region).where(Region.pihps_slug.is_not(None))))
-    if not commodities or not regions:
-        raise RuntimeError("commodities/regions not seeded — run `make seed` first")
+    """Fetch all commodities × provinces (default: ALL 34) for [start, end].
 
-    slug_to_region_id = {r.pihps_slug: r.id for r in regions}
-    province_ids = sorted({int(r.pihps_slug.split("|")[0]) for r in regions})
+    Every level-1/level-2 row PIHPS returns is auto-registered and stored —
+    national coverage at zero extra request cost per province.
+    """
+    commodities = list(db.scalars(select(Commodity).where(Commodity.pihps_slug.is_not(None))))
+    if not commodities:
+        raise RuntimeError("commodities not seeded — run `make seed` first")
 
     total = 0
     with httpx.Client(headers={"User-Agent": USER_AGENT}, timeout=30) as client:
+        provinces = fetch_provinces(client)
+        targets = sorted(province_ids or provinces.keys())
         for commodity in commodities:
-            for province_id in province_ids:
+            for province_id in targets:
+                province_name = provinces.get(province_id, str(province_id))
                 payload = fetch_grid(commodity.pihps_slug, province_id, start, end, client)
-                rows, rejected = parse_grid(
-                    payload, province_id, commodity.id, slug_to_region_id
-                )
+                slug_map = register_regions(db, payload, province_id, province_name)
+                rows, rejected = parse_grid(payload, province_id, commodity.id, slug_map)
                 if rejected:
                     logger.warning(
                         "rejected %d out-of-bounds prices (%s, prov %s)",
@@ -206,9 +266,10 @@ def scrape_range(
                 total += upsert_prices(db, rows)
                 time.sleep(delay_s)
 
-    # Flag outliers only for series touched by this run's window.
+    # Outlier pass only where forecasting runs (bounded); others flagged when enabled.
+    enabled_regions = list(db.scalars(select(Region).where(Region.forecast_enabled.is_(True))))
     for commodity in commodities:
-        for region in regions:
+        for region in enabled_regions:
             flag_outliers(db, commodity.id, region.id)
     logger.info("scrape_range %s..%s upserted %d rows", start, end, total)
     return total

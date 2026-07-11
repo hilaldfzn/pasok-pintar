@@ -99,6 +99,30 @@ def price_alert_scan() -> None:
             db.close()
 
 
+def weather_refresh() -> None:
+    """Open-Meteo actuals (last 14d) + 16-day forecast for city regions."""
+    from app.pipeline.weather import refresh_weather
+
+    with record_job_run("weather_refresh") as run:
+        db = SessionLocal()
+        try:
+            run.rows_affected = refresh_weather(db)
+        finally:
+            db.close()
+
+
+def refresh_supplier_offers() -> None:
+    """Weekly: re-anchor curated supplier offers to latest PIHPS market prices."""
+    from app.services.matching import refresh_seed_offers
+
+    with record_job_run("refresh_supplier_offers") as run:
+        db = SessionLocal()
+        try:
+            run.rows_affected = refresh_seed_offers(db)
+        finally:
+            db.close()
+
+
 def start_scheduler() -> BackgroundScheduler:
     scheduler = BackgroundScheduler(timezone=WIB)
     jobs: list[tuple[Callable[[], None], CronTrigger, str]] = [
@@ -107,7 +131,13 @@ def start_scheduler() -> BackgroundScheduler:
             CronTrigger(hour=6, minute=30, timezone=WIB),
             "scrape_pihps_daily",
         ),
+        (weather_refresh, CronTrigger(hour=6, minute=0, timezone=WIB), "weather_refresh"),
         (forecast_batch, CronTrigger(hour=7, minute=15, timezone=WIB), "forecast_batch"),
+        (
+            refresh_supplier_offers,
+            CronTrigger(day_of_week="mon", hour=5, minute=30, timezone=WIB),
+            "refresh_supplier_offers",
+        ),
         (
             price_alert_scan,
             CronTrigger(hour=7, minute=45, timezone=WIB),

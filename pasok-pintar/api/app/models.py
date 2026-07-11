@@ -81,9 +81,13 @@ class Region(Base):
     __tablename__ = "regions"
 
     id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
-    city: Mapped[str] = mapped_column(String(100), unique=True)
+    city: Mapped[str] = mapped_column(String(100), unique=True)  # display name
     province: Mapped[str] = mapped_column(String(100))
     pihps_slug: Mapped[str | None] = mapped_column(String(120), unique=True)
+    kind: Mapped[str] = mapped_column(String(10), default="city")  # city|province
+    # Nightly Prophet batch only covers enabled regions (keeps batch bounded);
+    # ALL scraped regions still store real prices and can be enabled later.
+    forecast_enabled: Mapped[bool] = mapped_column(Boolean, default=False)
     lat: Mapped[float | None] = mapped_column(Float)
     lng: Mapped[float | None] = mapped_column(Float)
 
@@ -120,6 +124,20 @@ class PriceForecast(Base):
     run_date: Mapped[date] = mapped_column(Date)
 
 
+class WeatherDaily(Base):
+    """Daily weather per city region (Open-Meteo, keyless) — Prophet regressor input."""
+
+    __tablename__ = "weather_daily"
+    __table_args__ = (UniqueConstraint("region_id", "date", name="uq_weather_daily"),)
+
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    region_id: Mapped[uuid.UUID] = mapped_column(ForeignKey(FK_REGIONS), index=True)
+    date: Mapped[date] = mapped_column(Date, index=True)
+    rainfall_mm: Mapped[float | None] = mapped_column(Float)
+    temp_mean_c: Mapped[float | None] = mapped_column(Float)
+    source: Mapped[str] = mapped_column(String(20), default="open-meteo")
+
+
 class Supplier(Base):
     __tablename__ = "suppliers"
 
@@ -146,6 +164,9 @@ class SupplierCommodity(Base):
     supplier_id: Mapped[uuid.UUID] = mapped_column(ForeignKey(FK_SUPPLIERS), index=True)
     commodity_id: Mapped[uuid.UUID] = mapped_column(ForeignKey(FK_COMMODITIES), index=True)
     price: Mapped[float] = mapped_column(Numeric(14, 2))
+    # wholesale ratio vs regional PIHPS market price; weekly job re-anchors
+    # price = market_price * market_ratio so curated offers track real data
+    market_ratio: Mapped[float | None] = mapped_column(Float)
     min_order: Mapped[float | None] = mapped_column(Numeric(14, 2))
     stock_qty: Mapped[float | None] = mapped_column(Numeric(14, 2))
     lead_time_days: Mapped[int] = mapped_column(Integer, default=3)

@@ -19,7 +19,13 @@ import pandas as pd
 from sqlalchemy import select
 
 from app.db import SessionLocal
-from app.ml.forecasting import MODEL_VERSION, SPAN_MIN_DAYS, fit_predict, load_series
+from app.ml.forecasting import (
+    MODEL_VERSION,
+    SPAN_MIN_DAYS,
+    fit_predict,
+    load_series,
+    load_weather_series,
+)
 from app.models import Commodity, Region
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
@@ -39,7 +45,10 @@ def mape(actual: pd.Series, predicted: pd.Series) -> float:
 
 
 def backtest_series(
-    df: pd.DataFrame, horizons: tuple[int, ...] = HORIZONS, n_cutoffs: int = DEFAULT_CUTOFFS
+    df: pd.DataFrame,
+    horizons: tuple[int, ...] = HORIZONS,
+    n_cutoffs: int = DEFAULT_CUTOFFS,
+    weather: pd.DataFrame | None = None,
 ) -> dict[int, float] | None:
     """Rolling-origin MAPE per horizon, averaged over cutoffs. None if series too short."""
     if df.empty:
@@ -57,7 +66,7 @@ def backtest_series(
         ):
             continue
         try:
-            forecast = fit_predict(train, max_h)
+            forecast = fit_predict(train, max_h, weather=weather)
         except Exception:
             logger.exception("backtest fit failed at cutoff %s", cutoff)
             continue
@@ -71,13 +80,15 @@ def backtest_series(
     return out or None
 
 
-def run_backtest(n_cutoffs: int, sample: int | None, seed: int = 42) -> dict:
+def run_backtest(
+    n_cutoffs: int, sample: int | None, seed: int = 42, with_weather: bool = False
+) -> dict:
     db = SessionLocal()
     try:
         commodities = list(
             db.scalars(select(Commodity).where(Commodity.pihps_slug.is_not(None)))
         )
-        regions = list(db.scalars(select(Region).where(Region.pihps_slug.is_not(None))))
+        regions = list(db.scalars(select(Region).where(Region.forecast_enabled.is_(True))))
         pairs = [(c, r) for c in commodities for r in regions]
         if sample and sample < len(pairs):
             pairs = random.Random(seed).sample(pairs, sample)
@@ -85,7 +96,8 @@ def run_backtest(n_cutoffs: int, sample: int | None, seed: int = 42) -> dict:
         series_metrics: dict[str, dict] = {}
         for i, (commodity, region) in enumerate(pairs, 1):
             df = load_series(db, commodity.id, region.id)
-            result = backtest_series(df, n_cutoffs=n_cutoffs)
+            weather = load_weather_series(db, region.id) if with_weather else None
+            result = backtest_series(df, n_cutoffs=n_cutoffs, weather=weather)
             key = f"{commodity.pihps_slug}|{region.city}"
             if result:
                 series_metrics[key] = {f"mape_{h}d": round(v, 4) for h, v in result.items()}
@@ -100,7 +112,7 @@ def run_backtest(n_cutoffs: int, sample: int | None, seed: int = 42) -> dict:
 
         return {
             "generated_at": datetime.now().isoformat(timespec="seconds"),
-            "model_version": MODEL_VERSION,
+            "model_version": MODEL_VERSION + ("+weather" if with_weather else ""),
             "n_cutoffs": n_cutoffs,
             "n_series_evaluated": len(series_metrics),
             "aggregate": aggregate,
@@ -121,13 +133,19 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Rolling-origin backtest")
     parser.add_argument("--cutoffs", type=int, default=DEFAULT_CUTOFFS)
     parser.add_argument("--sample", type=int, default=None, help="evaluate N random series")
+    parser.add_argument(
+        "--weather",
+        action="store_true",
+        help="A/B experiment: rainfall regressor (writes metrics_weather.json)",
+    )
     args = parser.parse_args()
 
-    metrics = run_backtest(args.cutoffs, args.sample)
+    metrics = run_backtest(args.cutoffs, args.sample, with_weather=args.weather)
     ARTIFACTS_DIR.mkdir(exist_ok=True)
-    METRICS_PATH.write_text(json.dumps(metrics, indent=2) + "\n")
+    out_path = ARTIFACTS_DIR / "metrics_weather.json" if args.weather else METRICS_PATH
+    out_path.write_text(json.dumps(metrics, indent=2) + "\n")
     logger.info("aggregate: %s", metrics["aggregate"])
-    logger.info("written -> %s", METRICS_PATH)
+    logger.info("written -> %s", out_path)
 
 
 if __name__ == "__main__":

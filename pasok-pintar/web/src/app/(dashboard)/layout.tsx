@@ -19,7 +19,7 @@ import { useAuthStore } from "@/stores/auth";
 const NAV = [
   { href: "/dashboard", label: "Ringkasan", icon: LayoutDashboard, ready: true },
   { href: "/radar", label: "PasokRadar", icon: LineChart, ready: true },
-  { href: "/mitra", label: "PasokMitra", icon: Handshake, ready: false, milestone: "M3" },
+  { href: "/mitra", label: "PasokMitra", icon: Handshake, ready: true },
   { href: "/target", label: "PasokTarget", icon: Target, ready: false, milestone: "M4" },
   { href: "/modal", label: "PasokModal", icon: Banknote, ready: false, milestone: "M5" },
   { href: "/alerts", label: "Notifikasi", icon: Bell, ready: true },

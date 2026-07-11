@@ -22,8 +22,9 @@ const ROADMAP: {
   },
   {
     name: "PasokMitra",
-    desc: "Pencarian & ranking supplier dengan skor transparan.",
-    status: "Milestone M3 — direncanakan",
+    desc: "Pencarian & ranking supplier dengan skor transparan (harga pasar PIHPS riil).",
+    status: "Aktif — supplier kurasi",
+    href: "/mitra",
   },
   {
     name: "PasokTarget",

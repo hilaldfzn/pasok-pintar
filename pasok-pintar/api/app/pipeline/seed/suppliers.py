@@ -64,8 +64,11 @@ def build_suppliers(seed: int = 42) -> list[dict]:
                         "offers": [
                             {
                                 "commodity_slug": slug,
-                                # offers cluster slightly under retail (wholesale)
-                                "price": round(BASE_PRICES[slug] * rng.uniform(0.88, 1.05), -2),
+                                # wholesale ratio persisted -> weekly job re-anchors
+                                # price to latest PIHPS market price * ratio
+                                "market_ratio": round(rng.uniform(0.88, 1.05), 4),
+                                # re-anchored to market on first weekly refresh
+                                "price": round(BASE_PRICES[slug], -2),
                                 "min_order": group["min_order"],
                                 "stock_qty": rng.randint(*group["stock"]),
                                 "lead_time_days": rng.randint(1, 5),

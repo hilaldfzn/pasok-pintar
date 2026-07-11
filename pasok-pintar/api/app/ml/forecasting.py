@@ -56,6 +56,22 @@ def load_series(db: Session, commodity_id: uuid.UUID, region_id: uuid.UUID) -> p
     return df[["ds", "y"]]
 
 
+def load_weather_series(db: Session, region_id: uuid.UUID) -> pd.DataFrame:
+    """Weather as regressor frame (ds, rainfall_mm) — includes stored forecasts."""
+    from app.models import WeatherDaily
+
+    rows = db.execute(
+        select(WeatherDaily.date, WeatherDaily.rainfall_mm)
+        .where(WeatherDaily.region_id == region_id, WeatherDaily.rainfall_mm.is_not(None))
+        .order_by(WeatherDaily.date)
+    ).all()
+    if not rows:
+        return pd.DataFrame(columns=["ds", "rainfall_mm"])
+    df = pd.DataFrame(rows, columns=["ds", "rainfall_mm"])
+    df["ds"] = pd.to_datetime(df["ds"])
+    return df
+
+
 def series_status(df: pd.DataFrame) -> str:
     if df.empty:
         return "insufficient"
@@ -71,12 +87,25 @@ def horizon_for(status: str) -> int:
     return HORIZON_FULL if status == "ok" else HORIZON_LIMITED
 
 
-def fit_predict(df: pd.DataFrame, horizon: int) -> pd.DataFrame:
-    """Fit Prophet on log-price, predict `horizon` days. Returns ds/yhat/lo/hi."""
+def fit_predict(
+    df: pd.DataFrame, horizon: int, weather: pd.DataFrame | None = None
+) -> pd.DataFrame:
+    """Fit Prophet on log-price, predict `horizon` days. Returns ds/yhat/lo/hi.
+
+    `weather` (ds, rainfall_mm) is an EXPERIMENTAL regressor — production keeps
+    it off until the A/B backtest proves a MAPE gain (docs/plan/03 §3.1).
+    Future rainfall uses stored Open-Meteo forecasts where available, else
+    day-of-year climatology from the training window.
+    """
     from prophet import Prophet
 
     train = df.copy()
     train["y"] = np.log(train["y"])
+
+    use_weather = weather is not None and not weather.empty
+    if use_weather:
+        train = train.merge(weather, on="ds", how="left")
+        train["rainfall_mm"] = train["rainfall_mm"].fillna(0.0)
 
     model = Prophet(
         weekly_seasonality=True,
@@ -89,9 +118,21 @@ def fit_predict(df: pd.DataFrame, horizon: int) -> pd.DataFrame:
         model.add_country_holidays(country_name="ID")
     except Exception:  # holidays pkg coverage can vary — degrade gracefully
         logger.warning("Indonesian holidays unavailable; fitting without holiday effects")
+    if use_weather:
+        model.add_regressor("rainfall_mm")
     model.fit(train)
 
     future = model.make_future_dataframe(periods=horizon, include_history=False)
+    if use_weather:
+        future = future.merge(weather, on="ds", how="left")
+        # climatology fallback: mean rainfall by day-of-year from training data
+        doy_mean = weather.assign(doy=weather["ds"].dt.dayofyear).groupby("doy")[
+            "rainfall_mm"
+        ].mean()
+        missing = future["rainfall_mm"].isna()
+        future.loc[missing, "rainfall_mm"] = (
+            future.loc[missing, "ds"].dt.dayofyear.map(doy_mean).fillna(0.0)
+        )
     forecast = model.predict(future)
     out = pd.DataFrame(
         {
@@ -108,7 +149,7 @@ def run_forecast_batch(db: Session, run_date: date | None = None) -> int:
     """Nightly batch: refresh price_forecasts for every seeded series."""
     run_date = run_date or datetime.now().date()
     commodities = list(db.scalars(select(Commodity).where(Commodity.pihps_slug.is_not(None))))
-    regions = list(db.scalars(select(Region).where(Region.pihps_slug.is_not(None))))
+    regions = list(db.scalars(select(Region).where(Region.forecast_enabled.is_(True))))
 
     written = 0
     for commodity in commodities:

@@ -12,7 +12,8 @@ _is_sqlite = settings.database_url.startswith("sqlite")
 engine = create_engine(
     settings.database_url,
     pool_pre_ping=True,
-    connect_args={"check_same_thread": False} if _is_sqlite else {},
+    # sqlite: allow cross-thread use + wait out concurrent pipeline writers
+    connect_args={"check_same_thread": False, "timeout": 30} if _is_sqlite else {},
 )
 
 SessionLocal = sessionmaker(bind=engine, autoflush=False, expire_on_commit=False)
