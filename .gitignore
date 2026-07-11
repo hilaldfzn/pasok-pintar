@@ -10,6 +10,15 @@ hackathon.txt
 prompt.txt
 BRAINSTORMING.md
 
+# Internal planning & proposal materials (local only, not for the public repo)
+/docs/
+/proposal/
+.impeccable/
+
+# Local test tooling (Playwright for prototype checks)
+/package.json
+/package-lock.json
+
 # Reference materials (bukan karya sendiri)
 idea-winner-2025/
 template/
