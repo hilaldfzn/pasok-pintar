@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+/* PasokPintar design system — ported from digdaya-hackathon/prototype/*.html
+   Brand: teal (full spectrum) · Accent: amber · Neutrals: slate · No multi-hue gradients */
+@theme {
+  --color-pasok-50: #f0fdfa;
+  --color-pasok-100: #ccfbf1;
+  --color-pasok-200: #99f6e4;
+  --color-pasok-300: #5eead4;
+  --color-pasok-400: #2dd4bf;
+  --color-pasok-500: #14b8a6;
+  --color-pasok-600: #0d9488;
+  --color-pasok-700: #0f766e;
+  --color-pasok-800: #115e59;
+  --color-pasok-900: #134e4a;
+
+  --font-sans: var(--font-jakarta), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+}
+
+body {
+  @apply bg-slate-50 text-slate-900 antialiased;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-up {
+  animation: fade-up 0.5s ease-out both;
+}
+.fade-up-1 {
+  animation-delay: 0.1s;
+}
+.fade-up-2 {
+  animation-delay: 0.2s;
+}
+.fade-up-3 {
+  animation-delay: 0.3s;
+}

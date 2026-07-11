@@ -1,0 +1,26 @@
+# env & secrets
+.env
+.env.*
+!.env.example
+
+# python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+api/dev.db
+api/*.db
+api/app/ml/artifacts/*.pkl
+
+# node / next
+node_modules/
+web/.next/
+web/out/
+web/next-env.d.ts
+*.tsbuildinfo
+
+# tooling
+.DS_Store
+.idea/
+.vscode/
