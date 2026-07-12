@@ -241,6 +241,21 @@ class CreditScore(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
 
 
+class ExportAssessment(Base):
+    """Export-readiness self-assessment (docs/plan/09) — rubric-scored questionnaire."""
+
+    __tablename__ = "export_assessments"
+
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    user_id: Mapped[uuid.UUID] = mapped_column(ForeignKey(FK_USERS), index=True)
+    version: Mapped[str] = mapped_column(String(20), default="v1")
+    answers: Mapped[dict] = mapped_column(JSON, default=dict)
+    dim_scores: Mapped[dict] = mapped_column(JSON, default=dict)
+    total_score: Mapped[int] = mapped_column(Integer)  # 0–100
+    band: Mapped[str] = mapped_column(String(30))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
 class AlertRule(Base):
     __tablename__ = "alert_rules"
 
