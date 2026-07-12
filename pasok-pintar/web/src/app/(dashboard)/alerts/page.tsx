@@ -223,10 +223,11 @@ export default function AlertsPage() {
     <div className="mx-auto max-w-4xl space-y-6">
       <header className="fade-up flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900">PasokSiaga</h1>
+          <h1 className="text-2xl font-bold text-slate-900">Alerts</h1>
           <p className="mt-1 text-sm text-slate-500">
-            Early warning gangguan supply chain — dipindai setiap pagi dari harga
-            PIHPS, prakiraan cuaca & kalender nasional.
+            Supply Risk Alert System — early warning gangguan supply chain,
+            dipindai setiap pagi dari harga PIHPS, prakiraan cuaca & kalender
+            nasional.
           </p>
         </div>
         {(summary.data?.unread ?? 0) > 0 && (

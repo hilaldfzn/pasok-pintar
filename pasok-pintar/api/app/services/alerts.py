@@ -1,4 +1,4 @@
-"""Supply-risk alert engine — PasokSiaga (docs/plan/08-FEATURE_PASOKSIAGA.md).
+"""Alerts — Supply Risk Alert System engine (docs/plan/08-FEATURE_ALERTS.md).
 
 User-rule evaluation (M2) plus system detectors (M6): PIHPS 7-day price
 anomalies, Open-Meteo rainfall forecasts, national holiday demand reminders.
