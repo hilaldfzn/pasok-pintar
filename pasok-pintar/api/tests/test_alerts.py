@@ -1,4 +1,4 @@
-"""PasokSiaga tests — system risk detectors, taxonomy, read workflow (plan 08)."""
+"""Alerts (Supply Risk Alert System) tests — detectors, taxonomy, read flow (plan 08)."""
 
 import uuid
 from datetime import date, timedelta
@@ -19,13 +19,13 @@ from tests.conftest import TestingSession
 TODAY = date.today()
 
 
-def _register(client, email="siaga@test.id"):
+def _register(client, email="alerts@test.id"):
     r = client.post(
         "/api/v1/auth/register",
         json={
             "email": email,
             "password": "password123",
-            "business_name": "Siaga Test UMKM",
+            "business_name": "Alerts Test UMKM",
             "city": "Bandung",
             "province": "Jawa Barat",
             "category": "Makanan",
