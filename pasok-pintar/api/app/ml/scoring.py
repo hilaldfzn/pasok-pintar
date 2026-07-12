@@ -93,18 +93,22 @@ class FeatureSet:
 
 
 def _monthly_revenue(db: Session, umkm_id: uuid.UUID, months: int = 6) -> list[float]:
-    """Monthly revenue buckets for the last N months."""
+    """Monthly revenue buckets for the last N months (database-agnostic)."""
     cutoff = datetime.now() - timedelta(days=30 * months)
     rows = db.execute(
-        select(
-            func.date_trunc("month", SalesRecord.sale_date).label("month"),
-            func.sum(SalesRecord.revenue),
-        )
+        select(SalesRecord.sale_date, SalesRecord.revenue)
         .where(SalesRecord.umkm_id == umkm_id, SalesRecord.sale_date >= cutoff.date())
-        .group_by("month")
-        .order_by("month")
+        .order_by(SalesRecord.sale_date)
     ).all()
-    return [float(rev) for _, rev in rows]
+
+    # Group by year-month in Python (database-agnostic)
+    from itertools import groupby
+    monthly: dict[tuple[int, int], float] = {}
+    for sale_date, revenue in rows:
+        month_key = (sale_date.year, sale_date.month)
+        monthly[month_key] = monthly.get(month_key, 0.0) + float(revenue)
+
+    return list(monthly.values()) if monthly else []
 
 
 def extract_features(db: Session, umkm_id: uuid.UUID) -> FeatureSet | None:

@@ -1,5 +1,6 @@
 """PasokModal credit scoring tests — feature extraction, scoring, API flow."""
 
+import uuid
 from datetime import date, timedelta
 
 from app.ml.scoring import (
@@ -119,7 +120,8 @@ def test_extract_features_insufficient_data(client):
     db = TestingSession()
     headers, user = _register(client)
 
-    profile = db.query(UmkmProfile).filter_by(user_id=user["id"]).first()
+    user_uuid = uuid.UUID(user["id"])
+    profile = db.query(UmkmProfile).filter_by(user_id=user_uuid).first()
     assert profile is not None
 
     # No sales data -> insufficient
@@ -135,7 +137,8 @@ def test_extract_features_with_data(client):
     db = TestingSession()
     headers, user = _register(client)
 
-    profile = db.query(UmkmProfile).filter_by(user_id=user["id"]).first()
+    user_uuid = uuid.UUID(user["id"])
+    profile = db.query(UmkmProfile).filter_by(user_id=user_uuid).first()
     _add_sales(db, profile.id, months=6, avg_monthly_revenue=5_000_000)
 
     fs = extract_features(db, profile.id)
@@ -153,7 +156,8 @@ def test_credit_api_flow_consent_and_compute(client):
     db = TestingSession()
     headers, user = _register(client)
 
-    profile = db.query(UmkmProfile).filter_by(user_id=user["id"]).first()
+    user_uuid = uuid.UUID(user["id"])
+    profile = db.query(UmkmProfile).filter_by(user_id=user_uuid).first()
     _add_sales(db, profile.id, months=6)
 
     # Store consent
@@ -191,7 +195,8 @@ def test_credit_api_get_score(client):
     db = TestingSession()
     headers, user = _register(client)
 
-    profile = db.query(UmkmProfile).filter_by(user_id=user["id"]).first()
+    user_uuid = uuid.UUID(user["id"])
+    profile = db.query(UmkmProfile).filter_by(user_id=user_uuid).first()
     _add_sales(db, profile.id, months=6)
 
     # Compute first
@@ -225,7 +230,8 @@ def test_credit_api_history(client):
     db = TestingSession()
     headers, user = _register(client)
 
-    profile = db.query(UmkmProfile).filter_by(user_id=user["id"]).first()
+    user_uuid = uuid.UUID(user["id"])
+    profile = db.query(UmkmProfile).filter_by(user_id=user_uuid).first()
     _add_sales(db, profile.id, months=6)
 
     # Compute twice
@@ -266,7 +272,8 @@ def test_profile_completeness_affects_digital_score(client):
             "business_name": "Minimal UMKM",
         },
     )
-    profile1 = db.query(UmkmProfile).filter_by(user_id=r1.json()["user"]["id"]).first()
+    user1_uuid = uuid.UUID(r1.json()["user"]["id"])
+    profile1 = db.query(UmkmProfile).filter_by(user_id=user1_uuid).first()
     _add_sales(db, profile1.id, months=6)
     fs1 = extract_features(db, profile1.id)
 
@@ -282,7 +289,8 @@ def test_profile_completeness_affects_digital_score(client):
             "category": "Makanan",
         },
     )
-    profile2 = db.query(UmkmProfile).filter_by(user_id=r2.json()["user"]["id"]).first()
+    user2_uuid = uuid.UUID(r2.json()["user"]["id"])
+    profile2 = db.query(UmkmProfile).filter_by(user_id=user2_uuid).first()
     # Set lat/lng (normally done via geocoding)
     profile2.lat = -6.9
     profile2.lng = 107.6
