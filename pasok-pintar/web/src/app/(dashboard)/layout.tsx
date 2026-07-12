@@ -14,6 +14,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect } from "react";
 
 import { cn } from "@/components/ui/primitives";
+import { useAlertSummary } from "@/lib/queries/siaga";
 import { useAuthStore } from "@/stores/auth";
 
 const NAV = [
@@ -22,7 +23,7 @@ const NAV = [
   { href: "/mitra", label: "PasokMitra", icon: Handshake, ready: true },
   { href: "/target", label: "PasokTarget", icon: Target, ready: true },
   { href: "/modal", label: "PasokModal", icon: Banknote, ready: true },
-  { href: "/alerts", label: "Notifikasi", icon: Bell, ready: true },
+  { href: "/alerts", label: "PasokSiaga", icon: Bell, ready: true },
 ];
 
 export default function DashboardLayout({
@@ -33,6 +34,8 @@ export default function DashboardLayout({
   const router = useRouter();
   const pathname = usePathname();
   const { accessToken, user, hasHydrated, clear } = useAuthStore();
+  const summary = useAlertSummary(hasHydrated && !!accessToken);
+  const unread = summary.data?.unread ?? 0;
 
   useEffect(() => {
     if (hasHydrated && !accessToken) router.replace("/login");
@@ -69,6 +72,14 @@ export default function DashboardLayout({
               >
                 <Icon className="h-4.5 w-4.5" aria-hidden />
                 {label}
+                {href === "/alerts" && unread > 0 && (
+                  <span
+                    className="ml-auto flex h-5 min-w-5 items-center justify-center rounded-full bg-red-500 px-1.5 text-xs font-bold text-white"
+                    aria-label={`${unread} notifikasi belum dibaca`}
+                  >
+                    {unread > 99 ? "99+" : unread}
+                  </span>
+                )}
               </Link>
             ) : (
               <div

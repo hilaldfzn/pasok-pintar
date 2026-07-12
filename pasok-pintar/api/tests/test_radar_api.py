@@ -144,7 +144,7 @@ def test_alert_rules_and_scan(client):
     assert len(rules) == 2
 
     # run the scan job body directly
-    from app.routers.alerts import run_alert_scan
+    from app.services.alerts import run_alert_scan
 
     db = TestingSession()
     created = run_alert_scan(db)

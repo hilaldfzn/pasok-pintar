@@ -18,9 +18,9 @@ import { Alert, Button, Card, Input, cn } from "@/components/ui/primitives";
 import {
   type ForecastResponse,
   formatRupiah,
-  useCreateAlertRule,
   useForecast,
 } from "@/lib/queries/radar";
+import { useCreateAlertRule } from "@/lib/queries/siaga";
 
 const HORIZONS = [7, 14, 30] as const;
 const RANGES = [30, 90] as const;
