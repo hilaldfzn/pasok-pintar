@@ -55,7 +55,7 @@ export default function DashboardLayout({
           </Link>
         </div>
         <nav className="flex-1 space-y-1 px-3" aria-label="Navigasi utama">
-          {NAV.map(({ href, label, icon: Icon, ready, milestone }) =>
+          {NAV.map(({ href, label, icon: Icon, ready }) =>
             ready ? (
               <Link
                 key={href}
@@ -74,7 +74,7 @@ export default function DashboardLayout({
               <div
                 key={href}
                 aria-disabled
-                title={`Dalam pengembangan (milestone ${milestone})`}
+                title="Dalam pengembangan"
                 className="flex cursor-not-allowed items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-slate-400"
               >
                 <Icon className="h-4.5 w-4.5" aria-hidden />

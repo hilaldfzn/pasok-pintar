@@ -3,10 +3,23 @@ import { useAuthStore } from "@/stores/auth";
 const BASE =
   process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000/api/v1";
 
+export interface InsufficientDataDetail {
+  error: string;
+  message: string;
+  checklist: Array<{
+    item: string;
+    completed: boolean;
+    hint: string;
+  }>;
+}
+
+export type ApiErrorDetail = string | InsufficientDataDetail | Record<string, never>;
+
 export class ApiError extends Error {
   constructor(
     public status: number,
     message: string,
+    public detail?: ApiErrorDetail,
   ) {
     super(message);
   }
@@ -54,13 +67,17 @@ export async function api<T>(
 
   if (!res.ok) {
     let message = `Terjadi kesalahan (${res.status})`;
+    let detail: ApiErrorDetail = {};
     try {
       const body = await res.json();
-      if (typeof body.detail === "string") message = body.detail;
+      detail = body.detail ?? {};
+      if (typeof body.detail === "string") {
+        message = body.detail;
+      }
     } catch {
       /* keep default message */
     }
-    throw new ApiError(res.status, message);
+    throw new ApiError(res.status, message, detail);
   }
   if (res.status === 204) return undefined as T;
   return res.json() as Promise<T>;

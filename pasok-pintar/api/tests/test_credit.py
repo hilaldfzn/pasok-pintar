@@ -1,8 +1,6 @@
 """PasokModal credit scoring tests — feature extraction, scoring, API flow."""
 
-from datetime import date, datetime, timedelta, timezone
-
-import pytest
+from datetime import date, timedelta
 
 from app.ml.scoring import (
     WEIGHTS,
@@ -12,7 +10,7 @@ from app.ml.scoring import (
     normalize_features,
     score_band,
 )
-from app.models import Commodity, MatchRequest, SalesRecord, UmkmProfile
+from app.models import SalesRecord, UmkmProfile
 
 
 def _register(client, email="credit@test.id", city="Bandung"):

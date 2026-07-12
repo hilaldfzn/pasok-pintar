@@ -12,12 +12,29 @@ import {
 } from "recharts";
 
 import { Alert, Button, Card, cn } from "@/components/ui/primitives";
+import { ApiError, type InsufficientDataDetail } from "@/lib/api";
 import {
   type CreditScoreResponse,
   useComputeScore,
   useCreditScore,
   useStoreConsent,
 } from "@/lib/queries/modal";
+
+function isInsufficientDataError(
+  error: Error | null
+): error is ApiError & { detail: InsufficientDataDetail } {
+  if (!(error instanceof ApiError) || error.status !== 422) {
+    return false;
+  }
+  const detail = error.detail;
+  return (
+    typeof detail === "object" &&
+    detail !== null &&
+    "error" in detail &&
+    "checklist" in detail &&
+    Array.isArray(detail.checklist)
+  );
+}
 
 const FACTOR_LABELS: Record<string, string> = {
   velocity: "Kecepatan Transaksi",
@@ -352,16 +369,8 @@ export default function ModalPage() {
   const { data, error, isLoading } = useCreditScore();
   const [showConsent, setShowConsent] = useState(false);
 
-  const insufficientData =
-    error &&
-    "status" in error &&
-    error.status === 422 &&
-    "detail" in (error as { detail?: { checklist?: unknown } }) &&
-    Array.isArray((error as { detail: { checklist?: unknown[] } }).detail?.checklist);
-
-  const checklist = insufficientData
-    ? ((error as { detail: { checklist: { item: string; hint: string }[] } }).detail.checklist)
-    : [];
+  const insufficientData = isInsufficientDataError(error);
+  const checklist = insufficientData ? error.detail.checklist : [];
 
   return (
     <div className="mx-auto max-w-6xl space-y-6">

@@ -6,7 +6,7 @@ Regulatory guardrails per §1:
 - Disclaimer text enforced in frontend, not API (UI responsibility)
 """
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from fastapi import APIRouter, HTTPException, status
 from pydantic import BaseModel
@@ -42,10 +42,10 @@ def store_consent(body: ConsentIn, user: CurrentUser, db: DbSession) -> dict:
             status.HTTP_400_BAD_REQUEST,
             "Persetujuan diperlukan untuk menghitung skor kredit",
         )
-    profile = _profile(db, user)
+    _profile(db, user)  # Validate profile exists
     # Mark consent by storing it — compute will check this timestamp
     # For now, we'll just return success; consent_at is stored during compute
-    return {"status": "ok", "consent_at": datetime.now(timezone.utc).isoformat()}
+    return {"status": "ok", "consent_at": datetime.now(UTC).isoformat()}
 
 
 @router.post("/credit/compute", status_code=status.HTTP_201_CREATED)
@@ -56,7 +56,7 @@ def compute_score(user: CurrentUser, db: DbSession) -> dict:
     Synchronous computation (seconds) — no job queue needed for MVP.
     """
     profile = _profile(db, user)
-    consent_at = datetime.now(timezone.utc)  # Mark consent at compute time
+    consent_at = datetime.now(UTC)  # Mark consent at compute time
 
     record = compute_and_store(db, profile.id, consent_at)
     if record is None:
