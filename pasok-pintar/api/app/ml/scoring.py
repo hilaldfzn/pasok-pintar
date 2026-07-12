@@ -102,7 +102,6 @@ def _monthly_revenue(db: Session, umkm_id: uuid.UUID, months: int = 6) -> list[f
     ).all()
 
     # Group by year-month in Python (database-agnostic)
-    from itertools import groupby
     monthly: dict[tuple[int, int], float] = {}
     for sale_date, revenue in rows:
         month_key = (sale_date.year, sale_date.month)
