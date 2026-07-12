@@ -23,7 +23,7 @@ const NAV = [
   { href: "/mitra", label: "PasokMitra", icon: Handshake, ready: true },
   { href: "/target", label: "PasokTarget", icon: Target, ready: true },
   { href: "/modal", label: "PasokModal", icon: Banknote, ready: true },
-  { href: "/alerts", label: "PasokSiaga", icon: Bell, ready: true },
+  { href: "/alerts", label: "Alerts", icon: Bell, ready: true },
 ];
 
 export default function DashboardLayout({
