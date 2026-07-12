@@ -21,7 +21,7 @@ const NAV = [
   { href: "/radar", label: "PasokRadar", icon: LineChart, ready: true },
   { href: "/mitra", label: "PasokMitra", icon: Handshake, ready: true },
   { href: "/target", label: "PasokTarget", icon: Target, ready: true },
-  { href: "/modal", label: "PasokModal", icon: Banknote, ready: false, milestone: "M5" },
+  { href: "/modal", label: "PasokModal", icon: Banknote, ready: true },
   { href: "/alerts", label: "Notifikasi", icon: Bell, ready: true },
 ];
 
