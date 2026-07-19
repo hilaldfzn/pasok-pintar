@@ -17,7 +17,7 @@ import Link from "next/link";
 import { useState } from "react";
 
 import { Alert, Button, Card, cn } from "@/components/ui/primitives";
-import { formatRupiah } from "@/lib/queries/radar";
+import { formatRupiah } from "@/lib/format";
 import {
   type AlertCategory,
   type AlertItem,
