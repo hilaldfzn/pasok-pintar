@@ -4,6 +4,7 @@ import {
   Award,
   BadgeCheck,
   ChevronDown,
+  Factory,
   Info,
   MapPin,
   Search,
@@ -12,14 +13,15 @@ import {
 import { useSearchParams } from "next/navigation";
 import { Suspense, useState } from "react";
 
-import { Alert, Button, Card, Input, cn } from "@/components/ui/primitives";
+import { Alert, Badge, Button, Card, Input, cn } from "@/components/ui/primitives";
+import { formatRupiah } from "@/lib/format";
 import {
   type MatchResponse,
   type MatchResult,
   useCommodityOptions,
   useMatchMutation,
 } from "@/lib/queries/mitra";
-import { formatRupiah, useRegions } from "@/lib/queries/radar";
+import { useRegions } from "@/lib/queries/radar";
 import { useAuthStore } from "@/stores/auth";
 
 const BADGE_LABEL: Record<string, string> = {
@@ -79,18 +81,54 @@ function ResultCard({
   weights,
   selected,
   onToggle,
+  isBest,
+  index,
 }: {
   result: MatchResult;
   weights: MatchResponse["weights"];
   selected: boolean;
   onToggle: () => void;
+  isBest?: boolean;
+  index: number;
 }) {
   const [open, setOpen] = useState(false);
+
+  // Cycle icon background colors
+  const iconStyles = [
+    "bg-pasok-50 text-pasok-600",
+    "bg-amber-50 text-amber-600",
+    "bg-slate-100 text-slate-500",
+    "bg-blue-50 text-blue-600",
+  ];
+  const iconClass = iconStyles[index % 4];
+
   return (
-    <Card className={cn("transition-shadow", selected && "ring-2 ring-pasok-500")}>
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div>
+    <Card
+      className={cn(
+        "transition-shadow",
+        selected && "ring-2 ring-pasok-500",
+        isBest && "border-2 border-pasok-200",
+      )}
+    >
+      <div className="flex items-start gap-4">
+        {/* Icon Container */}
+        <div
+          className={cn(
+            "flex h-12 w-12 shrink-0 items-center justify-center rounded-xl",
+            iconClass,
+          )}
+        >
+          <Factory className="h-6 w-6" aria-hidden />
+        </div>
+
+        {/* Main Content */}
+        <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
+            {isBest && (
+              <Badge variant="teal" className="bg-pasok-600 text-white">
+                Best Match
+              </Badge>
+            )}
             <h3 className="font-semibold text-slate-800">{result.supplier.name}</h3>
             {result.supplier.verified && (
               <BadgeCheck className="h-4 w-4 text-pasok-600" aria-label="Terverifikasi" />
@@ -111,42 +149,71 @@ function ResultCard({
             {result.supplier.rating.toFixed(1)}
           </p>
         </div>
-        <div className="text-right">
-          <p className="font-mono text-lg font-bold text-slate-900">
-            {formatRupiah(result.offer.price)}
-            <span className="text-xs font-normal text-slate-400">/kg</span>
-          </p>
-          {result.savings_vs_market_pct !== null && (
-            <p
-              className={cn(
-                "text-xs font-semibold",
-                result.savings_vs_market_pct > 0 ? "text-emerald-600" : "text-red-500",
-              )}
-            >
-              {result.savings_vs_market_pct > 0
-                ? `${result.savings_vs_market_pct}% di bawah pasar`
-                : `${Math.abs(result.savings_vs_market_pct)}% di atas pasar`}
-            </p>
-          )}
+
+        {/* CTA Column */}
+        <div className="hidden shrink-0 flex-col gap-2 sm:flex">
+          <Button
+            onClick={() => alert("Fitur kontak supplier segera hadir")}
+            className="px-4 py-2 text-sm"
+          >
+            Hubungi
+          </Button>
+          <Button
+            variant="secondary"
+            onClick={onToggle}
+            className={cn("px-4 py-2 text-sm", selected && "bg-pasok-50 border-pasok-500")}
+          >
+            {selected ? "✓ Dipilih" : "Bandingkan"}
+          </Button>
         </div>
       </div>
 
-      <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-500">
-        <span>
-          Estimasi total:{" "}
-          <span className="font-mono font-semibold text-slate-700">
+      {/* 4-Column Stat Grid */}
+      <div className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-4">
+        <div>
+          <p className="text-xs text-slate-500">Harga/kg</p>
+          <p
+            className={cn(
+              "mt-1 font-mono text-sm font-bold",
+              result.savings_vs_market_pct !== null && result.savings_vs_market_pct > 0
+                ? "text-emerald-600"
+                : "text-slate-900",
+            )}
+          >
+            {formatRupiah(result.offer.price)}
+          </p>
+          {result.savings_vs_market_pct !== null && (
+            <p className="mt-0.5 text-xs text-slate-500">
+              {result.savings_vs_market_pct > 0 ? "↓" : "↑"}{" "}
+              {Math.abs(result.savings_vs_market_pct)}% vs pasar
+            </p>
+          )}
+        </div>
+
+        <div>
+          <p className="text-xs text-slate-500">Estimasi total</p>
+          <p className="mt-1 font-mono text-sm font-bold text-slate-900">
             {formatRupiah(result.offer.est_total)}
-          </span>
-        </span>
-        {result.offer.stock_qty !== null && <span>Stok: {result.offer.stock_qty} kg</span>}
-        <span>Kirim: ±{result.offer.lead_time_days} hari</span>
-        <span className="ml-auto inline-flex items-center gap-1 rounded-full bg-pasok-50 px-2.5 py-1 font-semibold text-pasok-800">
-          <Award className="h-3.5 w-3.5" aria-hidden />
-          Skor {result.score_total}
-        </span>
+          </p>
+        </div>
+
+        <div>
+          <p className="text-xs text-slate-500">Stok</p>
+          <p className="mt-1 font-mono text-sm font-bold text-slate-900">
+            {result.offer.stock_qty !== null ? `${result.offer.stock_qty} kg` : "—"}
+          </p>
+        </div>
+
+        <div>
+          <p className="text-xs text-slate-500">Waktu kirim</p>
+          <p className="mt-1 font-mono text-sm font-bold text-slate-900">
+            ±{result.offer.lead_time_days} hari
+          </p>
+        </div>
       </div>
 
-      <div className="mt-3 flex items-center justify-between">
+      {/* Score Badge + Breakdown Toggle */}
+      <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3">
         <button
           onClick={() => setOpen((v) => !v)}
           className="inline-flex items-center gap-1 text-xs font-semibold text-pasok-700 hover:underline"
@@ -157,12 +224,29 @@ function ResultCard({
           />
           Kenapa skor ini?
         </button>
-        <label className="flex items-center gap-2 text-xs text-slate-500">
-          <input type="checkbox" checked={selected} onChange={onToggle} />
-          Bandingkan
-        </label>
+        <span className="inline-flex items-center gap-1 rounded-full bg-pasok-50 px-2.5 py-1 text-xs font-semibold text-pasok-800">
+          <Award className="h-3.5 w-3.5" aria-hidden />
+          Skor {result.score_total}
+        </span>
       </div>
       {open && <ScoreBreakdown result={result} weights={weights} />}
+
+      {/* Mobile CTAs */}
+      <div className="mt-3 flex gap-2 sm:hidden">
+        <Button
+          onClick={() => alert("Fitur kontak supplier segera hadir")}
+          className="flex-1 text-sm"
+        >
+          Hubungi
+        </Button>
+        <Button
+          variant="secondary"
+          onClick={onToggle}
+          className={cn("flex-1 text-sm", selected && "bg-pasok-50 border-pasok-500")}
+        >
+          {selected ? "✓ Dipilih" : "Bandingkan"}
+        </Button>
+      </div>
     </Card>
   );
 }
@@ -351,7 +435,7 @@ function MitraInner() {
           {compared.length >= 2 && <ComparisonTable results={compared} />}
 
           <div className="space-y-4">
-            {data.results.map((r) => (
+            {data.results.map((r, index) => (
               <ResultCard
                 key={r.supplier.id}
                 result={r}
@@ -364,6 +448,8 @@ function MitraInner() {
                       : [...prev, r.supplier.id].slice(-3),
                   )
                 }
+                index={index}
+                isBest={index === 0}
               />
             ))}
           </div>
