@@ -45,7 +45,7 @@ def record_job_run(job_name: str):
 
 
 def _alert_on_consecutive_failures(db, job_name: str) -> None:
-    """N consecutive failures -> loud log line. TODO(M6): email/Telegram channel."""
+    """N consecutive failures -> loud log line. TODO(M8): email/Telegram channel."""
     recent = list(
         db.scalars(
             select(JobRun.status)
@@ -88,8 +88,8 @@ def forecast_batch() -> None:
 
 
 def price_alert_scan() -> None:
-    """Evaluate user alert rules against fresh prices & forecasts."""
-    from app.routers.alerts import run_alert_scan
+    """Evaluate user rules + system risk detectors against fresh data (M6)."""
+    from app.services.alerts import run_alert_scan
 
     with record_job_run("price_alert_scan") as run:
         db = SessionLocal()

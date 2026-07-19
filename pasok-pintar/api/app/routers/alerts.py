@@ -1,18 +1,23 @@
-"""Price alert rules + in-app alert feed (docs/plan/03 task 9)."""
+"""Alert rules + supply-risk alert feed (docs/plan/08-FEATURE_PASOKSIAGA.md).
+
+HTTP layer only — scan logic and the alert taxonomy live in
+app/services/alerts.py so the daily job and tests share one engine.
+"""
 
 import uuid
-from datetime import UTC, datetime
 
 from fastapi import APIRouter, HTTPException, status
 from pydantic import BaseModel, Field
-from sqlalchemy import select
+from sqlalchemy import select, update
 
 from app.core.deps import CurrentUser, DbSession
-from app.models import Alert, AlertRule, Commodity, Region
+from app.models import Alert, AlertRule, Commodity, Region, utcnow
+from app.services.alerts import action_for, category_of, source_of, types_for_category
 
 router = APIRouter(prefix="/alerts", tags=["alerts"])
 
-CONDITIONS = ("above", "below", "forecast_spike")
+SEVERITIES = ("high", "medium", "low")
+CATEGORIES = ("harga", "prediksi", "cuaca", "kalender")
 
 
 class AlertRuleIn(BaseModel):
@@ -78,120 +83,78 @@ def delete_rule(rule_id: uuid.UUID, user: CurrentUser, db: DbSession) -> None:
 
 
 @router.get("")
-def list_alerts(user: CurrentUser, db: DbSession, limit: int = 50) -> list[dict]:
-    alerts = db.scalars(
-        select(Alert)
+def list_alerts(
+    user: CurrentUser,
+    db: DbSession,
+    severity: str | None = None,
+    category: str | None = None,
+    limit: int = 50,
+) -> list[dict]:
+    stmt = (
+        select(Alert, Commodity.pihps_slug)
+        .join(Commodity, Alert.commodity_id == Commodity.id, isouter=True)
         .where(Alert.user_id == user.id)
-        .order_by(Alert.created_at.desc())
-        .limit(min(limit, 100))
     )
+    if severity is not None:
+        if severity not in SEVERITIES:
+            raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, "Severity tidak dikenal")
+        stmt = stmt.where(Alert.severity == severity)
+    if category is not None:
+        if category not in CATEGORIES:
+            raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, "Kategori tidak dikenal")
+        stmt = stmt.where(Alert.type.in_(types_for_category(category)))
+
+    rows = db.execute(stmt.order_by(Alert.created_at.desc()).limit(min(limit, 100))).all()
     return [
         {
-            "id": str(a.id),
-            "type": a.type,
-            "severity": a.severity,
-            "title": a.title,
-            "body": a.body,
-            "created_at": a.created_at.isoformat(),
-            "read": a.read_at is not None,
+            "id": str(alert.id),
+            "type": alert.type,
+            "category": category_of(alert.type),
+            "severity": alert.severity,
+            "title": alert.title,
+            "body": alert.body,
+            "source": source_of(alert.type),
+            "action": action_for(alert.type, alert.severity, slug),
+            "commodity_slug": slug,
+            "created_at": alert.created_at.isoformat(),
+            "read": alert.read_at is not None,
         }
-        for a in alerts
+        for alert, slug in rows
     ]
 
 
-def _already_alerted_today(db, user_id: uuid.UUID, title: str) -> bool:
-    # created_at is stored as UTC — compare against the UTC date, not the local
-    # one, or dedupe silently breaks for the first 7 hours of every WIB day.
-    today_utc = datetime.now(UTC).date()
-    existing = db.scalars(
-        select(Alert).where(Alert.user_id == user_id, Alert.title == title)
+@router.get("/summary")
+def alert_summary(user: CurrentUser, db: DbSession) -> dict:
+    """Unread counts by severity + read total — summary cards and sidebar badge."""
+    rows = db.execute(select(Alert.severity, Alert.read_at).where(Alert.user_id == user.id)).all()
+    summary = {"critical": 0, "warning": 0, "info": 0, "read": 0}
+    by_severity = {"high": "critical", "medium": "warning", "low": "info"}
+    for severity, read_at in rows:
+        if read_at is not None:
+            summary["read"] += 1
+        else:
+            summary[by_severity.get(severity, "info")] += 1
+    summary["unread"] = summary["critical"] + summary["warning"] + summary["info"]
+    return summary
+
+
+@router.post("/read-all")
+def mark_all_read(user: CurrentUser, db: DbSession) -> dict:
+    result = db.execute(
+        update(Alert)
+        .where(Alert.user_id == user.id, Alert.read_at.is_(None))
+        .values(read_at=utcnow())
     )
-    return any(a.created_at.date() == today_utc for a in existing)
-
-
-def _evaluate_rule(db, rule, commodity, region) -> tuple[str, str, str] | None:
-    """(title, body, severity) if the rule fires against latest data, else None."""
-    from app.models import PriceDaily, PriceForecast
-
-    latest = db.execute(
-        select(PriceDaily.date, PriceDaily.price)
-        .where(
-            PriceDaily.commodity_id == rule.commodity_id,
-            PriceDaily.region_id == rule.region_id,
-        )
-        .order_by(PriceDaily.date.desc())
-        .limit(1)
-    ).first()
-    if latest is None:
-        return None
-    latest_date, latest_price = latest[0], float(latest[1])
-
-    if rule.condition == "above" and latest_price >= float(rule.threshold):
-        return (
-            f"Harga {commodity.name} di {region.city} menembus ambang atas",
-            f"Harga {latest_date:%d/%m/%Y}: Rp {latest_price:,.0f}/kg "
-            f"(ambang Rp {float(rule.threshold):,.0f}).",
-            "high",
-        )
-    if rule.condition == "below" and latest_price <= float(rule.threshold):
-        return (
-            f"Harga {commodity.name} di {region.city} turun di bawah ambang",
-            f"Harga {latest_date:%d/%m/%Y}: Rp {latest_price:,.0f}/kg "
-            f"(ambang Rp {float(rule.threshold):,.0f}). Waktu beli potensial.",
-            "medium",
-        )
-    if rule.condition == "forecast_spike" and latest_price > 0:
-        yhats = db.scalars(
-            select(PriceForecast.yhat)
-            .where(
-                PriceForecast.commodity_id == rule.commodity_id,
-                PriceForecast.region_id == rule.region_id,
-                PriceForecast.target_date > latest_date,
-            )
-            .order_by(PriceForecast.target_date)
-            .limit(14)
-        ).all()
-        if yhats:
-            max_change = (max(float(y) for y in yhats) - latest_price) / latest_price
-            if max_change >= 0.10:
-                return (
-                    f"Prediksi lonjakan harga {commodity.name} di {region.city}",
-                    f"Model memprediksi kenaikan hingga {max_change * 100:.0f}% "
-                    f"dalam 14 hari. Pertimbangkan beli lebih awal.",
-                    "high",
-                )
-    return None
-
-
-def run_alert_scan(db) -> int:
-    """Job body (07:45 WIB): evaluate active rules against latest data & forecasts.
-
-    Deduped per (user, title, day) so users get at most one alert per rule per day.
-    """
-    created = 0
-    rules = db.execute(
-        select(AlertRule, Commodity, Region)
-        .join(Commodity, AlertRule.commodity_id == Commodity.id)
-        .join(Region, AlertRule.region_id == Region.id)
-        .where(AlertRule.active.is_(True))
-    ).all()
-
-    for rule, commodity, region in rules:
-        fired = _evaluate_rule(db, rule, commodity, region)
-        if fired is None:
-            continue
-        title, body, severity = fired
-        if not _already_alerted_today(db, rule.user_id, title):
-            db.add(
-                Alert(
-                    user_id=rule.user_id,
-                    type=rule.condition,
-                    severity=severity,
-                    title=title,
-                    body=body,
-                    commodity_id=rule.commodity_id,
-                )
-            )
-            created += 1
     db.commit()
-    return created
+    return {"updated": result.rowcount}
+
+
+@router.post("/{alert_id}/read")
+def mark_read(alert_id: uuid.UUID, user: CurrentUser, db: DbSession) -> dict:
+    alert = db.get(Alert, alert_id)
+    if alert is None or alert.user_id != user.id:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Notifikasi tidak ditemukan")
+    if alert.read_at is None:
+        alert.read_at = utcnow()
+        db.commit()
+    return {"status": "ok"}
