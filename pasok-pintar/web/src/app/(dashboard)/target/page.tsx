@@ -8,6 +8,7 @@ import {
   Minus,
   Package,
   Search,
+  TrendingUp,
   Upload,
 } from "lucide-react";
 import Link from "next/link";
@@ -16,14 +17,16 @@ import {
   Area,
   ComposedChart,
   Line,
+  ReferenceArea,
+  ReferenceLine,
   ResponsiveContainer,
   Tooltip,
   XAxis,
   YAxis,
 } from "recharts";
 
-import { Alert, Button, Card, cn } from "@/components/ui/primitives";
-import { formatRupiah } from "@/lib/queries/radar";
+import { Alert, Button, Card, cn, Skeleton } from "@/components/ui/primitives";
+import { formatRupiah } from "@/lib/format";
 import {
   CSV_TEMPLATE,
   type DemandResponse,
@@ -33,6 +36,8 @@ import {
   useSalesSummary,
   useUploadSales,
 } from "@/lib/queries/target";
+
+const nf = new Intl.NumberFormat("id-ID");
 
 function downloadTemplate() {
   const blob = new Blob([CSV_TEMPLATE], { type: "text/csv" });
@@ -152,9 +157,35 @@ function DemandChart({ data }: { data: DemandResponse }) {
             }}
             labelFormatter={(w) => `Minggu mulai ${w}`}
           />
-          <Area dataKey="band" stroke="none" fill="#ccfbf1" fillOpacity={0.8} connectNulls isAnimationActive={false} />
-          <Line dataKey="actual" stroke="#0f766e" strokeWidth={2} dot={false} isAnimationActive={false} />
-          <Line dataKey="yhat" stroke="#0d9488" strokeWidth={2} strokeDasharray="6 4" dot={false} connectNulls isAnimationActive={false} />
+          {/* PREDIKSI zone background */}
+          {forecast.length > 0 && (
+            <ReferenceArea
+              x1={forecast[0].week}
+              x2={forecast[forecast.length - 1].week}
+              fill="#F0FDFA"
+              fillOpacity={1}
+            />
+          )}
+          {/* History/forecast boundary */}
+          {history.length > 0 && (
+            <ReferenceLine
+              x={history[history.length - 1].week}
+              stroke="#cbd5e1"
+              strokeDasharray="3 3"
+              strokeWidth={1.5}
+            />
+          )}
+          {/* History area fill */}
+          <Area
+            dataKey="actual"
+            stroke="none"
+            fill="#0d9488"
+            fillOpacity={0.08}
+            isAnimationActive={false}
+          />
+          <Area dataKey="band" stroke="none" fill="#0d9488" fillOpacity={0.2} connectNulls isAnimationActive={false} />
+          <Line dataKey="actual" stroke="#0f766e" strokeWidth={2.5} dot={false} isAnimationActive={false} />
+          <Line dataKey="yhat" stroke="#0d9488" strokeWidth={2.5} strokeDasharray="6 4" dot={false} connectNulls isAnimationActive={false} />
         </ComposedChart>
       </ResponsiveContainer>
     </div>
@@ -210,6 +241,11 @@ export default function TargetPage() {
       </header>
 
       {summary.isLoading && <Card className="h-48 animate-pulse bg-slate-100" />}
+      {summary.isError && (
+        <Card className="border-red-200 bg-red-50 text-sm text-red-700">
+          Gagal memuat data penjualan. Coba muat ulang halaman.
+        </Card>
+      )}
 
       {summary.data && !hasData && (
         <Card className="space-y-4 py-10 text-center">
@@ -255,28 +291,64 @@ export default function TargetPage() {
             ))}
           </div>
 
+          {demand.isError && (
+            <Card className="border-red-200 bg-red-50 text-sm text-red-700">
+              Gagal memuat data prediksi. Coba muat ulang halaman.
+            </Card>
+          )}
+
+          {hasData && demand.isLoading && !data && (
+            <>
+              <div className="flex gap-2">
+                {[1, 2, 3].map((i) => (
+                  <Skeleton key={i} className="h-9 w-28 rounded-full" />
+                ))}
+              </div>
+              <div className="grid gap-4 sm:grid-cols-3">
+                {[1, 2, 3].map((i) => (
+                  <Skeleton key={i} className="h-24" />
+                ))}
+              </div>
+            </>
+          )}
+
           {data.recommendation && (
             <section className="grid gap-4 sm:grid-cols-3">
-              <Card>
-                <p className="text-xs text-slate-500">Rekomendasi produksi</p>
-                <p className="mt-1 font-mono text-2xl font-bold text-slate-900">
-                  ±{data.recommendation.avg_weekly}
-                  <span className="text-sm font-normal text-slate-400"> unit/minggu</span>
+              <Card className="p-5">
+                <div className="mb-3 flex items-center gap-3">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-emerald-50">
+                    <TrendingUp className="h-5 w-5 text-emerald-600" aria-hidden />
+                  </span>
+                  <p className="text-xs text-slate-500">Rekomendasi produksi</p>
+                </div>
+                <p className="font-mono text-2xl font-extrabold text-slate-900">
+                  ±{nf.format(data.recommendation.avg_weekly)}
                 </p>
+                <p className="mt-1 text-xs text-slate-500">unit/minggu</p>
               </Card>
-              <Card>
-                <p className="text-xs text-slate-500">Total 4 minggu ke depan</p>
-                <p className="mt-1 font-mono text-2xl font-bold text-slate-900">
-                  {data.recommendation.next_4_weeks_total}
-                  <span className="text-sm font-normal text-slate-400"> unit</span>
+              <Card className="p-5">
+                <div className="mb-3 flex items-center gap-3">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-pasok-50">
+                    <Package className="h-5 w-5 text-pasok-600" aria-hidden />
+                  </span>
+                  <p className="text-xs text-slate-500">Total 4 minggu</p>
+                </div>
+                <p className="font-mono text-2xl font-extrabold text-slate-900">
+                  {nf.format(data.recommendation.next_4_weeks_total)}
                 </p>
+                <p className="mt-1 text-xs text-slate-500">unit</p>
               </Card>
-              <Card>
-                <p className="text-xs text-slate-500">Puncak permintaan</p>
-                <p className="mt-1 font-mono text-lg font-bold text-slate-900">
-                  {data.recommendation.peak_qty} unit
+              <Card className="p-5">
+                <div className="mb-3 flex items-center gap-3">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-amber-50">
+                    <ArrowUpRight className="h-5 w-5 text-amber-600" aria-hidden />
+                  </span>
+                  <p className="text-xs text-slate-500">Puncak permintaan</p>
+                </div>
+                <p className="font-mono text-2xl font-extrabold text-slate-900">
+                  {nf.format(data.recommendation.peak_qty)}
                 </p>
-                <p className="text-xs text-slate-400">minggu {data.recommendation.peak_week}</p>
+                <p className="mt-1 text-xs text-slate-500">minggu {data.recommendation.peak_week}</p>
               </Card>
             </section>
           )}
@@ -332,55 +404,70 @@ export default function TargetPage() {
               </p>
             )}
             {materials.data && materials.data.needs.length > 0 && (
-              <div className="overflow-x-auto">
-                <table className="w-full min-w-[560px] text-sm">
-                  <thead>
-                    <tr className="border-b border-slate-200 text-left text-xs text-slate-500">
-                      <th className="py-2 pr-3">Bahan baku</th>
-                      <th className="py-2 pr-3">Kebutuhan</th>
-                      <th className="py-2 pr-3">Harga pasar</th>
-                      <th className="py-2 pr-3">Estimasi biaya</th>
-                      <th className="py-2 pr-3">Tren harga</th>
-                      <th className="py-2"></th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {materials.data.needs.map((n) => (
-                      <tr key={n.commodity_slug} className="border-b border-slate-100">
-                        <td className="py-2.5 pr-3 font-medium text-slate-800">
-                          {n.commodity}
-                        </td>
-                        <td className="py-2.5 pr-3 font-mono">
-                          {n.qty} {n.unit}
-                        </td>
-                        <td className="py-2.5 pr-3 font-mono text-slate-600">
-                          {n.market_price ? `${formatRupiah(n.market_price)}/${n.unit}` : "—"}
-                        </td>
-                        <td className="py-2.5 pr-3 font-mono font-semibold">
-                          {n.est_cost ? formatRupiah(n.est_cost) : "—"}
-                        </td>
-                        <td className="py-2.5 pr-3">
-                          <TrendChip trend={n.price_trend} />
-                        </td>
-                        <td className="py-2.5 text-right">
-                          <Link
-                            href={`/mitra?commodity=${n.commodity_slug}&qty=${Math.ceil(n.qty)}`}
-                            className="inline-flex items-center gap-1 text-xs font-semibold text-pasok-700 hover:underline"
-                          >
-                            <Search className="h-3.5 w-3.5" aria-hidden /> Cari supplier
-                          </Link>
-                        </td>
+              <>
+                <div className="overflow-x-auto">
+                  <table className="w-full min-w-[560px] text-sm">
+                    <thead>
+                      <tr className="border-b border-slate-200 text-left text-xs text-slate-500">
+                        <th className="py-2 pr-3">Bahan baku</th>
+                        <th className="py-2 pr-3">Kebutuhan</th>
+                        <th className="py-2 pr-3">Harga pasar</th>
+                        <th className="py-2 pr-3">Estimasi biaya</th>
+                        <th className="py-2 pr-3">Tren harga</th>
+                        <th className="py-2"></th>
                       </tr>
-                    ))}
-                  </tbody>
-                </table>
-                {materials.data.price_source && (
-                  <p className="mt-2 text-xs text-slate-400">
-                    Harga pasar: {materials.data.price_source} ({materials.data.region}) ·
-                    biaya = kebutuhan × harga pasar terkini
-                  </p>
-                )}
-              </div>
+                    </thead>
+                    <tbody>
+                      {materials.data.needs.map((n) => (
+                        <tr key={n.commodity_slug} className="border-b border-slate-100">
+                          <td className="py-2.5 pr-3 font-medium text-slate-800">
+                            {n.commodity}
+                          </td>
+                          <td className="py-2.5 pr-3 font-mono">
+                            {nf.format(n.qty)} {n.unit}
+                          </td>
+                          <td className="py-2.5 pr-3 font-mono text-slate-600">
+                            {n.market_price ? `${formatRupiah(n.market_price)}/${n.unit}` : "—"}
+                          </td>
+                          <td className="py-2.5 pr-3 font-mono font-semibold">
+                            {n.est_cost ? formatRupiah(n.est_cost) : "—"}
+                          </td>
+                          <td className="py-2.5 pr-3">
+                            <TrendChip trend={n.price_trend} />
+                          </td>
+                          <td className="py-2.5 text-right">
+                            <Link
+                              href={`/mitra?commodity=${n.commodity_slug}&qty=${Math.ceil(n.qty)}`}
+                              className="inline-flex items-center gap-1 text-xs font-semibold text-pasok-700 hover:underline"
+                            >
+                              <Search className="h-3.5 w-3.5" aria-hidden /> Cari supplier
+                            </Link>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                  {materials.data.price_source && (
+                    <p className="mt-2 text-xs text-slate-400">
+                      Harga pasar: {materials.data.price_source} ({materials.data.region}) ·
+                      biaya = kebutuhan × harga pasar terkini
+                    </p>
+                  )}
+                </div>
+                {(() => {
+                  const total = materials.data.needs.reduce((s, n) => s + (n.est_cost ?? 0), 0);
+                  return total > 0 ? (
+                    <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-4">
+                      <span className="text-sm font-semibold text-slate-700">
+                        Total Estimasi ({weeks} minggu)
+                      </span>
+                      <span className="font-mono text-lg font-bold text-slate-900">
+                        {formatRupiah(total)}
+                      </span>
+                    </div>
+                  ) : null;
+                })()}
+              </>
             )}
           </Card>
 
