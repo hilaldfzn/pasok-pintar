@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PasokPintar — Tim Kami</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Plus Jakarta Sans','system-ui','sans-serif'], mono: ['JetBrains Mono','monospace'] },
+          colors: {
+            pasok: { 50:'#F0FDFA',100:'#CCFBF1',200:'#99F6E4',300:'#5EEAD4',400:'#2DD4BF',500:'#14B8A6',600:'#0D9488',700:'#0F766E',800:'#115E59',900:'#134E4A' },
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    @keyframes fadeUp { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:translateY(0); } }
+    .fade-up { animation: fadeUp .6s ease-out both; }
+    .fade-up-1 { animation-delay:.1s } .fade-up-2 { animation-delay:.2s } .fade-up-3 { animation-delay:.3s }
+    .fade-up-4 { animation-delay:.4s } .fade-up-5 { animation-delay:.5s } .fade-up-6 { animation-delay:.6s }
+  </style>
+</head>
+<body class="bg-white text-slate-900 antialiased">
+
+  <!-- Navbar -->
+  <nav class="sticky top-0 z-50 bg-white/90 backdrop-blur border-b border-slate-100">
+    <div class="max-w-7xl mx-auto flex items-center justify-between px-6 h-16">
+      <div class="flex items-center gap-2">
+        <div class="w-8 h-8 rounded-lg bg-pasok-800 flex items-center justify-center">
+          <i data-lucide="package" class="w-4 h-4 text-white"></i>
+        </div>
+        <a href="01-landing.html" class="text-lg font-bold tracking-tight">Pasok<span class="text-pasok-600">Pintar</span></a>
+      </div>
+      <div class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600">
+        <a href="01-landing.html#fitur" class="hover:text-slate-900 transition-colors">Fitur</a>
+        <a href="01-landing.html#cara-kerja" class="hover:text-slate-900 transition-colors">Cara Kerja</a>
+        <a href="14-team.html" class="text-pasok-600 font-semibold">Tim Kami</a>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="08-auth.html" class="text-sm font-semibold text-slate-700 hover:text-slate-900 px-3 py-2">Masuk</a>
+        <a href="08-auth.html" class="text-sm font-semibold text-white bg-pasok-600 hover:bg-pasok-700 px-4 py-2 rounded-lg transition-colors">Mulai Gratis</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="relative overflow-hidden" style="background: linear-gradient(180deg, #F8FAFC 0%, #F0FDFA 100%);">
+    <div class="max-w-7xl mx-auto px-6 py-20 lg:py-28">
+      <div class="text-center max-w-3xl mx-auto fade-up">
+        <div class="inline-flex items-center gap-2 bg-pasok-100 text-pasok-700 text-xs font-semibold px-3 py-1.5 rounded-full mb-6">
+          <i data-lucide="users" class="w-3.5 h-3.5"></i>
+          Tim PasokPintar
+        </div>
+        <h1 class="text-4xl lg:text-5xl font-extrabold leading-tight tracking-tight text-slate-900 mb-5">
+          Mengapa Tim Kami <span class="text-pasok-600">Relevan</span> dengan Solusi Ini?
+        </h1>
+        <p class="text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto">
+          Kombinasi pengalaman di sektor perbankan dan penguasaan teknologi termutakhir menjadikan tim kami mampu membangun solusi supply chain intelligence yang berdampak nyata bagi UMKM Indonesia.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ringkasan Tim -->
+  <section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid lg:grid-cols-2 gap-12 items-start">
+        <!-- Left: Ringkasan -->
+        <div class="fade-up">
+          <h2 class="text-2xl lg:text-3xl font-bold tracking-tight mb-6">Ringkasan Tim</h2>
+          <div class="bg-pasok-50 border border-pasok-200 rounded-xl p-6 mb-6">
+            <p class="text-sm text-slate-700 leading-relaxed">
+              Tim PasokPintar menggabungkan keahlian perbankan dan teknologi termutakhir. <strong>Ghaisan</strong>, ex-intern System Analyst di <strong>Bank Indonesia</strong>, membawa pengalaman analisis sistem keuangan dan pemahaman mendalam tentang data alternatif serta inklusi finansial UMKM. Didukung penguasaan AI/ML (Prophet, XGBoost), arsitektur modern (Next.js, FastAPI), dan predictive analytics, tim kami mampu membangun solusi supply chain intelligence yang bukan sekadar konsep, tetapi platform teknis siap implementasi. Kombinasi ini selaras dengan visi Digdaya untuk solusi IT inovatif berdampak nyata bagi ekonomi nasional.
+            </p>
+          </div>
+          <div class="space-y-4">
+            <div class="flex items-start gap-3">
+              <div class="w-8 h-8 bg-pasok-100 rounded-lg flex items-center justify-center shrink-0 mt-0.5">
+                <i data-lucide="landmark" class="w-4 h-4 text-pasok-600"></i>
+              </div>
+              <div>
+                <p class="text-sm font-semibold text-slate-900">Pengalaman Perbankan Sentral</p>
+                <p class="text-xs text-slate-500 leading-relaxed">Insight langsung dari Bank Indonesia tentang sistem keuangan, regulasi, dan data analytics skala nasional.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="w-8 h-8 bg-pasok-100 rounded-lg flex items-center justify-center shrink-0 mt-0.5">
+                <i data-lucide="cpu" class="w-4 h-4 text-pasok-600"></i>
+              </div>
+              <div>
+                <p class="text-sm font-semibold text-slate-900">Teknologi Termutakhir</p>
+                <p class="text-xs text-slate-500 leading-relaxed">Penguasaan AI/ML, predictive analytics, dan arsitektur modern yang sesuai dengan kebutuhan Digdaya.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="w-8 h-8 bg-emerald-100 rounded-lg flex items-center justify-center shrink-0 mt-0.5">
+                <i data-lucide="shield-check" class="w-4 h-4 text-emerald-600"></i>
+              </div>
+              <div>
+                <p class="text-sm font-semibold text-slate-900">Kredibilitas & Compliance</p>
+                <p class="text-xs text-slate-500 leading-relaxed">Pemahaman regulasi keuangan memastikan fitur credit scoring akurat dan sesuai standar industri.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Right: Team Member Card -->
+        <div class="fade-up fade-up-2">
+          <div class="bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden">
+            <!-- Card Header -->
+            <div class="bg-pasok-800 px-6 py-8 text-center">
+              <div class="w-20 h-20 rounded-full bg-white/20 border-2 border-white/40 flex items-center justify-center mx-auto mb-4">
+                <i data-lucide="user" class="w-10 h-10 text-white"></i>
+              </div>
+              <h3 class="text-lg font-bold text-white">Ghaisan</h3>
+              <p class="text-pasok-200 text-sm font-medium">System Analyst & Product Lead</p>
+            </div>
+            <!-- Card Body -->
+            <div class="p-6">
+              <div class="flex items-center gap-2 mb-4">
+                <div class="bg-pasok-100 text-pasok-700 text-xs font-bold px-3 py-1 rounded-full">Ex-Intern Bank Indonesia</div>
+                <div class="bg-amber-100 text-amber-700 text-xs font-bold px-3 py-1 rounded-full">System Analyst</div>
+              </div>
+              <div class="space-y-3 mb-5">
+                <div class="flex items-center gap-2.5">
+                  <i data-lucide="briefcase" class="w-4 h-4 text-slate-400"></i>
+                  <span class="text-sm text-slate-600">System Analyst @ Bank Indonesia</span>
+                </div>
+                <div class="flex items-center gap-2.5">
+                  <i data-lucide="bar-chart-2" class="w-4 h-4 text-slate-400"></i>
+                  <span class="text-sm text-slate-600">Data Analytics & Analisis Sistem</span>
+                </div>
+                <div class="flex items-center gap-2.5">
+                  <i data-lucide="database" class="w-4 h-4 text-slate-400"></i>
+                  <span class="text-sm text-slate-600">Credit Scoring & Data Alternatif</span>
+                </div>
+                <div class="flex items-center gap-2.5">
+                  <i data-lucide="file-check" class="w-4 h-4 text-slate-400"></i>
+                  <span class="text-sm text-slate-600">Regulasi Keuangan & Compliance</span>
+                </div>
+              </div>
+              <!-- Skill Bars -->
+              <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-3">Keahlian Relevan</p>
+              <div class="space-y-2.5">
+                <div>
+                  <div class="flex items-center justify-between mb-1">
+                    <span class="text-xs text-slate-600">Analisis Sistem Keuangan</span>
+                    <span class="text-xs font-mono font-semibold text-pasok-700">95%</span>
+                  </div>
+                  <div class="w-full h-1.5 bg-slate-100 rounded-full"><div class="h-1.5 bg-pasok-600 rounded-full" style="width:95%"></div></div>
+                </div>
+                <div>
+                  <div class="flex items-center justify-between mb-1">
+                    <span class="text-xs text-slate-600">Data Pipeline & Analytics</span>
+                    <span class="text-xs font-mono font-semibold text-pasok-700">90%</span>
+                  </div>
+                  <div class="w-full h-1.5 bg-slate-100 rounded-full"><div class="h-1.5 bg-pasok-600 rounded-full" style="width:90%"></div></div>
+                </div>
+                <div>
+                  <div class="flex items-center justify-between mb-1">
+                    <span class="text-xs text-slate-600">Credit Scoring Models</span>
+                    <span class="text-xs font-mono font-semibold text-pasok-700">88%</span>
+                  </div>
+                  <div class="w-full h-1.5 bg-slate-100 rounded-full"><div class="h-1.5 bg-pasok-600 rounded-full" style="width:88%"></div></div>
+                </div>
+                <div>
+                  <div class="flex items-center justify-between mb-1">
+                    <span class="text-xs text-slate-600">Regulasi & Compliance BI</span>
+                    <span class="text-xs font-mono font-semibold text-pasok-700">92%</span>
+                  </div>
+                  <div class="w-full h-1.5 bg-slate-100 rounded-full"><div class="h-1.5 bg-pasok-600 rounded-full" style="width:92%"></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Relevansi dengan Solusi -->
+  <section class="py-20" style="background: linear-gradient(180deg, #F8FAFC 0%, #F0FDFA 100%);">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="text-center mb-14 fade-up">
+        <h2 class="text-2xl lg:text-3xl font-bold tracking-tight mb-3">Bagaimana Keahlian Tim Mendukung PasokPintar</h2>
+        <p class="text-slate-500 max-w-xl mx-auto">Setiap fitur hero PasokPintar didukung oleh keahlian spesifik yang dimiliki tim kami.</p>
+      </div>
+      <div class="grid md:grid-cols-2 gap-6">
+        <!-- Feature-Team Connection 1 -->
+        <div class="bg-white rounded-xl border border-slate-200 p-6 hover:shadow-md hover:border-pasok-200 transition-all duration-200 fade-up fade-up-1">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 bg-pasok-50 rounded-lg flex items-center justify-center">
+              <i data-lucide="line-chart" class="w-5 h-5 text-pasok-600"></i>
+            </div>
+            <div>
+              <h3 class="text-base font-bold">Price Intelligence</h3>
+              <p class="text-xs text-pasok-600 font-medium">Didukung pengalaman BI</p>
+            </div>
+          </div>
+          <p class="text-sm text-slate-500 leading-relaxed">Pengalaman Ghaisan menganalisis data harga komoditas di Bank Indonesia menjadi fondasi fitur prediksi harga bahan baku. Pemahaman tentang faktor makroekonomi, inflasi, dan supply-demand dari perspektif bank sentral menghasilkan model forecasting yang lebih akurat.</p>
+        </div>
+        <!-- Feature-Team Connection 2 -->
+        <div class="bg-white rounded-xl border border-slate-200 p-6 hover:shadow-md hover:border-pasok-200 transition-all duration-200 fade-up fade-up-2">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 bg-emerald-50 rounded-lg flex items-center justify-center">
+              <i data-lucide="badge-check" class="w-5 h-5 text-emerald-600"></i>
+            </div>
+            <div>
+              <h3 class="text-base font-bold">Credit Score UMKM</h3>
+              <p class="text-xs text-emerald-600 font-medium">Keahlian inti tim</p>
+            </div>
+          </div>
+          <p class="text-sm text-slate-500 leading-relaxed">Fitur credit scoring berbasis data alternatif dibangun dari pemahaman langsung tentang sistem penilaian kredit di sektor perbankan. Pengalaman di BI memastikan model scoring yang dibangun sesuai standar industri dan dapat diterima oleh lembaga keuangan.</p>
+        </div>
+        <!-- Feature-Team Connection 3 -->
+        <div class="bg-white rounded-xl border border-slate-200 p-6 hover:shadow-md hover:border-pasok-200 transition-all duration-200 fade-up fade-up-3">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 bg-pasok-50 rounded-lg flex items-center justify-center">
+              <i data-lucide="package" class="w-5 h-5 text-pasok-600"></i>
+            </div>
+            <div>
+              <h3 class="text-base font-bold">Smart Bahan Baku Matching</h3>
+              <p class="text-xs text-pasok-600 font-medium">Data-driven approach</p>
+            </div>
+          </div>
+          <p class="text-sm text-slate-500 leading-relaxed">Kemampuan analisis data dan system design dari pengalaman di bank sentral diterapkan untuk membangun algoritma matching supplier yang mempertimbangkan 30+ kriteria — termasuk reliabilitas pembayaran dan riwayat transaksi yang merupakan domain keahlian tim.</p>
+        </div>
+        <!-- Feature-Team Connection 4 -->
+        <div class="bg-white rounded-xl border border-slate-200 p-6 hover:shadow-md hover:border-pasok-200 transition-all duration-200 fade-up fade-up-4">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 bg-amber-50 rounded-lg flex items-center justify-center">
+              <i data-lucide="bar-chart-3" class="w-5 h-5 text-amber-600"></i>
+            </div>
+            <div>
+              <h3 class="text-base font-bold">Demand Forecasting</h3>
+              <p class="text-xs text-amber-600 font-medium">Predictive analytics</p>
+            </div>
+          </div>
+          <p class="text-sm text-slate-500 leading-relaxed">Penguasaan teknologi AI/ML termutakhir — Prophet, XGBoost, dan statistical modeling — yang dikombinasikan dengan pemahaman pola ekonomi makro dari Bank Indonesia, menghasilkan model prediksi permintaan yang mempertimbangkan faktor-faktor yang sering diabaikan solusi kompetitor.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Teknologi Termutakhir -->
+  <section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="text-center mb-14 fade-up">
+        <h2 class="text-2xl lg:text-3xl font-bold tracking-tight mb-3">Solusi IT Berbasis Teknologi Termutakhir</h2>
+        <p class="text-slate-500 max-w-xl mx-auto">Sesuai dengan kebutuhan Digdaya, kami menghadirkan stack teknologi terkini untuk memastikan solusi yang scalable dan production-ready.</p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-6 fade-up fade-up-1">
+        <div class="bg-white rounded-xl border border-slate-200 p-6 border-l-4 border-l-pasok-600">
+          <div class="w-10 h-10 bg-pasok-50 rounded-lg flex items-center justify-center mb-4">
+            <i data-lucide="brain" class="w-5 h-5 text-pasok-600"></i>
+          </div>
+          <h3 class="text-base font-bold mb-2">AI & Machine Learning</h3>
+          <div class="space-y-1.5">
+            <div class="flex items-center gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-pasok-400"></span>
+              <span class="text-xs text-slate-600">Prophet — Time Series Forecasting</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-pasok-400"></span>
+              <span class="text-xs text-slate-600">XGBoost/LightGBM — Credit Scoring</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-pasok-400"></span>
+              <span class="text-xs text-slate-600">LangChain — AI Supply Advisor</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-pasok-400"></span>
+              <span class="text-xs text-slate-600">HuggingFace Transformers — NLP</span>
+            </div>
+          </div>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 p-6 border-l-4 border-l-amber-500">
+          <div class="w-10 h-10 bg-amber-50 rounded-lg flex items-center justify-center mb-4">
+            <i data-lucide="code-2" class="w-5 h-5 text-amber-600"></i>
+          </div>
+          <h3 class="text-base font-bold mb-2">Modern Web Stack</h3>
+          <div class="space-y-1.5">
+            <div class="flex items-center gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+              <span class="text-xs text-slate-600">Next.js 14 — App Router & SSR</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+              <span class="text-xs text-slate-600">FastAPI — High-performance ML API</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+              <span class="text-xs text-slate-600">TypeScript — Type-safe Frontend</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+              <span class="text-xs text-slate-600">Tailwind CSS + shadcn/ui</span>
+            </div>
+          </div>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 p-6 border-l-4 border-l-emerald-500">
+          <div class="w-10 h-10 bg-emerald-50 rounded-lg flex items-center justify-center mb-4">
+            <i data-lucide="server" class="w-5 h-5 text-emerald-600"></i>
+          </div>
+          <h3 class="text-base font-bold mb-2">Data & Infrastructure</h3>
+          <div class="space-y-1.5">
+            <div class="flex items-center gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+              <span class="text-xs text-slate-600">PostgreSQL + Prisma ORM</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+              <span class="text-xs text-slate-600">Redis — Cache & Queue</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+              <span class="text-xs text-slate-600">Pinecone — Vector Database</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+              <span class="text-xs text-slate-600">Vercel + Railway — Deployment</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Kesesuaian Digdaya -->
+  <section class="py-20 bg-pasok-800">
+    <div class="max-w-7xl mx-auto px-6 fade-up">
+      <div class="text-center mb-12">
+        <h2 class="text-2xl lg:text-3xl font-bold tracking-tight text-white mb-3">Selaras dengan Visi Digdaya</h2>
+        <p class="text-pasok-200 max-w-xl mx-auto">Tim kami menghadirkan solusi yang tepat sasaran untuk setiap kriteria yang dicari.</p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="text-center">
+          <div class="w-14 h-14 rounded-xl bg-white/10 flex items-center justify-center mx-auto mb-4">
+            <i data-lucide="rocket" class="w-7 h-7 text-pasok-200"></i>
+          </div>
+          <h3 class="text-base font-bold text-white mb-2">Inovasi Teknologi</h3>
+          <p class="text-sm text-pasok-200 leading-relaxed">AI/ML, predictive analytics, dan data alternatif — bukan sekadar dashboard, tapi decision intelligence platform.</p>
+        </div>
+        <div class="text-center">
+          <div class="w-14 h-14 rounded-xl bg-white/10 flex items-center justify-center mx-auto mb-4">
+            <i data-lucide="target" class="w-7 h-7 text-pasok-200"></i>
+          </div>
+          <h3 class="text-base font-bold text-white mb-2">Dampak Ekonomi Nyata</h3>
+          <p class="text-sm text-pasok-200 leading-relaxed">Mengatasi 4 masalah utama UMKM Indonesia yang berdampak pada 65.5 juta pelaku usaha.</p>
+        </div>
+        <div class="text-center">
+          <div class="w-14 h-14 rounded-xl bg-white/10 flex items-center justify-center mx-auto mb-4">
+            <i data-lucide="check-circle" class="w-7 h-7 text-pasok-200"></i>
+          </div>
+          <h3 class="text-base font-bold text-white mb-2">Siap Implementasi</h3>
+          <p class="text-sm text-pasok-200 leading-relaxed">Tim dengan pengalaman perbankan dan teknologi memastikan solusi bukan sekadar konsep — tetapi platform yang production-ready.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section class="py-24 bg-white">
+    <div class="max-w-2xl mx-auto px-6 text-center fade-up">
+      <h2 class="text-2xl lg:text-3xl font-bold tracking-tight mb-4">Bersama Kami, Wujudkan Supply Chain Cerdas</h2>
+      <p class="text-slate-500 mb-8">Tim kami siap menghadirkan solusi AI supply chain intelligence yang berdampak nyata untuk UMKM Indonesia.</p>
+      <a href="01-landing.html" class="inline-flex items-center gap-2 text-base font-semibold text-white bg-pasok-600 hover:bg-pasok-700 px-8 py-3.5 rounded-lg transition-colors shadow-sm">
+        Lihat Solusi PasokPintar
+        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+      </a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-slate-900 text-slate-400 py-12">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid md:grid-cols-4 gap-8 mb-8">
+        <div>
+          <div class="flex items-center gap-2 mb-4">
+            <div class="w-7 h-7 rounded-lg bg-pasok-600 flex items-center justify-center"><i data-lucide="package" class="w-3.5 h-3.5 text-white"></i></div>
+            <span class="text-base font-bold text-white">Pasok<span class="text-pasok-400">Pintar</span></span>
+          </div>
+          <p class="text-xs leading-relaxed">AI-Powered Supply Chain Intelligence untuk UMKM Indonesia.</p>
+        </div>
+        <div>
+          <p class="text-xs font-semibold text-slate-200 uppercase tracking-wider mb-3">Produk</p>
+          <ul class="space-y-2 text-xs"><li><a href="#" class="hover:text-white transition-colors">Bahan Baku Matching</a></li><li><a href="#" class="hover:text-white transition-colors">Price Intelligence</a></li><li><a href="#" class="hover:text-white transition-colors">Demand Forecasting</a></li><li><a href="#" class="hover:text-white transition-colors">Credit Score</a></li></ul>
+        </div>
+        <div>
+          <p class="text-xs font-semibold text-slate-200 uppercase tracking-wider mb-3">Perusahaan</p>
+          <ul class="space-y-2 text-xs"><li><a href="14-team.html" class="hover:text-white transition-colors">Tim Kami</a></li><li><a href="#" class="hover:text-white transition-colors">Blog</a></li><li><a href="#" class="hover:text-white transition-colors">Karir</a></li><li><a href="#" class="hover:text-white transition-colors">Kontak</a></li></ul>
+        </div>
+        <div>
+          <p class="text-xs font-semibold text-slate-200 uppercase tracking-wider mb-3">Bantuan</p>
+          <ul class="space-y-2 text-xs"><li><a href="#" class="hover:text-white transition-colors">Pusat Bantuan</a></li><li><a href="#" class="hover:text-white transition-colors">Dokumentasi API</a></li><li><a href="#" class="hover:text-white transition-colors">Kebijakan Privasi</a></li><li><a href="#" class="hover:text-white transition-colors">Syarat & Ketentuan</a></li></ul>
+        </div>
+      </div>
+      <div class="border-t border-slate-800 pt-6 text-xs text-center">&copy; 2026 PasokPintar. Hak cipta dilindungi.</div>
+    </div>
+  </footer>
+
+  <script>lucide.createIcons();</script>
+</body>
+</html>
