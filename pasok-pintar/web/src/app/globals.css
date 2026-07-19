@@ -45,3 +45,22 @@ body {
 .fade-up-3 {
   animation-delay: 0.3s;
 }
+.fade-up-4 {
+  animation-delay: 0.4s;
+}
+.fade-up-5 {
+  animation-delay: 0.5s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-up,
+  .fade-up-1,
+  .fade-up-2,
+  .fade-up-3,
+  .fade-up-4,
+  .fade-up-5 {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
