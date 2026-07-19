@@ -1,6 +1,14 @@
 "use client";
 
-import { ArrowLeft, BellPlus, Info, ShieldCheck } from "lucide-react";
+import {
+  AlertTriangle,
+  ArrowLeft,
+  BellPlus,
+  Clock,
+  Info,
+  ShieldCheck,
+  TrendingUp,
+} from "lucide-react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Suspense, use, useMemo, useState } from "react";
@@ -8,6 +16,8 @@ import {
   Area,
   ComposedChart,
   Line,
+  ReferenceArea,
+  ReferenceLine,
   ResponsiveContainer,
   Tooltip,
   XAxis,
@@ -25,6 +35,16 @@ import { useCreateAlertRule } from "@/lib/queries/siaga";
 const HORIZONS = [7, 14, 30] as const;
 const RANGES = [30, 90] as const;
 
+const formatDateID = new Intl.DateTimeFormat("id-ID", {
+  day: "numeric",
+  month: "short",
+  year: "numeric",
+});
+const formatDateShortID = new Intl.DateTimeFormat("id-ID", {
+  day: "numeric",
+  month: "short",
+});
+
 function RecommendationBanner({ data }: { data: ForecastResponse }) {
   const reco = data.recommendation;
   if (!reco) {
@@ -34,24 +54,49 @@ function RecommendationBanner({ data }: { data: ForecastResponse }) {
       </Alert>
     ) : null;
   }
-  const styles = {
-    BELI_SEKARANG: "border-amber-300 bg-amber-50 text-amber-900",
-    TUNDA: "border-blue-200 bg-blue-50 text-blue-900",
-    STABIL: "border-emerald-200 bg-emerald-50 text-emerald-900",
+
+  const config = {
+    BELI_SEKARANG: {
+      border: "border-l-amber-500",
+      icon: AlertTriangle,
+      iconBg: "bg-amber-50",
+      iconColor: "text-amber-600",
+      label: "Beli Sekarang",
+    },
+    TUNDA: {
+      border: "border-l-pasok-500",
+      icon: Clock,
+      iconBg: "bg-pasok-50",
+      iconColor: "text-pasok-600",
+      label: "Tunda Pembelian",
+    },
+    STABIL: {
+      border: "border-l-emerald-500",
+      icon: TrendingUp,
+      iconBg: "bg-emerald-50",
+      iconColor: "text-emerald-600",
+      label: "Harga Stabil",
+    },
   } as const;
-  const labels = {
-    BELI_SEKARANG: "BELI SEKARANG",
-    TUNDA: "TUNDA PEMBELIAN",
-    STABIL: "HARGA STABIL",
-  } as const;
+
+  const { border, icon: Icon, iconBg, iconColor, label } = config[reco.action];
+
   return (
-    <div
-      role="status"
-      className={cn("rounded-xl border px-5 py-4", styles[reco.action])}
-    >
-      <p className="text-sm font-bold">{labels[reco.action]}</p>
-      <p className="mt-0.5 text-sm">{reco.reason}</p>
-    </div>
+    <Card className={cn("flex items-start gap-4 border-l-4", border)}>
+      <div
+        className={cn(
+          "flex h-10 w-10 shrink-0 items-center justify-center rounded-lg",
+          iconBg,
+        )}
+      >
+        <Icon className={cn("h-5 w-5", iconColor)} aria-hidden />
+      </div>
+      <div className="min-w-0 flex-1">
+        <p className="text-xs font-semibold text-slate-600">Rekomendasi AI</p>
+        <p className="mt-1 font-semibold text-slate-900">{label}</p>
+        <p className="mt-1 text-sm text-slate-700">{reco.reason}</p>
+      </div>
+    </Card>
   );
 }
 
@@ -86,6 +131,13 @@ function ForecastChart({
     return [...history, ...forecast];
   }, [data, horizon, range]);
 
+  const boundaryDate =
+    chartData.length > 0 && data.history_tail.length > 0
+      ? data.history_tail[data.history_tail.length - 1].date
+      : null;
+  const lastForecastDate =
+    data.forecast.length > 0 ? data.forecast[Math.min(horizon - 1, data.forecast.length - 1)].date : null;
+
   return (
     <div className="h-80">
       <ResponsiveContainer width="100%" height="100%">
@@ -93,7 +145,10 @@ function ForecastChart({
           <XAxis
             dataKey="date"
             tick={{ fontSize: 11, fill: "#94a3b8" }}
-            tickFormatter={(d: string) => d.slice(5)}
+            tickFormatter={(d: string) => {
+              const parsed = new Date(d + "T00:00:00");
+              return formatDateShortID.format(parsed);
+            }}
             minTickGap={40}
           />
           <YAxis
@@ -115,8 +170,30 @@ function ForecastChart({
                 name === "actual" ? "Harga aktual" : "Prediksi",
               ];
             }}
-            labelFormatter={(d) => `Tanggal: ${d}`}
+            labelFormatter={(d) => {
+              const parsed = new Date(d + "T00:00:00");
+              return `Tanggal: ${formatDateID.format(parsed)}`;
+            }}
           />
+          {/* PREDIKSI zone background */}
+          {boundaryDate && lastForecastDate && (
+            <ReferenceArea
+              x1={boundaryDate}
+              x2={lastForecastDate}
+              fill="#F0FDFA"
+              fillOpacity={1}
+              ifOverflow="extendDomain"
+            />
+          )}
+          {/* History/forecast boundary line */}
+          {boundaryDate && (
+            <ReferenceLine
+              x={boundaryDate}
+              stroke="#cbd5e1"
+              strokeDasharray="3 3"
+              strokeWidth={1.5}
+            />
+          )}
           <Area
             dataKey="band"
             stroke="none"
@@ -173,58 +250,63 @@ function AlertRuleForm({
   return (
     <Card className="space-y-3">
       <p className="text-sm font-semibold text-slate-700">Alert harga baru</p>
-      <div className="flex flex-wrap items-end gap-3">
-        <label className="text-sm text-slate-600">
-          Kondisi
-          <select
-            value={condition}
-            onChange={(e) =>
-              setCondition(e.target.value as typeof condition)
-            }
-            className="mt-1 block rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
-          >
-            <option value="above">Harga di atas ambang</option>
-            <option value="below">Harga di bawah ambang</option>
-            <option value="forecast_spike">Prediksi lonjakan ≥10%</option>
-          </select>
-        </label>
-        {condition !== "forecast_spike" && (
-          <div className="w-40">
-            <Input
-              label="Ambang (Rp/kg)"
-              type="number"
-              value={threshold}
-              onChange={(e) => setThreshold(e.target.value)}
-            />
+      {!create.isSuccess ? (
+        <>
+          <div className="flex flex-wrap items-end gap-3">
+            <label className="text-sm text-slate-600">
+              Kondisi
+              <select
+                value={condition}
+                onChange={(e) =>
+                  setCondition(e.target.value as typeof condition)
+                }
+                className="mt-1 block rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
+              >
+                <option value="above">Harga di atas ambang</option>
+                <option value="below">Harga di bawah ambang</option>
+                <option value="forecast_spike">Prediksi lonjakan ≥10%</option>
+              </select>
+            </label>
+            {condition !== "forecast_spike" && (
+              <div className="w-40">
+                <Input
+                  label="Ambang (Rp/kg)"
+                  type="number"
+                  value={threshold}
+                  onChange={(e) => setThreshold(e.target.value)}
+                />
+              </div>
+            )}
+            <Button
+              loading={create.isPending}
+              onClick={() =>
+                create.mutate({
+                  commodity_slug: slug,
+                  region_city: region,
+                  condition,
+                  ...(condition !== "forecast_spike"
+                    ? { threshold: Number(threshold) }
+                    : {}),
+                })
+              }
+            >
+              Simpan
+            </Button>
+            <Button variant="ghost" onClick={() => setOpen(false)}>
+              Batal
+            </Button>
           </div>
-        )}
-        <Button
-          loading={create.isPending}
-          onClick={() =>
-            create.mutate(
-              {
-                commodity_slug: slug,
-                region_city: region,
-                condition,
-                ...(condition !== "forecast_spike"
-                  ? { threshold: Number(threshold) }
-                  : {}),
-              },
-              { onSuccess: () => setOpen(false) },
-            )
-          }
-        >
-          Simpan
-        </Button>
-        <Button variant="ghost" onClick={() => setOpen(false)}>
-          Batal
-        </Button>
-      </div>
-      {create.isError && (
-        <Alert tone="error">Gagal menyimpan alert. Periksa kembali input Anda.</Alert>
-      )}
-      {create.isSuccess && (
-        <Alert tone="info">Alert tersimpan — lihat di halaman Notifikasi.</Alert>
+          {create.isError && (
+            <Alert tone="error">Gagal menyimpan alert. Periksa kembali input Anda.</Alert>
+          )}
+        </>
+      ) : (
+        <>
+          <Alert tone="info">Alert tersimpan — lihat di halaman Notifikasi.</Alert>
+          <Button variant="ghost" onClick={() => setOpen(false)}>
+            Tutup
+          </Button>
+        </>
       )}
     </Card>
   );
@@ -330,14 +412,15 @@ function RadarDetail({ slug }: { slug: string }) {
           <h2 className="text-sm font-semibold text-slate-700">
             Riwayat & prediksi harga
           </h2>
-          <div className="flex gap-2 text-xs">
+          <div className="flex flex-wrap gap-2 text-xs">
             <div className="flex overflow-hidden rounded-lg border border-slate-200">
               {RANGES.map((r) => (
                 <button
                   key={r}
                   onClick={() => setRange(r)}
+                  aria-pressed={range === r}
                   className={cn(
-                    "px-3 py-1.5 font-medium",
+                    "min-h-11 px-3 py-2.5 font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pasok-600 sm:min-h-0 sm:py-1.5",
                     range === r
                       ? "bg-pasok-600 text-white"
                       : "bg-white text-slate-600 hover:bg-slate-50",
@@ -353,8 +436,9 @@ function RadarDetail({ slug }: { slug: string }) {
                   key={h}
                   onClick={() => setHorizon(h)}
                   disabled={!data.forecast_available}
+                  aria-pressed={horizon === h}
                   className={cn(
-                    "px-3 py-1.5 font-medium disabled:opacity-40",
+                    "min-h-11 px-3 py-2.5 font-medium disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pasok-600 sm:min-h-0 sm:py-1.5",
                     horizon === h
                       ? "bg-pasok-600 text-white"
                       : "bg-white text-slate-600 hover:bg-slate-50",
