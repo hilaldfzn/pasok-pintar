@@ -2,6 +2,8 @@ REGISTER_BODY = {
     "email": "siti@example.com",
     "password": "rahasia-kuat-123",
     "business_name": "Keripik Singkong Bu Siti",
+    "full_name": "Siti Nurhaliza",
+    "phone": "081234567890",
     "city": "Bandung",
     "province": "Jawa Barat",
 }
@@ -61,7 +63,7 @@ def test_register_login_me_flow(client):
 def test_register_validation(client):
     r = client.post(
         "/api/v1/auth/register",
-        json={"email": "not-an-email", "password": "short", "business_name": "X"},
+        json={"email": "not-an-email", "password": "short", "business_name": "X", "full_name": "Test User", "phone": "081234567890"},
     )
     assert r.status_code == 422
 

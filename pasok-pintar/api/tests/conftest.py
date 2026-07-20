@@ -23,6 +23,27 @@ def _db_schema():
     Base.metadata.drop_all(engine)
 
 
+def make_register_body(
+    email: str,
+    password: str,
+    business_name: str,
+    full_name: str = "Test User",
+    phone: str = "081234567890",
+    role: str = "umkm",
+    **kwargs,
+) -> dict:
+    """Helper to create registration body with all required fields."""
+    return {
+        "email": email,
+        "password": password,
+        "business_name": business_name,
+        "full_name": full_name,
+        "phone": phone,
+        "role": role,
+        **kwargs,
+    }
+
+
 @pytest.fixture
 def client():
     limiter.enabled = False  # rate limits are for staging, not tests

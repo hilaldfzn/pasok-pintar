@@ -164,8 +164,12 @@ def test_match_api_flow(client):
     r = client.post(
         "/api/v1/auth/register",
         json={
-            "email": "m@x.id", "password": "password123",
-            "business_name": "Keripik M", "city": "Bandung",
+            "email": "m@x.id",
+            "password": "password123",
+            "business_name": "Keripik M",
+            "full_name": "Test User",
+            "phone": "081234567890",
+            "city": "Bandung",
         },
     )
     headers = {"Authorization": f"Bearer {r.json()['access_token']}"}

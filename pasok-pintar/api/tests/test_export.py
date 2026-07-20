@@ -24,6 +24,8 @@ def _register(client, email="ekspor@test.id", category="Makanan Ringan"):
             "email": email,
             "password": "password123",
             "business_name": "Ekspor Test UMKM",
+            "full_name": "Test User",
+            "phone": "081234567890",
             "city": "Bandung",
             "province": "Jawa Barat",
             "category": category,

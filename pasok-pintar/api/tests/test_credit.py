@@ -21,6 +21,8 @@ def _register(client, email="credit@test.id", city="Bandung"):
             "email": email,
             "password": "password123",
             "business_name": "Credit Test UMKM",
+            "full_name": "Test User",
+            "phone": "081234567890",
             "city": city,
             "province": "Jawa Barat",
             "category": "Makanan",
@@ -270,6 +272,8 @@ def test_profile_completeness_affects_digital_score(client):
             "email": "minimal@test.id",
             "password": "password123",
             "business_name": "Minimal UMKM",
+            "full_name": "Minimal User",
+            "phone": "081234567890",
         },
     )
     user1_uuid = uuid.UUID(r1.json()["user"]["id"])
@@ -284,6 +288,8 @@ def test_profile_completeness_affects_digital_score(client):
             "email": "full@test.id",
             "password": "password123",
             "business_name": "Full UMKM",
+            "full_name": "Full User",
+            "phone": "081234567890",
             "city": "Bandung",
             "province": "Jawa Barat",
             "category": "Makanan",

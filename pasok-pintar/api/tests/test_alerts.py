@@ -26,6 +26,8 @@ def _register(client, email="alerts@test.id"):
             "email": email,
             "password": "password123",
             "business_name": "Alerts Test UMKM",
+            "full_name": "Test User",
+            "phone": "081234567890",
             "city": "Bandung",
             "province": "Jawa Barat",
             "category": "Makanan",

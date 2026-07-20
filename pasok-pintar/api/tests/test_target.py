@@ -64,6 +64,8 @@ def _register(client, email="t@x.id", city="Bandung"):
             "email": email,
             "password": "password123",
             "business_name": "Uji Target",
+            "full_name": "Test User",
+            "phone": "081234567890",
             "city": city,
         },
     )
