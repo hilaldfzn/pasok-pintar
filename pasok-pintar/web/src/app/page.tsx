@@ -158,8 +158,8 @@ function PriceTicker() {
           <Radio className="h-3.5 w-3.5" aria-hidden />
           HARGA LIVE
         </div>
-        <div className="overflow-hidden flex-1">
-          <div className="ticker-track flex items-center gap-8 py-3 whitespace-nowrap" style={{ width: "max-content" }}>
+        <div className="overflow-hidden flex-1 relative">
+          <div className="ticker-track flex items-center gap-8 py-3 whitespace-nowrap will-change-transform">
             {items.map((item, idx) => (
               <div key={`${item.slug}-${idx}`} className="flex items-center gap-8">
                 <div className="flex items-center gap-2 px-2">

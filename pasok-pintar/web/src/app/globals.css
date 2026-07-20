@@ -54,16 +54,18 @@ body {
 
 /* Price ticker scroll animation - right to left */
 @keyframes ticker-scroll {
-  from {
+  0% {
     transform: translateX(0);
   }
-  to {
+  100% {
     transform: translateX(-50%);
   }
 }
 
 .ticker-track {
+  display: inline-flex;
   animation: ticker-scroll 30s linear infinite;
+  will-change: transform;
 }
 
 .ticker-track:hover {
