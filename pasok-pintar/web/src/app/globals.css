@@ -52,6 +52,24 @@ body {
   animation-delay: 0.5s;
 }
 
+/* Price ticker scroll animation - right to left */
+@keyframes ticker-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.ticker-track {
+  animation: ticker-scroll 30s linear infinite;
+}
+
+.ticker-track:hover {
+  animation-play-state: paused;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .fade-up,
   .fade-up-1,
@@ -62,5 +80,9 @@ body {
     animation: none;
     opacity: 1;
     transform: none;
+  }
+
+  .ticker-track {
+    animation: none;
   }
 }
