@@ -17,7 +17,9 @@ def seed_sample_prices():
     db = SessionLocal()
 
     # Get major regions
-    regions = db.scalars(select(Region).where(Region.city.in_(["Bandung", "Jakarta", "Surabaya"]))).all()
+    regions = db.scalars(
+        select(Region).where(Region.city.in_(["Bandung", "Jakarta", "Surabaya"]))
+    ).all()
     if not regions:
         logger.warning("No regions found, skipping price seeding")
         return

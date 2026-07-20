@@ -30,7 +30,7 @@ def get_public_stats(db: DbSession) -> PublicStatsResponse:
     """
     # Average credit score across all users with scores
     avg_score = db.scalar(
-        select(func.avg(CreditScore.score)).where(CreditScore.is_simulated == False)
+        select(func.avg(CreditScore.score)).where(not CreditScore.is_simulated)
     )
 
     # Count of unread alerts across all users
@@ -39,7 +39,7 @@ def get_public_stats(db: DbSession) -> PublicStatsResponse:
     ) or 0
 
     # Average weekly demand from sales forecasts
-    # Calculate from recent sales data (simplified - in production this would query forecast results)
+    # Calculate from recent sales data (simplified)
     avg_demand_query = (
         select(func.avg(SalesRecord.quantity))
         .select_from(SalesRecord)
