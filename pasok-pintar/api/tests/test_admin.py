@@ -46,7 +46,13 @@ def test_admin_routes_require_admin_role(client):
     # umkm user is forbidden
     client.post(
         "/api/v1/auth/register",
-        json={"email": "umkm@x.id", "password": "password123", "business_name": "Warung X", "full_name": "Test User", "phone": "081234567890"},
+        json={
+            "email": "umkm@x.id",
+            "password": "password123",
+            "business_name": "Warung X",
+            "full_name": "Test User",
+            "phone": "081234567890",
+        },
     )
     umkm_headers = _login(client, "umkm@x.id", "password123")
     assert client.get("/api/v1/admin/jobs", headers=umkm_headers).status_code == 403
