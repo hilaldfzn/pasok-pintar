@@ -16,6 +16,7 @@ from app.routers import (
     match,
     prices,
     sales,
+    stats,
 )
 
 settings = get_settings()
@@ -62,3 +63,4 @@ app.include_router(match.router, prefix=API_V1)
 app.include_router(sales.router, prefix=API_V1)
 app.include_router(credit.router, prefix=API_V1)
 app.include_router(export_readiness.router, prefix=API_V1)
+app.include_router(stats.router, prefix=API_V1)

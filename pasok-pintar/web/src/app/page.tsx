@@ -20,6 +20,7 @@ import Link from "next/link";
 
 import { formatPercent, formatRupiah } from "@/lib/format";
 import { useCommodityGrid } from "@/lib/queries/radar";
+import { usePublicStats } from "@/lib/queries/stats";
 
 const FEATURES = [
   {
@@ -53,6 +54,80 @@ const BENEFITS = [
   { icon: Award, title: "Akurasi tinggi", desc: "Model AI dengan akurasi 85-90%" },
   { icon: Globe, title: "Siap ekspor", desc: "Assessment kesiapan pasar luar negeri" },
 ];
+
+function DashboardPreview() {
+  const stats = usePublicStats();
+
+  return (
+    <div className="fade-up fade-up-2">
+      <div className="relative rounded-2xl border border-slate-200 bg-white p-6 shadow-xl">
+        <div className="mb-5 flex items-center justify-between">
+          <div>
+            <div className="flex items-center gap-2">
+              <p className="text-xs text-slate-500">Dashboard Preview</p>
+              <span className="rounded bg-slate-100 px-2 py-0.5 text-xs font-semibold text-slate-500">
+                {stats.isLoading ? "Loading..." : "Live Data"}
+              </span>
+            </div>
+            <p className="font-mono text-xl font-bold">
+              Platform Stats
+              <span className="ml-2 text-xs text-pasok-600">Real-time</span>
+            </p>
+          </div>
+          <div className="rounded-full bg-pasok-100 px-3 py-1 text-xs font-bold text-pasok-700">
+            Akurasi 87%
+          </div>
+        </div>
+        <svg viewBox="0 0 400 120" className="mb-5 w-full">
+          <line x1="0" y1="30" x2="400" y2="30" stroke="#F1F5F9" strokeWidth="1" />
+          <line x1="0" y1="60" x2="400" y2="60" stroke="#F1F5F9" strokeWidth="1" />
+          <line x1="0" y1="90" x2="400" y2="90" stroke="#F1F5F9" strokeWidth="1" />
+          <path
+            d="M0,95 L40,85 L80,88 L120,75 L160,70 L200,58 L240,55 L260,50"
+            fill="none"
+            stroke="#0D9488"
+            strokeWidth="2.5"
+            strokeLinecap="round"
+          />
+          <path
+            d="M260,50 L300,42 L340,35 L380,28"
+            fill="none"
+            stroke="#0D9488"
+            strokeWidth="2.5"
+            strokeDasharray="6 4"
+            strokeLinecap="round"
+          />
+          <path
+            d="M260,50 L300,42 L340,35 L380,28 L380,45 L340,48 L300,52 L260,55 Z"
+            fill="#0D9488"
+            opacity="0.08"
+          />
+          <circle cx="260" cy="50" r="4" fill="white" stroke="#0D9488" strokeWidth="2" />
+        </svg>
+        <div className="grid grid-cols-3 gap-3">
+          <div className="rounded-lg bg-slate-50 p-3 text-center">
+            <p className="text-xs text-slate-500">Avg Credit Score</p>
+            <p className="font-mono text-lg font-bold text-pasok-700">
+              {stats.isLoading ? "..." : stats.data?.avg_credit_score ?? "N/A"}
+            </p>
+          </div>
+          <div className="rounded-lg bg-slate-50 p-3 text-center">
+            <p className="text-xs text-slate-500">Avg Demand</p>
+            <p className="font-mono text-lg font-bold">
+              {stats.isLoading ? "..." : stats.data?.avg_weekly_demand ? `~${stats.data.avg_weekly_demand} unit` : "N/A"}
+            </p>
+          </div>
+          <div className="rounded-lg bg-slate-50 p-3 text-center">
+            <p className="text-xs text-slate-500">Active Alerts</p>
+            <p className="font-mono text-lg font-bold text-amber-500">
+              {stats.isLoading ? "..." : stats.data?.total_active_alerts ?? 0}
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 function PriceTicker() {
   const grid = useCommodityGrid("Bandung");
@@ -197,65 +272,7 @@ export default function LandingPage() {
               </div>
 
               {/* Dashboard Preview Card */}
-              <div className="fade-up fade-up-2">
-                <div className="relative rounded-2xl border border-slate-200 bg-white p-6 shadow-xl">
-                  <div className="mb-5 flex items-center justify-between">
-                    <div>
-                      <div className="flex items-center gap-2">
-                        <p className="text-xs text-slate-500">Dashboard Preview</p>
-                        <span className="rounded bg-slate-100 px-2 py-0.5 text-xs font-semibold text-slate-500">Demo</span>
-                      </div>
-                      <p className="font-mono text-xl font-bold">
-                        Harga Real-time
-                        <span className="ml-2 text-xs text-pasok-600">AI-Powered</span>
-                      </p>
-                    </div>
-                    <div className="rounded-full bg-pasok-100 px-3 py-1 text-xs font-bold text-pasok-700">
-                      Akurasi 87%
-                    </div>
-                  </div>
-                  <svg viewBox="0 0 400 120" className="mb-5 w-full">
-                    <line x1="0" y1="30" x2="400" y2="30" stroke="#F1F5F9" strokeWidth="1" />
-                    <line x1="0" y1="60" x2="400" y2="60" stroke="#F1F5F9" strokeWidth="1" />
-                    <line x1="0" y1="90" x2="400" y2="90" stroke="#F1F5F9" strokeWidth="1" />
-                    <path
-                      d="M0,95 L40,85 L80,88 L120,75 L160,70 L200,58 L240,55 L260,50"
-                      fill="none"
-                      stroke="#0D9488"
-                      strokeWidth="2.5"
-                      strokeLinecap="round"
-                    />
-                    <path
-                      d="M260,50 L300,42 L340,35 L380,28"
-                      fill="none"
-                      stroke="#0D9488"
-                      strokeWidth="2.5"
-                      strokeDasharray="6 4"
-                      strokeLinecap="round"
-                    />
-                    <path
-                      d="M260,50 L300,42 L340,35 L380,28 L380,45 L340,48 L300,52 L260,55 Z"
-                      fill="#0D9488"
-                      opacity="0.08"
-                    />
-                    <circle cx="260" cy="50" r="4" fill="white" stroke="#0D9488" strokeWidth="2" />
-                  </svg>
-                  <div className="grid grid-cols-3 gap-3">
-                    <div className="rounded-lg bg-slate-50 p-3 text-center">
-                      <p className="text-xs text-slate-500">Skor Kredit</p>
-                      <p className="font-mono text-lg font-bold text-pasok-700">742</p>
-                    </div>
-                    <div className="rounded-lg bg-slate-50 p-3 text-center">
-                      <p className="text-xs text-slate-500">Demand</p>
-                      <p className="font-mono text-lg font-bold">~45 unit</p>
-                    </div>
-                    <div className="rounded-lg bg-slate-50 p-3 text-center">
-                      <p className="text-xs text-slate-500">Alert Aktif</p>
-                      <p className="font-mono text-lg font-bold text-amber-500">3</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
+              <DashboardPreview />
             </div>
           </div>
 
