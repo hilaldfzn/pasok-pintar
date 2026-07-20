@@ -6,6 +6,9 @@ from pydantic import BaseModel, EmailStr, Field
 class RegisterRequest(BaseModel):
     email: EmailStr
     password: str = Field(min_length=8, max_length=128)
+    role: str = Field(default="umkm", pattern="^(umkm|supplier)$")
+    full_name: str = Field(min_length=2, max_length=255)
+    phone: str = Field(min_length=10, max_length=20)
     business_name: str = Field(min_length=2, max_length=255)
     category: str | None = None
     city: str | None = None
@@ -25,6 +28,8 @@ class UserOut(BaseModel):
     id: uuid.UUID
     email: EmailStr
     role: str
+    full_name: str | None = None
+    phone: str | None = None
     business_name: str | None = None
     category: str | None = None
     city: str | None = None

@@ -31,6 +31,8 @@ def _user_out(user: User) -> UserOut:
         id=user.id,
         email=user.email,
         role=user.role,
+        full_name=user.full_name,
+        phone=user.phone,
         business_name=profile.business_name if profile else None,
         category=profile.category if profile else None,
         city=profile.city if profile else None,
@@ -53,7 +55,13 @@ def register(request: Request, body: RegisterRequest, db: DbSession) -> TokenRes
     if existing is not None:
         raise HTTPException(status.HTTP_400_BAD_REQUEST, "Email sudah terdaftar")
 
-    user = User(email=body.email.lower(), password_hash=hash_password(body.password), role="umkm")
+    user = User(
+        email=body.email.lower(),
+        password_hash=hash_password(body.password),
+        role=body.role,
+        full_name=body.full_name,
+        phone=body.phone,
+    )
     db.add(user)
     db.flush()
     db.add(

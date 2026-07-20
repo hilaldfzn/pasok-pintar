@@ -201,7 +201,10 @@ export default function LandingPage() {
                 <div className="relative rounded-2xl border border-slate-200 bg-white p-6 shadow-xl">
                   <div className="mb-5 flex items-center justify-between">
                     <div>
-                      <p className="text-xs text-slate-500">Dashboard Preview</p>
+                      <div className="flex items-center gap-2">
+                        <p className="text-xs text-slate-500">Dashboard Preview</p>
+                        <span className="rounded bg-slate-100 px-2 py-0.5 text-xs font-semibold text-slate-500">Demo</span>
+                      </div>
                       <p className="font-mono text-xl font-bold">
                         Harga Real-time
                         <span className="ml-2 text-xs text-pasok-600">AI-Powered</span>
