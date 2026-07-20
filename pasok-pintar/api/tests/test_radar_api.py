@@ -48,7 +48,13 @@ def _seed_series(rising_forecast: bool = True):
 def _auth_headers(client) -> dict:
     r = client.post(
         "/api/v1/auth/register",
-        json={"email": "u@x.id", "password": "password123", "business_name": "Warung U", "full_name": "Test User", "phone": "081234567890"},
+        json={
+            "email": "u@x.id",
+            "password": "password123",
+            "business_name": "Warung U",
+            "full_name": "Test User",
+            "phone": "081234567890",
+        },
     )
     return {"Authorization": f"Bearer {r.json()['access_token']}"}
 
