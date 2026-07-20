@@ -58,7 +58,6 @@ def list_regions(db: DbSession) -> list[dict]:
 @router.get("/commodities")
 def commodity_grid(
     db: DbSession,
-    user: CurrentUser,
     region: Annotated[str, Query(description="Nama kota, mis. Bandung")],
 ) -> list[dict]:
     """Grid overview: latest price, 1d/7d deltas, 30-day sparkline per commodity."""

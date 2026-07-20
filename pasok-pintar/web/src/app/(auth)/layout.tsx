@@ -4,7 +4,7 @@ import Link from "next/link";
 export default function AuthLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <div className="flex min-h-screen">
-      {/* Left Panel — Brand (desktop only) */}
+      {/* Left Panel - Brand (desktop only) */}
       <div className="relative hidden flex-col justify-between overflow-hidden bg-pasok-800 p-12 text-white lg:flex lg:w-1/2">
         {/* Subtle teal gradient overlay */}
         <div className="absolute inset-0 bg-gradient-to-br from-pasok-900 to-pasok-700 opacity-60" />
@@ -49,7 +49,7 @@ export default function AuthLayout({ children }: Readonly<{ children: React.Reac
         </div>
       </div>
 
-      {/* Right Panel — Auth Content */}
+      {/* Right Panel - Auth Content */}
       <div className="flex flex-1 items-center justify-center p-8">
         <div className="w-full max-w-md">
           {/* Mobile Logo */}

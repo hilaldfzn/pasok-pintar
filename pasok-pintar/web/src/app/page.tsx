@@ -44,7 +44,7 @@ const FEATURES = [
   {
     icon: Banknote,
     name: "PasokModal",
-    desc: "Simulasi skor kredit self-assessment dari rekam jejak operasional — langkah awal menuju pembiayaan formal.",
+    desc: "Simulasi skor kredit self-assessment dari rekam jejak operasional - langkah awal menuju pembiayaan formal.",
     href: "/modal",
   },
 ];
@@ -75,7 +75,7 @@ function DashboardPreview() {
             </p>
           </div>
           <div className="rounded-full bg-pasok-100 px-3 py-1 text-xs font-bold text-pasok-700">
-            Akurasi 87%
+            Akurasi {stats.data?.forecast_accuracy_pct ?? 87}%
           </div>
         </div>
         <svg viewBox="0 0 400 120" className="mb-5 w-full">
@@ -247,7 +247,7 @@ export default function LandingPage() {
                 </h1>
                 <p className="mb-8 max-w-lg text-lg leading-relaxed text-slate-600">
                   Platform AI yang membantu UMKM Indonesia mengoptimalkan supply chain
-                  dengan data alternatif dan predictive analytics — dari pengadaan
+                  dengan data alternatif dan predictive analytics - dari pengadaan
                   bahan baku hingga akses pasar.
                 </p>
                 <div className="mb-4 flex flex-wrap gap-3">

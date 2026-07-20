@@ -200,7 +200,7 @@ function ResultCard({
         <div>
           <p className="text-xs text-slate-500">Stok</p>
           <p className="mt-1 font-mono text-sm font-bold text-slate-900">
-            {result.offer.stock_qty !== null ? `${result.offer.stock_qty} kg` : "—"}
+            {result.offer.stock_qty !== null ? `${result.offer.stock_qty} kg` : "-"}
           </p>
         </div>
 
@@ -261,7 +261,7 @@ function ComparisonTable({
     ["Estimasi total", (r) => formatRupiah(r.offer.est_total)],
     ["Jarak", (r) => `${r.distance_km} km`],
     ["Rating", (r) => r.supplier.rating.toFixed(1)],
-    ["Stok", (r) => (r.offer.stock_qty !== null ? `${r.offer.stock_qty} kg` : "—")],
+    ["Stok", (r) => (r.offer.stock_qty !== null ? `${r.offer.stock_qty} kg` : "-")],
     ["Waktu kirim", (r) => `±${r.offer.lead_time_days} hari`],
     ["Skor total", (r) => String(r.score_total)],
   ];
@@ -341,7 +341,7 @@ function MitraInner() {
       <header className="fade-up">
         <h1 className="text-2xl font-bold text-slate-900">PasokMitra</h1>
         <p className="mt-1 text-sm text-slate-500">
-          Temukan supplier terbaik — skor transparan berbasis jarak, harga pasar
+          Temukan supplier terbaik - skor transparan berbasis jarak, harga pasar
           riil (PIHPS), rating, ketersediaan, dan reliabilitas.
         </p>
       </header>
@@ -402,7 +402,7 @@ function MitraInner() {
       </Card>
 
       {match.isError && (
-        <Alert tone="error">Pencarian gagal — periksa input lalu coba lagi.</Alert>
+        <Alert tone="error">Pencarian gagal - periksa input lalu coba lagi.</Alert>
       )}
 
       {data && (
@@ -428,7 +428,7 @@ function MitraInner() {
 
           {data.results.length === 0 && (
             <Card className="text-sm text-slate-500">
-              Tidak ada supplier yang cocok — coba longgarkan budget atau ubah jumlah.
+              Tidak ada supplier yang cocok - coba longgarkan budget atau ubah jumlah.
             </Card>
           )}
 

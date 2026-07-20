@@ -259,7 +259,7 @@ export default function DashboardPage() {
             )}
           </div>
 
-          {/* AI Insight Callout — show if any commodity has significant change */}
+          {/* AI Insight Callout - show if any commodity has significant change */}
           {topCommodities.some((c: CommodityCard) => Math.abs(c.delta_7d_pct ?? 0) > 5) && (
             <div className="mt-4 rounded-lg border-l-[3px] border-l-pasok-600 bg-pasok-50 p-4">
               <div className="flex gap-3">

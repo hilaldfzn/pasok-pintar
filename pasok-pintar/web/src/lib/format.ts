@@ -1,4 +1,4 @@
-/* Indonesian number and date formatting — shared across dashboard, radar, mitra, target, alerts.
+/* Indonesian number and date formatting - shared across dashboard, radar, mitra, target, alerts.
    DESIGN.md: Rp 1.250.000, +12,5%, 15 Mar 2026, 14:30 WIB, mono font on prices. */
 
 const IDR = new Intl.NumberFormat("id-ID", {

@@ -225,7 +225,7 @@ export default function AlertsPage() {
         <div>
           <h1 className="text-2xl font-bold text-slate-900">Alerts</h1>
           <p className="mt-1 text-sm text-slate-500">
-            Supply Risk Alert System — early warning gangguan supply chain,
+            Supply Risk Alert System - early warning gangguan supply chain,
             dipindai setiap pagi dari harga PIHPS, prakiraan cuaca & kalender
             nasional.
           </p>
@@ -303,7 +303,7 @@ export default function AlertsPage() {
           <Card className="flex items-center gap-3 text-sm text-slate-500">
             <BellOff className="h-5 w-5 text-slate-300" aria-hidden />
             {alerts.data.length === 0
-              ? "Tidak ada peringatan aktif — sistem memantau harga, cuaca & kalender setiap pagi."
+              ? "Tidak ada peringatan aktif - sistem memantau harga, cuaca & kalender setiap pagi."
               : "Tidak ada peringatan yang cocok dengan filter."}
           </Card>
         )}

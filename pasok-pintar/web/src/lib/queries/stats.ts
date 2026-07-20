@@ -11,6 +11,7 @@ export interface PublicStats {
   total_active_alerts: number;
   avg_weekly_demand: number | null;
   user_count: number;
+  forecast_accuracy_pct: number | null;
 }
 
 /**

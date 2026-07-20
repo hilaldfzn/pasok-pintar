@@ -14,7 +14,7 @@ const jetbrains = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "PasokPintar — Supply Chain Intelligence untuk UMKM",
+  title: "PasokPintar - Supply Chain Intelligence untuk UMKM",
   description:
     "Dari bahan baku sampai ekspor, semua terpantau & terprediksi. Prediksi harga, supplier matching, demand forecasting, dan skor kredit untuk UMKM Indonesia.",
 };

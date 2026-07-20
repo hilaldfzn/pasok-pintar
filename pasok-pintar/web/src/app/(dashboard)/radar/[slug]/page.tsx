@@ -164,7 +164,7 @@ function ForecastChart({
                   `${formatRupiah(Number(value[0]))} – ${formatRupiah(Number(value[1]))}`,
                   "Rentang keyakinan 80%",
                 ];
-              if (typeof value !== "number") return ["—", String(name)];
+              if (typeof value !== "number") return ["-", String(name)];
               return [
                 formatRupiah(value),
                 name === "actual" ? "Harga aktual" : "Prediksi",
@@ -302,7 +302,7 @@ function AlertRuleForm({
         </>
       ) : (
         <>
-          <Alert tone="info">Alert tersimpan — lihat di halaman Notifikasi.</Alert>
+          <Alert tone="info">Alert tersimpan - lihat di halaman Notifikasi.</Alert>
           <Button variant="ghost" onClick={() => setOpen(false)}>
             Tutup
           </Button>
@@ -396,7 +396,7 @@ function RadarDetail({ slug }: { slug: string }) {
         <Card>
           <p className="text-xs text-slate-500">Prediksi diperbarui</p>
           <p className="mt-1 text-sm font-semibold text-slate-800">
-            {data.run_date ?? "—"}
+            {data.run_date ?? "-"}
           </p>
           <p className="mt-1 flex items-center gap-1 text-xs text-slate-400">
             <ShieldCheck className="h-3.5 w-3.5" aria-hidden />
@@ -462,7 +462,7 @@ function RadarDetail({ slug }: { slug: string }) {
         )}
         <p className="mt-3 text-xs text-slate-400">
           Garis putus-putus = prediksi AI ({data.model_version ?? "menunggu batch"}) ·
-          area hijau muda = rentang keyakinan 80% · Prediksi bukan kepastian —
+          area hijau muda = rentang keyakinan 80% · Prediksi bukan kepastian -
           gunakan sebagai bahan pertimbangan.
         </p>
       </Card>

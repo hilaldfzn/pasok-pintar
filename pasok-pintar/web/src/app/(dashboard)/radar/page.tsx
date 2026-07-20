@@ -20,7 +20,7 @@ function DeltaBadge({ pct, label }: { pct: number | null; label?: string }) {
       <span className="inline-flex flex-col items-end gap-0.5">
         {label && <span className="text-[11px] text-slate-500">{label}</span>}
         <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2 py-0.5 text-xs font-semibold text-slate-500">
-          <Minus className="h-3 w-3" aria-hidden /> —
+          <Minus className="h-3 w-3" aria-hidden /> -
         </span>
       </span>
     );

@@ -155,7 +155,7 @@ function IntroState({ onStart }: { onStart: () => void }) {
           <li>✓ Referensi pasar potensial sesuai kategori produk</li>
         </ul>
         <p className="mt-3 text-[11px] text-slate-500">
-          Ini self-assessment untuk memandu persiapan — bukan sertifikasi resmi.
+          Ini self-assessment untuk memandu persiapan - bukan sertifikasi resmi.
         </p>
       </div>
       <Button onClick={onStart}>
@@ -328,7 +328,7 @@ function ScoreView({
           <div>
             <p className="font-semibold">Self-assessment kesiapan ekspor</p>
             <p className="mt-0.5 text-xs">
-              Skor ini memandu persiapan Anda — <strong>bukan sertifikasi
+              Skor ini memandu persiapan Anda - <strong>bukan sertifikasi
               resmi</strong> dan bukan jaminan keberhasilan ekspor. Rubrik
               penilaian terbuka di repositori.
             </p>
@@ -450,7 +450,7 @@ function ScoreView({
                 className="rounded-r-lg border-l-4 border-l-emerald-400 bg-emerald-50 p-4"
               >
                 <p className="text-sm font-semibold text-slate-900">
-                  {s.label} — Siap
+                  {s.label} - Siap
                 </p>
                 <p className="mt-1 text-xs text-slate-600">
                   Skor {Math.round(s.score)}/100. Pertahankan dan dokumentasikan
@@ -596,7 +596,7 @@ export default function EksporPage() {
       <header className="fade-up">
         <h1 className="text-2xl font-bold text-slate-900">Kesiapan Ekspor</h1>
         <p className="mt-1 text-sm text-slate-500">
-          Export Readiness Assessment — ukur kesiapan bisnis Anda menembus pasar
+          Export Readiness Assessment - ukur kesiapan bisnis Anda menembus pasar
           luar negeri dari 5 dimensi.
         </p>
       </header>

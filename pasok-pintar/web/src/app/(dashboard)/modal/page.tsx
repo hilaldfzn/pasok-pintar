@@ -377,7 +377,7 @@ export default function ModalPage() {
       <header className="fade-up">
         <h1 className="text-2xl font-bold text-slate-900">PasokModal</h1>
         <p className="mt-1 text-sm text-slate-500">
-          Credit scoring berbasis data alternatif — simulasi self-assessment untuk
+          Credit scoring berbasis data alternatif - simulasi self-assessment untuk
           memahami kelayakan kredit Anda.
         </p>
       </header>

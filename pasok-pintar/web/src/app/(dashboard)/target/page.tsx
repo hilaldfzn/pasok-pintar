@@ -149,7 +149,7 @@ function DemandChart({ data }: { data: DemandResponse }) {
             formatter={(value, name) => {
               if (Array.isArray(value))
                 return [`${Math.round(Number(value[0]))} – ${Math.round(Number(value[1]))} unit`, "Rentang 80%"];
-              if (typeof value !== "number") return ["—", String(name)];
+              if (typeof value !== "number") return ["-", String(name)];
               return [
                 `${Math.round(value)} unit`,
                 name === "actual" ? "Penjualan" : "Prediksi",
@@ -194,12 +194,12 @@ function DemandChart({ data }: { data: DemandResponse }) {
 
 function TrendChip({ trend }: { trend: "naik" | "turun" | "stabil" | null }) {
   if (!trend)
-    return <span className="text-xs text-slate-400">—</span>;
+    return <span className="text-xs text-slate-400">-</span>;
   const map = {
     naik: {
       cls: "bg-red-50 text-red-700",
       icon: ArrowUpRight,
-      label: "naik — beli lebih awal",
+      label: "naik - beli lebih awal",
     },
     turun: { cls: "bg-emerald-50 text-emerald-700", icon: ArrowDownRight, label: "turun" },
     stabil: { cls: "bg-slate-100 text-slate-600", icon: Minus, label: "stabil" },
@@ -256,7 +256,7 @@ export default function TargetPage() {
             </h2>
             <p className="mx-auto mt-1 max-w-md text-sm text-slate-500">
               Unggah CSV penjualan (kolom: tanggal, produk, jumlah_terjual,
-              pendapatan) — atau jelajahi dulu dengan data contoh berlabel.
+              pendapatan) - atau jelajahi dulu dengan data contoh berlabel.
             </p>
           </div>
           <div className="flex flex-wrap justify-center gap-2">
@@ -360,7 +360,7 @@ export default function TargetPage() {
           <Card>
             <div className="mb-3 flex items-center justify-between">
               <h2 className="text-sm font-semibold text-slate-700">
-                Penjualan mingguan & prediksi — {data.product}
+                Penjualan mingguan & prediksi - {data.product}
               </h2>
               <p className="text-xs text-slate-400">
                 {data.ladder?.mode === "naive"
@@ -399,7 +399,7 @@ export default function TargetPage() {
             </div>
             {materials.data && materials.data.needs.length === 0 && (
               <p className="text-sm text-slate-500">
-                Belum ada resep produk — resep menghubungkan produk ke bahan baku
+                Belum ada resep produk - resep menghubungkan produk ke bahan baku
                 (contoh: 1 bungkus keripik = 0,08 kg minyak goreng).
               </p>
             )}
@@ -427,10 +427,10 @@ export default function TargetPage() {
                             {nf.format(n.qty)} {n.unit}
                           </td>
                           <td className="py-2.5 pr-3 font-mono text-slate-600">
-                            {n.market_price ? `${formatRupiah(n.market_price)}/${n.unit}` : "—"}
+                            {n.market_price ? `${formatRupiah(n.market_price)}/${n.unit}` : "-"}
                           </td>
                           <td className="py-2.5 pr-3 font-mono font-semibold">
-                            {n.est_cost ? formatRupiah(n.est_cost) : "—"}
+                            {n.est_cost ? formatRupiah(n.est_cost) : "-"}
                           </td>
                           <td className="py-2.5 pr-3">
                             <TrendChip trend={n.price_trend} />
